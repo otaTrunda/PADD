@@ -222,7 +222,7 @@ namespace PADD.StatesDB
 			if (!loadedProblems.ContainsKey(description))
 			{
 				string[] parts = description.Split('_');
-				Problem p = new Problem(@"C:\Users\Trunda_Otakar\Documents\Visual Studio 2017\Projects\PADD - NEW\PADD\PADD\bin\tests\benchmarksSAS_ALL_withoutAxioms\" + parts[0] + "\\" + parts[1], false);
+				Problem p = new Problem(Path.Combine(DataPaths.BenchmarksFolder, "benchmarksSAS_ALL_withoutAxioms", parts[0], parts[1]), false);
 				loadedProblems.Add(description, p);
 			}
 			return loadedProblems[description];

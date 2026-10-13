@@ -258,3 +258,6 @@ ModelManifest.xml
 ./Results/**
 # old experiment results (Results, testing, heuristicStats, HeapResults, pokusy), kept out of git
 experiment_results/
+
+# experiment data (PADD_Support.DataPaths.DataFolder), large
+/data/

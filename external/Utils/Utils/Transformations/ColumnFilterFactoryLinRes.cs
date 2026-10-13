@@ -18,21 +18,6 @@ namespace Utils.Transformations
 	/// </summary>
 	public class ColumnFilterFactoryLinRes //: ITransformationFactory
 	{
-		public static void ColumnFilterTest()
-		{
-			var M = CreateMatrix.DenseOfRowArrays(
-				//File.ReadAllLines("columnFilter.csv")
-				//.Select(l => l.Split(',').Select(double.Parse).ToArray())
-				System.IO.File.ReadAllLines(@"E:\Desktop\samplesNEW.tsv")
-				.Select(l => l.Split('\t').Select(double.Parse).ToArray())
-			);
-			Console.WriteLine("Reading data completed");
-			var f = new ColumnFilterFactoryLinRes();
-			var modifiedM = f.Learn(M).Transform(M);
-			var res = (UnitCovarianceStandardization.Singleton).Learn(modifiedM);
-			Console.WriteLine(res);
-		}
-
 		private double linresError(Matrix<double> X, Vector<double> y)
 		{
 			Vector<double> beta;

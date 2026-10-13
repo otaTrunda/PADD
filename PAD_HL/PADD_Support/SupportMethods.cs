@@ -19,7 +19,7 @@ namespace PADD_Support
 	{
 		private static Logger logger = new Logger();
 
-		public static string benchmarksTestFolder = Environment.GetEnvironmentVariable("SASProblems");
+		public static string benchmarksTestFolder = DataPaths.BenchmarksFolder;
 
 		public static string SAS_allFolder = Path.Combine(benchmarksTestFolder, "benchmarksSAS_ALL");
 		public static string SAS_all_WithoutAxioms = Path.Combine(benchmarksTestFolder, "benchmarksSAS_ALL_withoutAxioms");
@@ -120,7 +120,7 @@ namespace PADD_Support
 				foreach (var item in files)
 				{
 					logger.Log(" ----- new problem ----- ");
-					logger.Log(directory + "\\" + item);
+					logger.Log(Path.Combine(directory, item));
 					if (removingAllFiles)
 					{
 						logger.Log("deleting file " + item);
@@ -179,7 +179,7 @@ namespace PADD_Support
 				foreach (var item in files)
 				{
 					logger.Log(" ----- new problem ----- ");
-					logger.Log(directory + "\\" + item);
+					logger.Log(Path.Combine(directory, item));
 					if (removingAllFiles)
 					{
 						logger.Log("deleting file " + item);
@@ -237,7 +237,7 @@ namespace PADD_Support
 				foreach (var item in files)
 				{
 					logger.Log(" ----- new problem ----- ");
-					logger.Log(directory + "\\" + item);
+					logger.Log(Path.Combine(directory, item));
 					if (removingAllFiles)
 					{
 						logger.Log("deleting file " + item);
@@ -308,14 +308,14 @@ namespace PADD_Support
 						continue;
 
 					logger.Log(" ----- new problem ----- ");
-					logger.Log(directory + "\\" + SASFile);
+					logger.Log(Path.Combine(directory, SASFile));
 
 					d = new Problem(SASFile, false);
 
 					Heuristic h = new FFHeuristic(d);
 
 					/*
-					string histogramFolder = @"C:\Users\Ota\Documents\Visual Studio 2017\Projects\PADD\heuristicStats";
+					string histogramFolder = Path.Combine(DataPaths.DataFolder, "heuristicStats");
 					var samples = HistogramVisualizer.Form1.getHistograms(histogramFolder);
 					List<HistogramVisualizer.Histograms> selectedSamples = new List<HistogramVisualizer.Histograms>();
 					foreach (var item in samples[Path.GetFileName(directory)].Values)

@@ -420,8 +420,8 @@ namespace PADD_WithNeuralNets
 		{
 			string resultsFileName = "searchResults.txt";
 			string netFileName = "trainedNet.bin";
-			string collectionDir = Path.Combine(@"B:\SAS_Data\", domain, "uniqueSamples");
-			string additionalSamplesDir = Path.Combine(@"B:\SAS_Data\", domain, "additionalSamples");
+			string collectionDir = Path.Combine(DataPaths.DataFolder, domain, "uniqueSamples");
+			string additionalSamplesDir = Path.Combine(DataPaths.DataFolder, domain, "additionalSamples");
 			string additionalSamplesFile = Path.Combine(additionalSamplesDir, "samples_" + DateTime.Now.Ticks + ".tsv");
 			if (storeAdditionalSamples && !Directory.Exists(additionalSamplesDir))
 			{
@@ -516,7 +516,7 @@ namespace PADD_WithNeuralNets
 		/// <param name="domain"></param>
 		public static void printTestErrors(string domain, bool useFullGenerators)
 		{
-			string collectionDir = Path.Combine(@"B:\SAS_Data\", domain, "uniqueSamples" + (useFullGenerators ? "FULL" : ""));
+			string collectionDir = Path.Combine(DataPaths.DataFolder, domain, "uniqueSamples" + (useFullGenerators ? "FULL" : ""));
 			string logFileName = "trainingLog.tsv";
 
 			foreach (var networksFolder in Directory.EnumerateDirectories(collectionDir))
@@ -581,7 +581,7 @@ namespace PADD_WithNeuralNets
 		{
 			Random r = new Random(123);
 
-			string domainDirectory = @"B:\SAS_Data\" + domainName;
+			string domainDirectory = Path.Combine(DataPaths.DataFolder, domainName);
 			string histogramDir = Path.Combine(domainDirectory, "histogram");
 			var histogramPath = Path.Combine(histogramDir, "generatedSamplesHist" + samplesCount + ".tsv");
 			var statesPath = Path.Combine(domainDirectory, "uniqueStates");
@@ -636,7 +636,7 @@ namespace PADD_WithNeuralNets
 		{
 			Random r = new Random(123);
 
-			string domainDirectory = @"B:\SAS_Data\" + domainName;
+			string domainDirectory = Path.Combine(DataPaths.DataFolder, domainName);
 			string histogramDir = Path.Combine(domainDirectory, "histogram");
 			var histogramPath = Path.Combine(histogramDir, "hist.tsv");
 
@@ -734,7 +734,7 @@ namespace PADD_WithNeuralNets
 		/// <param name="domainName"></param>
 		public static void storeStatesHistogram(string domainName)
 		{
-			string domainDirectory = @"B:\SAS_Data\" + domainName;
+			string domainDirectory = Path.Combine(DataPaths.DataFolder, domainName);
 			string histogramDir = Path.Combine(domainDirectory, "histogram");
 			if (!Directory.Exists(histogramDir))
 				Directory.CreateDirectory(histogramDir);
@@ -762,7 +762,7 @@ namespace PADD_WithNeuralNets
 		/// <param name="domainName"></param>
 		public static void filterUniqueTrainigSamples(string domainName, int workerIndex, int totalWorkers, bool useFullGenerator = false)
 		{
-			string domainDirectory = @"B:\SAS_Data\" + domainName;
+			string domainDirectory = Path.Combine(DataPaths.DataFolder, domainName);
 			string samplesDirName = "samples";
 			if (useFullGenerator) samplesDirName = "samplesFULL";
 			string samplesDir = Path.Combine(domainDirectory, samplesDirName);
@@ -834,7 +834,7 @@ namespace PADD_WithNeuralNets
 
 		public static void storeTrainingSamples(string domainName, int workerID, int totalWorkers, bool useFullGenerators = false)
 		{
-			string domainDirectory = @"B:\SAS_Data\" + domainName;
+			string domainDirectory = Path.Combine(DataPaths.DataFolder, domainName);
 			string samplesDirName = "samples";
 			if (useFullGenerators) samplesDirName = "samplesFULL";
 			string samplesDir = Path.Combine(domainDirectory, samplesDirName);
@@ -930,7 +930,7 @@ namespace PADD_WithNeuralNets
 			var problems = PADD_Support.SupportMethods.LoadSASProblemsForDomain(domainName);
 			foreach (var item in problems)
 			{
-				var statesFolderPrefix = @"B:\SAS_Data\";
+				var statesFolderPrefix = DataPaths.DataFolder;
 				var directory = Path.GetFileName(Path.GetDirectoryName(item.GetInputFilePath()));
 				var outputDir = Path.Combine(statesFolderPrefix, directory, "states");
 				if (!Directory.Exists(outputDir))
@@ -965,7 +965,7 @@ namespace PADD_WithNeuralNets
 			var problems = PADD_Support.SupportMethods.LoadSASProblemsForDomain(domainName);
 			foreach (var item in problems)
 			{
-				var statesFolderPrefix = @"B:\SAS_Data\";
+				var statesFolderPrefix = DataPaths.DataFolder;
 				var directory = Path.GetFileName(Path.GetDirectoryName(item.GetInputFilePath()));
 				var outputDir = Path.Combine(statesFolderPrefix, directory, "states");
 				if (!Directory.Exists(outputDir))
@@ -1014,7 +1014,7 @@ namespace PADD_WithNeuralNets
 			var problems = PADD_Support.SupportMethods.LoadSASProblemsForDomain(domainName);
 			foreach (var item in problems)
 			{
-				var statesFolderPrefix = @"B:\SAS_Data\";
+				var statesFolderPrefix = DataPaths.DataFolder;
 				var directory = Path.GetFileName(Path.GetDirectoryName(item.GetInputFilePath()));
 				var inputDir = Path.Combine(statesFolderPrefix, directory, "states");
 				var outputDir = Path.Combine(statesFolderPrefix, directory, "uniqueStates");
@@ -1081,7 +1081,7 @@ namespace PADD_WithNeuralNets
 		/// <param name="subgraphSizes"></param>
 		public static void trainAndSaveFeaturesGenerator(string domainName, List<int> subgraphSizes)
 		{
-			var outputDirectory = @"B:\SAS_Data\" + domainName + @"\featuresGen";
+			var outputDirectory = Path.Combine(DataPaths.DataFolder, domainName, "featuresGen");
 			if (!Directory.Exists(outputDirectory))
 				Directory.CreateDirectory(outputDirectory);
 
@@ -1198,7 +1198,7 @@ namespace PADD_WithNeuralNets
 		public static List<IntLabeledGraph> sampleGraphs(string domainName)
 		{
 			List<IntLabeledGraph> res = new List<IntLabeledGraph>();
-			string statesFolder = Path.Combine(@"B:\SAS_Data\", domainName, "uniqueStates");
+			string statesFolder = Path.Combine(DataPaths.DataFolder, domainName, "uniqueStates");
 
 			int samplesPerFile = 1000;
 			Random r = new Random(123);
@@ -1298,11 +1298,11 @@ namespace PADD_WithNeuralNets
 			string state = "[1 0 2 0 3 2x4 3 0 5 1 3";
 
 			//string samplesFolder = Path.Combine(SAS_all_WithoutAxioms, "zenotravel", "trainingSamples");
-			string samplesFolder = @"B:\iterativeTraining";
+			string samplesFolder = Path.Combine(DataPaths.DataFolder, "iterativeTraining");
 			//string samplesFolder = @"B:\trainingSamplesLarge2";
 
 			if (isBlocks)
-				samplesFolder = @"B:\iterativeTraining Blocks";
+				samplesFolder = Path.Combine(DataPaths.DataFolder, "iterativeTraining Blocks");
 			//string samplesFolder = @"B:\trainingSamplesLarge2";
 
 			int subgraphSize = 4;

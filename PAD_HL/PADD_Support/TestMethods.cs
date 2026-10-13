@@ -545,7 +545,7 @@ namespace PADD_Support
 				{
 					Directory.CreateDirectory(heapsResultsFolder);
 				}
-				using (var writer = new StreamWriter(heapsResultsFolder + "\\" + ds.GetName() + ".txt"))
+				using (var writer = new StreamWriter(Path.Combine(heapsResultsFolder, ds.GetName() + ".txt")))
 				{
 					var directories = Directory.EnumerateDirectories(domainsFolder);
 					foreach (var directory in directories)
@@ -554,7 +554,7 @@ namespace PADD_Support
 						foreach (var item in files)
 						{
 							logger.Log(" ----- new problem ----- ");
-							logger.Log(directory + "\\" + item);
+							logger.Log(Path.Combine(directory, item));
 
 							d = new Problem(item, false);
 							//ast = new AStarSearch(d, new FFHeuristic(d));

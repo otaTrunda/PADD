@@ -37,7 +37,7 @@ namespace PADD_WithNeuralNets
 
 			//runNetworks("blocks", 0, 1, false, 30, "FastForward", HeuristicType.FF); return;
 
-			SupportMethods.testNeuralNetHeuristic(Path.Combine(SAS_all_WithoutAxioms, "zenotravel", "pfile8.sas"), @"B:\SAS_Data\zenotravel\uniqueSamplesFULL\c_1000000\4_ff,FULL_good6\trainedNet.bin", @"B:\SAS_Data\zenotravel\featuresGen\generator_4_FULL.bin", 10, "zenotravel", false); return;
+			SupportMethods.testNeuralNetHeuristic(Path.Combine(SAS_all_WithoutAxioms, "zenotravel", "pfile8.sas"), Path.Combine(DataPaths.DataFolder, "zenotravel", "uniqueSamplesFULL", "c_1000000", "4_ff,FULL_good6", "trainedNet.bin"), Path.Combine(DataPaths.DataFolder, "zenotravel", "featuresGen", "generator_4_FULL.bin"), 10, "zenotravel", false); return;
 
 			//runNetworks("zenotravel", int.Parse(args[0]), int.Parse(args[1]), storeAdditionalSamples: false, architecture: args[2], timeMinutes: args.Length > 3 ? int.Parse(args[3]) : 30); return;
 
@@ -190,7 +190,7 @@ namespace PADD_WithNeuralNets
 				//PADD_Support.SupportMethods.createStatesDB(Path.Combine(SAS_all_WithoutAxioms, "zenotravel", "pfile3.sas"), new DomainDependentSolvers.Zenotravel.ZenotravelSolver());
 
 				//PADD_Support.SupportMethods.createStatesDBForDomain(Path.Combine(SAS_all_WithoutAxioms, "zenotravel"), Path.Combine(SAS_all_WithoutAxioms, "zenotravel", "trainingSamples"), new DomainDependentSolvers.Zenotravel.ZenotravelSolver(), 10000);
-				PADD_Support.SupportMethods.createStatesDBForDomain(Path.Combine(SAS_all_WithoutAxioms, "zenotravel"), "B:\\trainingSamplesLarge", new PADD.DomainDependentSolvers.Zenotravel.ZenotravelSolver(), 1000000);
+				PADD_Support.SupportMethods.createStatesDBForDomain(Path.Combine(SAS_all_WithoutAxioms, "zenotravel"), Path.Combine(DataPaths.DataFolder, "trainingSamplesLarge"), new PADD.DomainDependentSolvers.Zenotravel.ZenotravelSolver(), 1000000);
 			}
 
 			if (args.Length == 3 && args[0] == "createHistograms_Results")
