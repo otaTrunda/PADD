@@ -6,7 +6,7 @@ namespace PAD.Planner.Heaps
     /// <summary>
     /// Implementation of a non-generic version of sorted set heap.
     /// </summary>
-    public class SortedSetHeap : SortedSetHeap<ISearchNode>, IHeap
+    public class SortedSetHeap : SortedSetHeap<ISearchNode>, ISearchHeap
     {
     }
 

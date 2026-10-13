@@ -22,7 +22,7 @@ namespace PAD.Tests
         /// <returns>Filepath to the test case.</returns>
         private static string GetFilePath(string fileName)
         {
-            return $@"..\..\PlannerTestCases\{fileName}";
+            return TestFiles.GetPath("PlannerTestCases", fileName);
         }
 
         [TestMethod]
@@ -35,14 +35,14 @@ namespace PAD.Tests
             Assert.AreEqual(12, heuristic.GetValue(sasProblem.GetInitialState()));
             Assert.AreEqual(12, heuristic.GetValue(sasProblem.GetGoalConditions()));
             Assert.AreEqual(12, heuristic.GetValue(sasProblem.GetGoalConditions().GetCorrespondingRelativeStates(sasProblem).First()));
-            Assert.AreEqual("Additive Relaxation Heuristic", heuristic.GetName());
+            Assert.AreEqual("Additive Relaxation Heuristic", heuristic.GetDescription());
             Assert.AreEqual(3, heuristic.GetCallsCount());
 
             var heuristic2 = new AdditiveRelaxationHeuristic(pddlProblem);
             Assert.AreEqual(5, heuristic2.GetValue(pddlProblem.GetInitialState()));
             Assert.AreEqual(5, heuristic2.GetValue(pddlProblem.GetGoalConditions()));
             Assert.AreEqual(5, heuristic2.GetValue(pddlProblem.GetGoalConditions().GetCorrespondingRelativeStates(pddlProblem).First()));
-            Assert.AreEqual("Additive Relaxation Heuristic", heuristic2.GetName());
+            Assert.AreEqual("Additive Relaxation Heuristic", heuristic2.GetDescription());
             Assert.AreEqual(3, heuristic2.GetCallsCount());
         }
 
@@ -59,7 +59,7 @@ namespace PAD.Tests
             Assert.AreEqual(0, heuristic.GetValue(pddlProblem.GetInitialState()));
             Assert.AreEqual(0, heuristic.GetValue(pddlProblem.GetGoalConditions()));
             Assert.AreEqual(0, heuristic.GetValue(pddlProblem.GetGoalConditions().GetCorrespondingRelativeStates(pddlProblem).First()));
-            Assert.AreEqual("Blind Heuristic", heuristic.GetName());
+            Assert.AreEqual("Blind Heuristic", heuristic.GetDescription());
             Assert.AreEqual(6, heuristic.GetCallsCount());
         }
 
@@ -73,14 +73,14 @@ namespace PAD.Tests
             Assert.AreEqual(9, heuristic.GetValue(sasProblem.GetInitialState()));
             Assert.AreEqual(9, heuristic.GetValue(sasProblem.GetGoalConditions()));
             Assert.AreEqual(9, heuristic.GetValue(sasProblem.GetGoalConditions().GetCorrespondingRelativeStates(sasProblem).First()));
-            Assert.AreEqual("FF Heuristic", heuristic.GetName());
+            Assert.AreEqual("FF Heuristic", heuristic.GetDescription());
             Assert.AreEqual(3, heuristic.GetCallsCount());
 
             var heuristic2 = new FFHeuristic(pddlProblem);
             Assert.AreEqual(5, heuristic2.GetValue(pddlProblem.GetInitialState()));
             Assert.AreEqual(5, heuristic2.GetValue(pddlProblem.GetGoalConditions()));
             Assert.AreEqual(5, heuristic2.GetValue(pddlProblem.GetGoalConditions().GetCorrespondingRelativeStates(pddlProblem).First()));
-            Assert.AreEqual("FF Heuristic", heuristic2.GetName());
+            Assert.AreEqual("FF Heuristic", heuristic2.GetDescription());
             Assert.AreEqual(3, heuristic2.GetCallsCount());
         }
 
@@ -111,14 +111,14 @@ namespace PAD.Tests
             Assert.AreEqual(12, heuristic.GetValue(sasProblem.GetInitialState()));
             Assert.AreEqual(12, heuristic.GetValue(sasProblem.GetGoalConditions()));
             Assert.AreEqual(12, heuristic.GetValue(sasProblem.GetGoalConditions().GetCorrespondingRelativeStates(sasProblem).First()));
-            Assert.AreEqual("Max Heuristic of (Additive Relaxation Heuristic, Max Relaxation Heuristic)", heuristic.GetName());
+            Assert.AreEqual("Max Heuristic of (Additive Relaxation Heuristic, Max Relaxation Heuristic)", heuristic.GetDescription());
             Assert.AreEqual(3, heuristic.GetCallsCount());
 
             var heuristic2 = new MaxHeuristic(new AdditiveRelaxationHeuristic(pddlProblem), new MaxRelaxationHeuristic(pddlProblem));
             Assert.AreEqual(5, heuristic2.GetValue(pddlProblem.GetInitialState()));
             Assert.AreEqual(5, heuristic2.GetValue(pddlProblem.GetGoalConditions()));
             Assert.AreEqual(5, heuristic2.GetValue(pddlProblem.GetGoalConditions().GetCorrespondingRelativeStates(pddlProblem).First()));
-            Assert.AreEqual("Max Heuristic of (Additive Relaxation Heuristic, Max Relaxation Heuristic)", heuristic2.GetName());
+            Assert.AreEqual("Max Heuristic of (Additive Relaxation Heuristic, Max Relaxation Heuristic)", heuristic2.GetDescription());
             Assert.AreEqual(3, heuristic2.GetCallsCount());
         }
 
@@ -132,14 +132,14 @@ namespace PAD.Tests
             Assert.AreEqual(2, heuristic.GetValue(sasProblem.GetInitialState()));
             Assert.AreEqual(2, heuristic.GetValue(sasProblem.GetGoalConditions()));
             Assert.AreEqual(2, heuristic.GetValue(sasProblem.GetGoalConditions().GetCorrespondingRelativeStates(sasProblem).First()));
-            Assert.AreEqual("Max Relaxation Heuristic", heuristic.GetName());
+            Assert.AreEqual("Max Relaxation Heuristic", heuristic.GetDescription());
             Assert.AreEqual(3, heuristic.GetCallsCount());
 
             var heuristic2 = new MaxRelaxationHeuristic(pddlProblem);
             Assert.AreEqual(2, heuristic2.GetValue(pddlProblem.GetInitialState()));
             Assert.AreEqual(2, heuristic2.GetValue(pddlProblem.GetGoalConditions()));
             Assert.AreEqual(2, heuristic2.GetValue(pddlProblem.GetGoalConditions().GetCorrespondingRelativeStates(pddlProblem).First()));
-            Assert.AreEqual("Max Relaxation Heuristic", heuristic2.GetName());
+            Assert.AreEqual("Max Relaxation Heuristic", heuristic2.GetDescription());
             Assert.AreEqual(3, heuristic2.GetCallsCount());
         }
 
@@ -153,14 +153,14 @@ namespace PAD.Tests
             Assert.AreEqual(2, heuristic.GetValue(sasProblem.GetInitialState()));
             Assert.AreEqual(2, heuristic.GetValue(sasProblem.GetGoalConditions()));
             Assert.AreEqual(2, heuristic.GetValue(sasProblem.GetGoalConditions().GetCorrespondingRelativeStates(sasProblem).First()));
-            Assert.AreEqual("Min Heuristic of (Additive Relaxation Heuristic, Max Relaxation Heuristic)", heuristic.GetName());
+            Assert.AreEqual("Min Heuristic of (Additive Relaxation Heuristic, Max Relaxation Heuristic)", heuristic.GetDescription());
             Assert.AreEqual(3, heuristic.GetCallsCount());
 
             var heuristic2 = new MinHeuristic(new AdditiveRelaxationHeuristic(pddlProblem), new MaxRelaxationHeuristic(pddlProblem));
             Assert.AreEqual(2, heuristic2.GetValue(pddlProblem.GetInitialState()));
             Assert.AreEqual(2, heuristic2.GetValue(pddlProblem.GetGoalConditions()));
             Assert.AreEqual(2, heuristic2.GetValue(pddlProblem.GetGoalConditions().GetCorrespondingRelativeStates(pddlProblem).First()));
-            Assert.AreEqual("Min Heuristic of (Additive Relaxation Heuristic, Max Relaxation Heuristic)", heuristic2.GetName());
+            Assert.AreEqual("Min Heuristic of (Additive Relaxation Heuristic, Max Relaxation Heuristic)", heuristic2.GetDescription());
             Assert.AreEqual(3, heuristic2.GetCallsCount());
         }
 
@@ -171,7 +171,7 @@ namespace PAD.Tests
 
             var heuristic = new PDBHeuristic(sasProblem);
             Assert.AreEqual(8, heuristic.GetValue(sasProblem.GetInitialState()));
-            Assert.AreEqual("PDB Heuristic", heuristic.GetName());
+            Assert.AreEqual("PDB Heuristic", heuristic.GetDescription());
             Assert.AreEqual(1, heuristic.GetCallsCount());
         }
 
@@ -185,14 +185,14 @@ namespace PAD.Tests
             Assert.AreEqual(9, heuristic.GetValue(sasProblem.GetInitialState()));
             Assert.AreEqual(9, heuristic.GetValue(sasProblem.GetGoalConditions()));
             Assert.AreEqual(9, heuristic.GetValue(sasProblem.GetGoalConditions().GetCorrespondingRelativeStates(sasProblem).First()));
-            Assert.AreEqual("Perfect Relaxation Heuristic", heuristic.GetName());
+            Assert.AreEqual("Perfect Relaxation Heuristic", heuristic.GetDescription());
             Assert.AreEqual(3, heuristic.GetCallsCount());
 
             var heuristic2 = new PerfectRelaxationHeuristic(pddlProblem);
             Assert.AreEqual(5, heuristic2.GetValue(pddlProblem.GetInitialState()));
             Assert.AreEqual(5, heuristic2.GetValue(pddlProblem.GetGoalConditions()));
             Assert.AreEqual(5, heuristic2.GetValue(pddlProblem.GetGoalConditions().GetCorrespondingRelativeStates(pddlProblem).First()));
-            Assert.AreEqual("Perfect Relaxation Heuristic", heuristic2.GetName());
+            Assert.AreEqual("Perfect Relaxation Heuristic", heuristic2.GetDescription());
             Assert.AreEqual(3, heuristic2.GetCallsCount());
         }
 
@@ -206,14 +206,14 @@ namespace PAD.Tests
             Assert.AreEqual(1.0/7.0, heuristic.GetValue(sasProblem.GetInitialState()));
             Assert.AreEqual(1.0/4.0, heuristic.GetValue(sasProblem.GetGoalConditions()));
             Assert.AreEqual(1.0/7.0, heuristic.GetValue(sasProblem.GetGoalConditions().GetCorrespondingRelativeStates(sasProblem).First()));
-            Assert.AreEqual("State Size Heuristic", heuristic.GetName());
+            Assert.AreEqual("State Size Heuristic", heuristic.GetDescription());
             Assert.AreEqual(3, heuristic.GetCallsCount());
 
             var heuristic2 = new StateSizeHeuristic();
             Assert.AreEqual(1.0/5.0, heuristic2.GetValue(pddlProblem.GetInitialState()));
             Assert.AreEqual(1.0/2.0, heuristic2.GetValue(pddlProblem.GetGoalConditions()));
             Assert.AreEqual(1.0/2.0, heuristic2.GetValue(pddlProblem.GetGoalConditions().GetCorrespondingRelativeStates(pddlProblem).First()));
-            Assert.AreEqual("State Size Heuristic", heuristic2.GetName());
+            Assert.AreEqual("State Size Heuristic", heuristic2.GetDescription());
             Assert.AreEqual(3, heuristic2.GetCallsCount());
         }
 
@@ -235,7 +235,7 @@ namespace PAD.Tests
             Assert.AreEqual(1, heuristic.GetValue(new Planner.SAS.ConditionsClause(new Planner.SAS.Conditions(new Planner.SAS.Assignment(0, 1), new Planner.SAS.Assignment(1, 1)), new Planner.SAS.Conditions(new Planner.SAS.Assignment(2, 1)))));
             Assert.AreEqual(int.MaxValue, heuristic.GetValue(new Planner.SAS.ConditionsContradiction()));
             Assert.AreEqual(4, heuristic.GetValue(sasProblem.GetGoalConditions().GetCorrespondingRelativeStates(sasProblem).First()));
-            Assert.AreEqual("STRIPS Heuristic", heuristic.GetName());
+            Assert.AreEqual("STRIPS Heuristic", heuristic.GetDescription());
             Assert.AreEqual(11, heuristic.GetCallsCount());
 
             var data = new PDDLInputData(GetFilePath("TC_Gripper_D.pddl"), GetFilePath("TC_Gripper_P.pddl"));
@@ -254,7 +254,7 @@ namespace PAD.Tests
             Assert.AreEqual(1, heuristic2.GetValue(new Planner.PDDL.Conditions(new Planner.PDDL.PredicateExpression(atPred, idManager), evaluationManager)));
             Assert.AreEqual(1, heuristic2.GetValue(new Planner.PDDL.ConditionsCNF(new HashSet<Planner.PDDL.IConjunctCNF> { new Planner.PDDL.PredicateLiteralCNF(new Planner.PDDL.PredicateExpression(atPred, idManager), false) }, evaluationManager, null)));
             Assert.AreEqual(2, heuristic2.GetValue(pddlProblem.GetGoalConditions().GetCorrespondingRelativeStates(pddlProblem).First()));
-            Assert.AreEqual("STRIPS Heuristic", heuristic2.GetName());
+            Assert.AreEqual("STRIPS Heuristic", heuristic2.GetDescription());
             Assert.AreEqual(7, heuristic2.GetCallsCount());
         }
 
@@ -268,14 +268,14 @@ namespace PAD.Tests
             Assert.AreEqual(14, heuristic.GetValue(sasProblem.GetInitialState()));
             Assert.AreEqual(14, heuristic.GetValue(sasProblem.GetGoalConditions()));
             Assert.AreEqual(14, heuristic.GetValue(sasProblem.GetGoalConditions().GetCorrespondingRelativeStates(sasProblem).First()));
-            Assert.AreEqual("Sum Heuristic of (Additive Relaxation Heuristic, Max Relaxation Heuristic)", heuristic.GetName());
+            Assert.AreEqual("Sum Heuristic of (Additive Relaxation Heuristic, Max Relaxation Heuristic)", heuristic.GetDescription());
             Assert.AreEqual(3, heuristic.GetCallsCount());
 
             var heuristic2 = new SumHeuristic(new AdditiveRelaxationHeuristic(pddlProblem), new MaxRelaxationHeuristic(pddlProblem));
             Assert.AreEqual(7, heuristic2.GetValue(pddlProblem.GetInitialState()));
             Assert.AreEqual(7, heuristic2.GetValue(pddlProblem.GetGoalConditions()));
             Assert.AreEqual(7, heuristic2.GetValue(pddlProblem.GetGoalConditions().GetCorrespondingRelativeStates(pddlProblem).First()));
-            Assert.AreEqual("Sum Heuristic of (Additive Relaxation Heuristic, Max Relaxation Heuristic)", heuristic2.GetName());
+            Assert.AreEqual("Sum Heuristic of (Additive Relaxation Heuristic, Max Relaxation Heuristic)", heuristic2.GetDescription());
             Assert.AreEqual(3, heuristic2.GetCallsCount());
         }
 
@@ -292,14 +292,14 @@ namespace PAD.Tests
             Assert.AreEqual(0, heuristic.GetValue(new Planner.SAS.State(1, 1, 1, 1, 0, 0, 0)));
             Assert.AreEqual(12, heuristic.GetValue(sasProblem.GetGoalConditions()));
             Assert.AreEqual(12, heuristic.GetValue(sasProblem.GetGoalConditions().GetCorrespondingRelativeStates(sasProblem).First()));
-            Assert.AreEqual("Weighted STRIPS Heuristic (weight = 3)", heuristic.GetName());
+            Assert.AreEqual("Weighted STRIPS Heuristic (weight = 3)", heuristic.GetDescription());
             Assert.AreEqual(6, heuristic.GetCallsCount());
 
             var heuristic2 = new WeightedHeuristic(new StripsHeuristic(pddlProblem), 9);
             Assert.AreEqual(18, heuristic2.GetValue(pddlProblem.GetInitialState()));
             Assert.AreEqual(18, heuristic2.GetValue(pddlProblem.GetGoalConditions()));
             Assert.AreEqual(18, heuristic2.GetValue(pddlProblem.GetGoalConditions().GetCorrespondingRelativeStates(pddlProblem).First()));
-            Assert.AreEqual("Weighted STRIPS Heuristic (weight = 9)", heuristic2.GetName());
+            Assert.AreEqual("Weighted STRIPS Heuristic (weight = 9)", heuristic2.GetDescription());
             Assert.AreEqual(3, heuristic2.GetCallsCount());
         }
 
@@ -313,14 +313,14 @@ namespace PAD.Tests
             Assert.IsTrue(heuristic.GetValue(sasProblem.GetInitialState()) > 0);
             Assert.IsTrue(heuristic.GetValue(sasProblem.GetGoalConditions()) > 0);
             Assert.IsTrue(heuristic.GetValue(sasProblem.GetGoalConditions().GetCorrespondingRelativeStates(sasProblem).First()) > 0);
-            Assert.IsTrue(heuristic.GetName().Contains("Weighted Sum Heuristic of"));
+            Assert.IsTrue(heuristic.GetDescription().Contains("Weighted Sum Heuristic of"));
             Assert.AreEqual(3, heuristic.GetCallsCount());
 
             var heuristic2 = new WeightedSumHeuristic(true, Tuple.Create((IHeuristic)new AdditiveRelaxationHeuristic(pddlProblem), 3.0), Tuple.Create((IHeuristic)new MaxRelaxationHeuristic(pddlProblem), 7.0));
             Assert.IsTrue(heuristic2.GetValue(pddlProblem.GetInitialState()) > 0);
             Assert.IsTrue(heuristic2.GetValue(pddlProblem.GetGoalConditions()) > 0);
             Assert.IsTrue(heuristic2.GetValue(pddlProblem.GetGoalConditions().GetCorrespondingRelativeStates(pddlProblem).First()) > 0);
-            Assert.IsTrue(heuristic.GetName().Contains("Weighted Sum Heuristic of"));
+            Assert.IsTrue(heuristic.GetDescription().Contains("Weighted Sum Heuristic of"));
             Assert.AreEqual(3, heuristic2.GetCallsCount());
         }
     }

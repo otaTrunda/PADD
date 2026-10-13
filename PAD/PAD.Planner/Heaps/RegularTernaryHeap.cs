@@ -5,7 +5,7 @@ namespace PAD.Planner.Heaps
     /// <summary>
     /// Implementation of a non-generic version of regular ternary heap, used in search algorithms.
     /// </summary>
-    public class RegularTernaryHeap : RegularTernaryHeap<ISearchNode>, IHeap
+    public class RegularTernaryHeap : RegularTernaryHeap<ISearchNode>, ISearchHeap
     {
     }
 

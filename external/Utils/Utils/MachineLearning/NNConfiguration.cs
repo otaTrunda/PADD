@@ -7,7 +7,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using Newtonsoft.Json.Linq;
 using Utils;
-using UtilsNetStandard.ExtensionMethods;
+using Utils.ExtensionMethods;
 using System.IO;
 using Utils.Serialization;
 

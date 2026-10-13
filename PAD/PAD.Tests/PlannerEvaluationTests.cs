@@ -144,14 +144,14 @@ namespace PAD.Tests
 
         private static double PTest(string name)
         {
-            string domainFilePath = $@"..\..\TestCases_IPC\PDDL\{name}_domain.pddl";
-            string problemFilePath = $@"..\..\TestCases_IPC\PDDL\{name}_problem.pddl";
+            string domainFilePath = TestFiles.GetPath("TestCases_IPC", "PDDL", $"{name}_domain.pddl");
+            string problemFilePath = TestFiles.GetPath("TestCases_IPC", "PDDL", $"{name}_problem.pddl");
             return Search(new Planner.PDDL.Problem(new PDDLInputData(domainFilePath, problemFilePath)));
         }
 
         private static double STest(string name)
         {
-            string filePath = $@"..\..\TestCases_IPC\SAS\{name}.sas";
+            string filePath = TestFiles.GetPath("TestCases_IPC", "SAS", $"{name}.sas");
             return Search(new Planner.SAS.Problem(new SASInputData(filePath)));
         }
 

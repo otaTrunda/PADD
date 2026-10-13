@@ -6,7 +6,7 @@ namespace PAD.Planner.Heaps
     /// <summary>
     /// Implementation of a non-generic version of simple stack.
     /// </summary>
-    public class SimpleStack : SimpleStack<ISearchNode>, IHeap
+    public class SimpleStack : SimpleStack<ISearchNode>, ISearchHeap
     {
     }
 

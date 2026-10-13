@@ -186,7 +186,7 @@ namespace PAD.Planner.PDDL
                 if (substitution.TryGetValue(parameter.ParameterNameId, out value))
                 {
                     // constant name
-                    return IdManager.Constants.GetNameFromId(value);
+                    return IdManager.Constants.GetNameFromID(value);
                 }
                 else
                 {

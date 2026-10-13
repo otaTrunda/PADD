@@ -21,7 +21,7 @@ namespace PAD.Tests.PDDL
         /// <returns>Filepath to the test case.</returns>
         private static string GetFilePath(string fileName)
         {
-            return $@"..\..\PDDL\LoaderGrammarTestCases\{fileName}";
+            return TestFiles.GetPath("PDDL", "LoaderGrammarTestCases", fileName);
         }
 
         [TestMethod]

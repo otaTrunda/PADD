@@ -22,7 +22,7 @@ namespace PAD.Tests
         /// <returns>Filepath to the test case.</returns>
         private static string GetFilePath(string fileName)
         {
-            return $@"..\..\PlannerTestCases\{fileName}";
+            return TestFiles.GetPath("PlannerTestCases", fileName);
         }
 
         [TestMethod]

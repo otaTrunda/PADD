@@ -22,7 +22,7 @@ namespace PAD.Tests.PDDL
         /// <returns>Filepath to the test case.</returns>
         private static string GetFilePath(string fileName)
         {
-            return $@"..\..\PDDL\LoaderFullTestCases\{fileName}";
+            return TestFiles.GetPath("PDDL", "LoaderFullTestCases", fileName);
         }
 
         [TestMethod]

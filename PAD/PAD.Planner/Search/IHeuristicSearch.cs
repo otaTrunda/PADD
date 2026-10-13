@@ -36,6 +36,6 @@ namespace PAD.Planner.Search
         /// Gets the search procedure description.
         /// </summary>
         /// <returns>Search procedure description.</returns>
-        string GetName();
+        string GetDescription();
     }
 }

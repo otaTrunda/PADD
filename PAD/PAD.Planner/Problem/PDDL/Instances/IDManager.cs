@@ -165,7 +165,7 @@ namespace PAD.Planner.PDDL
         /// </summary>
         /// <param name="id">Mapped entity ID.</param>
         /// <returns>Original entity name.</returns>
-        public string GetNameFromId(int id)
+        public string GetNameFromID(int id)
         {
             if (id == ObjectFunctionTerm.UndefinedValue)
             {
@@ -189,7 +189,7 @@ namespace PAD.Planner.PDDL
         /// </summary>
         /// <param name="id">Mapped entity ID.</param>
         /// <returns>Number of arguments of the entity.</returns>
-        public int GetNumberOfArgumentsFromId(int id)
+        public int GetNumberOfArgumentsFromID(int id)
         {
             foreach (var item in NameWithArgToId)
             {

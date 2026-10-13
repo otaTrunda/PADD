@@ -9,6 +9,14 @@ namespace Utils.IO
 {
 	public static class IO_Utils
 	{
+		/// <summary>
+		/// Tab-separated variant (the original signature, used by the thesis code).
+		/// </summary>
+		public static List<List<string>> readTSV(string tsvFile, bool containsHeader)
+		{
+			return readTSV(tsvFile, "\t", containsHeader);
+		}
+
 		public static List<List<string>> readTSV(string tsvFile, string delimiter = "\t", bool containsHeader = false)
 		{
 			var separators = new[] { delimiter };

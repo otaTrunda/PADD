@@ -31,7 +31,7 @@ namespace PAD.Planner.Search
         /// <summary>
         /// List of used heaps with open nodes.
         /// </summary>
-        private List<IHeap> OpenLists { get; }
+        private List<ISearchHeap> OpenLists { get; }
 
         /// <summary>
         /// Number of all open nodes.
@@ -52,10 +52,10 @@ namespace PAD.Planner.Search
         /// </summary>
         /// <param name="problem">Planning problem.</param>
         /// <param name="heuristics">Heuristics.</param>
-        public MultiHeuristicAStarSearch(ISearchableProblem problem, List<ISearchableHeuristic> heuristics) : base(problem, heuristics.First(), GetDefaultHeap())
+        public MultiHeuristicAStarSearch(ISearchableProblem problem, IEnumerable<ISearchableHeuristic> heuristics) : base(problem, heuristics.First(), GetDefaultHeap())
         {
-            Heuristics = heuristics;
-            OpenLists = new List<IHeap>(Heuristics.Count);
+            Heuristics = heuristics.ToList();
+            OpenLists = new List<ISearchHeap>(Heuristics.Count);
 
             for (int i = 0; i < Heuristics.Count; ++i)
             {
@@ -67,7 +67,7 @@ namespace PAD.Planner.Search
         /// Specifies the default heap used.
         /// </summary>
         /// <returns>Default heap.</returns>
-        protected new static IHeap GetDefaultHeap()
+        protected new static ISearchHeap GetDefaultHeap()
         {
             return new FibonacciHeap();
         }
@@ -135,12 +135,30 @@ namespace PAD.Planner.Search
         /// <param name="appliedOperator">Predecessor operator.</param>
         protected override void ComputeHeuristicAndInsertNewOpenNode(ISearchNode node, int gValue, ISearchNode predecessor, IOperator appliedOperator)
         {
+            // With two or more heuristics, the second one is evaluated first and its value is passed to all the other heuristics
+            // as a hint (SetNextCallHint). In the thesis experiments, the second heuristic is FF and the hint gives its value to
+            // the learned heuristics. (Reconstructed from the thesis version of PAD, which is not available.)
+            bool useHint = NumberOfOpenLists >= 2;
+            double hint = useHint ? Heuristics[1].GetValue(node, predecessor, appliedOperator) : 0;
+
             for (int i = 0; i < NumberOfOpenLists; ++i)
             {
                 Heuristic = Heuristics[i];
                 OpenNodes = OpenLists[i];
 
-                double hValue = Heuristic.GetValue(node);
+                double hValue;
+                if (useHint && i == 1)
+                {
+                    hValue = hint;
+                }
+                else
+                {
+                    if (useHint)
+                    {
+                        Heuristic.SetNextCallHint(hint);
+                    }
+                    hValue = Heuristic.GetValue(node, predecessor, appliedOperator);
+                }
                 if (!double.IsInfinity(hValue)) // Infinity heuristic indicates dead-end
                 {
                     OpenNodes.Add(ComputeNewOpenNodeValueWithTieBreakingRule(gValue, hValue), node);
@@ -195,7 +213,7 @@ namespace PAD.Planner.Search
         /// Gets the search procedure description.
         /// </summary>
         /// <returns>Search procedure description.</returns>
-        public override string GetName()
+        public override string GetDescription()
         {
             return (SearchType == SearchType.Forward) ? "Multi-Heuristic A* Search" : "Multi-Heuristic A* Search (Backward)";
         }

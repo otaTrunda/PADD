@@ -6,7 +6,7 @@ namespace PAD.Planner.Heaps
     /// <summary>
     /// Implementation of a non-generic version of regular binary heap, used in search algorithms.
     /// </summary>
-    public class RegularBinaryHeap : RegularBinaryHeap<ISearchNode>, IHeap
+    public class RegularBinaryHeap : RegularBinaryHeap<ISearchNode>, ISearchHeap
     {
     }
 

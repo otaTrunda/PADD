@@ -6,7 +6,7 @@ namespace PAD.Planner.Heaps
     /// <summary>
     /// Implementation of a non-generic version of fibonacci heap, used in search algorithms.
     /// </summary>
-    public class FibonacciHeap2 : FibonacciHeap2<ISearchNode>, IHeap
+    public class FibonacciHeap2 : FibonacciHeap2<ISearchNode>, ISearchHeap
     {
     }
 

@@ -464,7 +464,7 @@ namespace PAD.Planner.PDDL
                 foreach (var objectFunction in ObjectFunctions)
                 {
                     string functionAtom = objectFunction.Key.ToString(IdManager.Functions);
-                    string constValue = IdManager.Constants.GetNameFromId(objectFunction.Value);
+                    string constValue = IdManager.Constants.GetNameFromID(objectFunction.Value);
                     itemsList.Add($"(= {functionAtom} {constValue})");
                 }
             }

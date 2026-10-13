@@ -124,7 +124,11 @@ namespace TSP
             string[] points = result.Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
             if (points.Length != inp.nodesCount)
             {
+#if WINFORMS_UI
                 System.Windows.Forms.MessageBox.Show("Spatna delka reseni.\nReseni ma mit delku " + inp.nodesCount + ". Vase reseni ma delku " + points.Length);
+#else
+                Console.Error.WriteLine("Spatna delka reseni.\nReseni ma mit delku " + inp.nodesCount + ". Vase reseni ma delku " + points.Length);
+#endif
                 return null;
             }
             TSPSolution sol = new TSPSolution(inp);

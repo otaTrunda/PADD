@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using MathNet.Numerics.LinearAlgebra;
 using Utils.Serialization;
 using Utils.ExtensionMethods;
-using UtilsNetStandard.ExtensionMethods;
 using System.IO;
 
 namespace Utils.Transformations

@@ -5,7 +5,7 @@ namespace PAD.Planner.Heaps
     /// <summary>
     /// Common interface for non-generic search heaps, used in search algorithms.
     /// </summary>
-    public interface IHeap : IHeap<double, ISearchNode>
+    public interface ISearchHeap : IHeap<double, ISearchNode>
     {
     }
 

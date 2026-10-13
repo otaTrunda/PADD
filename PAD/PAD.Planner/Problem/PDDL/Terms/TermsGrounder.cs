@@ -73,7 +73,7 @@ namespace PAD.Planner.PDDL
         {
             List<ITerm> groundedTerms = new List<ITerm>();
             atom.GetTerms().ForEach(term => groundedTerms.Add(GroundTerm(term, substitution)));
-            return new Atom(atom.GetNameId(), groundedTerms);
+            return new Atom(atom.GetNameID(), groundedTerms);
         }
 
         /// <summary>
@@ -87,7 +87,7 @@ namespace PAD.Planner.PDDL
         {
             List<ITerm> groundedTerms = new List<ITerm>();
             atom.GetTerms().ForEach(term => groundedTerms.Add(GroundTermDeep(term, substitution, referenceState)));
-            return new Atom(atom.GetNameId(), groundedTerms);
+            return new Atom(atom.GetNameID(), groundedTerms);
         }
 
         /// <summary>

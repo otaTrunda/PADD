@@ -1,0 +1,15 @@
+<Project>
+  <!-- Settings shared by all projects in the repository. A project can override them in its own .csproj. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <!-- the projects keep their original Properties/AssemblyInfo.cs -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <!-- The code saves data with BinaryFormatter (Utils.Serialization.BinarySerialization), which .NET 9+ disables.
+         Together with the System.Runtime.Serialization.Formatters package (referenced by Utils) this re-enables it in executables.
+         Only safe for our own files, never for untrusted input. -->
+    <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+  </PropertyGroup>
+</Project>

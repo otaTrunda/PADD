@@ -7,7 +7,7 @@ namespace PAD.Planner.Heaps
     /// <summary>
     /// Implementation of a non-generic version of sorted dictionary heap.
     /// </summary>
-    public class SortedDictionaryHeap : SortedDictionaryHeap<ISearchNode>, IHeap
+    public class SortedDictionaryHeap : SortedDictionaryHeap<ISearchNode>, ISearchHeap
     {
     }
 

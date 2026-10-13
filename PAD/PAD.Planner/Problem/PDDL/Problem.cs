@@ -51,7 +51,7 @@ namespace PAD.Planner.PDDL
         /// <summary>
         /// ID manager of the planning problem.
         /// </summary>
-        public IdManager IdManager { set; get; }
+        public IdManager IDManager { set; get; }
 
         /// <summary>
         /// Evaluation manager of the planning problem.
@@ -68,12 +68,12 @@ namespace PAD.Planner.PDDL
             ProblemName = inputData.Problem.Name;
             OriginalInputData = inputData;
 
-            IdManager = new IdManager(inputData);
-            EvaluationManager = new EvaluationManager(new GroundingManager(inputData, IdManager));
+            IDManager = new IdManager(inputData);
+            EvaluationManager = new EvaluationManager(new GroundingManager(inputData, IDManager));
 
-            Operators = new LiftedOperators(inputData.Domain.Actions, IdManager, EvaluationManager);
-            InitialState = new State(inputData.Problem.Init, IdManager);
-            GoalConditions = new Conditions(inputData.Problem.Goal, null, IdManager, EvaluationManager);
+            Operators = new LiftedOperators(inputData.Domain.Actions, IDManager, EvaluationManager);
+            InitialState = new State(inputData.Problem.Init, IDManager);
+            GoalConditions = new Conditions(inputData.Problem.Goal, null, IDManager, EvaluationManager);
             RigidRelations = new RigidRelations(InitialState, Operators);
             TransitionsGenerator = new Lazy<TransitionsGenerator>(() => new TransitionsGenerator(this));
 

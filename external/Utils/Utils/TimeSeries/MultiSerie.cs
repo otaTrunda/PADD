@@ -5,7 +5,6 @@ using System.Text;
 using System.Threading.Tasks;
 using Utils.ExtensionMethods;
 using Utils.Algorithms;
-using UtilsNetStandard.ExtensionMethods;
 
 namespace Utils.TimeSeries
 {

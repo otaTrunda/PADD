@@ -4,7 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Msagl.Drawing;
+#if WINFORMS_UI
 using System.Windows.Forms;
+#endif
 using PADD_Support;
 using Utils.ExtensionMethods;
 
@@ -33,10 +35,12 @@ namespace PADD.DomainDependentSolvers.Zenotravel
 			this.problem = problem;
 		}
 
+#if WINFORMS_UI
 		public void showTravelGraph(ZenoTravelProblem problem, List<Person> onlyThesePersons = null)
 		{
 			singleSolver.showDeliveryGraph((onlyThesePersons == null ? problem.personsByIDs.Values.ToList() : onlyThesePersons), problem.planesByIDs.Values.First());
 		}
+#endif
 
 		/// <summary>
 		/// Returns length of a plan that solves the given problem.
@@ -402,6 +406,7 @@ namespace PADD.DomainDependentSolvers.Zenotravel
 			return g;
 		}
 
+#if WINFORMS_UI
 		public void showDeliveryGraph(List<Person> persons, Plane plane)
 		{
 			Form f = new Form();
@@ -411,6 +416,7 @@ namespace PADD.DomainDependentSolvers.Zenotravel
 			graphDrawer.Graph = createMSAGLGraph(persons, plane);
 			f.ShowDialog();
 		}
+#endif
 
 		/// <summary>
 		/// Edge represents a desire of some person to travel from <paramref name="from"/> to <paramref name="to"/>

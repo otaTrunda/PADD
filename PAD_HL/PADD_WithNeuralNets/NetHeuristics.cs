@@ -292,6 +292,8 @@ namespace PADD_WithNeuralNets
 	}
 	*/
 
+// BrightWire was removed (it will be replaced by another NN library); this code is excluded until then.
+#if BRIGHTWIRE
 	class NNHeuristic : Heuristic
 	{
 		public BrightWireNN network;
@@ -333,6 +335,7 @@ namespace PADD_WithNeuralNets
 			this.nextFFHeurResult = heuristicValue;
 		}
 	}
+#endif
 
 	class SimpleFFNetHeuristic : Heuristic
 	{
@@ -585,6 +588,8 @@ namespace PADD_WithNeuralNets
 
 	#endregion
 
+// BrightWire was removed (it will be replaced by another NN library); this code is excluded until then.
+#if BRIGHTWIRE
 	class FileBasedHeuristic : NNHeuristic
 	{
 		public FileBasedHeuristic(Problem p, string trainedNetworkFile, bool useNetwork = false) : base(p, trainedNetworkFile, useNetwork)
@@ -592,6 +597,7 @@ namespace PADD_WithNeuralNets
 			this.network = new FileBasedModel(trainedNetworkFile);
 		}
 	}
+#endif
 
 	public class FFNetHeuristicFactory
 	{

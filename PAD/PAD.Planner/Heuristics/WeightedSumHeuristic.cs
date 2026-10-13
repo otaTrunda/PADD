@@ -90,9 +90,9 @@ namespace PAD.Planner.Heuristics
         /// Gets the heuristic description.
         /// </summary>
         /// <returns>Heuristic description.</returns>
-        public override string GetName()
+        public override string GetDescription()
         {
-            var heuristicsDescription = Heuristics.Select(heuristic => $"({heuristic.Item2} * {heuristic.Item1.GetName()})");
+            var heuristicsDescription = Heuristics.Select(heuristic => $"({heuristic.Item2} * {heuristic.Item1.GetDescription()})");
             return $"Weighted Sum Heuristic of ({string.Join(", ", heuristicsDescription)})";
         }
     }

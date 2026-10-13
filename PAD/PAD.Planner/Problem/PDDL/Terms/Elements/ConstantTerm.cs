@@ -33,7 +33,7 @@ namespace PAD.Planner.PDDL
         /// <returns>String representation.</returns>
         public override string ToString()
         {
-            return (IdManager != null) ? IdManager.Constants.GetNameFromId(NameId) : NameId.ToString();
+            return (IdManager != null) ? IdManager.Constants.GetNameFromID(NameId) : NameId.ToString();
         }
 
         /// <summary>

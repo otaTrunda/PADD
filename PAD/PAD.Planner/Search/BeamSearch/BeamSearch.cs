@@ -22,7 +22,7 @@ namespace PAD.Planner.Search
         /// <param name="heap">Heap collection (if not specified, red-black heap will be used).</param>
         /// <param name="beamWidth">Beam width (default width is 2).</param>
         /// <param name="loggingEnabled">Is logging of the search enabled?</param>
-        public BeamSearch(ISearchableProblem problem, ISearchableHeuristic heuristic = null, IHeap heap = null, int beamWidth = 2, bool loggingEnabled = false)
+        public BeamSearch(ISearchableProblem problem, ISearchableHeuristic heuristic = null, ISearchHeap heap = null, int beamWidth = 2, bool loggingEnabled = false)
             : base(problem, heuristic, heap, loggingEnabled)
         {
             Candidates = new BeamSearchTransitionCandidates(problem, heuristic, beamWidth);
@@ -38,7 +38,7 @@ namespace PAD.Planner.Search
         /// <param name="loggingEnabled">Is logging of the search enabled?</param>
         /// <param name="timeLimitOfSearch">Time limit of the search.</param>
         /// <param name="memoryLimitOfStates">Memory limit of searched nodes.</param>
-        public BeamSearch(ISearchableProblem problem, ISearchableHeuristic heuristic, IHeap heap, int beamWidth, bool loggingEnabled, TimeSpan timeLimitOfSearch, long memoryLimitOfStates)
+        public BeamSearch(ISearchableProblem problem, ISearchableHeuristic heuristic, ISearchHeap heap, int beamWidth, bool loggingEnabled, TimeSpan timeLimitOfSearch, long memoryLimitOfStates)
             : base(problem, heuristic, heap, loggingEnabled, timeLimitOfSearch, memoryLimitOfStates)
         {
             Candidates = new BeamSearchTransitionCandidates(problem, heuristic, beamWidth);
@@ -123,7 +123,7 @@ namespace PAD.Planner.Search
         /// Gets the search procedure description.
         /// </summary>
         /// <returns>Search procedure description.</returns>
-        public override string GetName()
+        public override string GetDescription()
         {
             return (SearchType == SearchType.Forward) ? "Beam Search" : "Beam Search (Backward)";
         }

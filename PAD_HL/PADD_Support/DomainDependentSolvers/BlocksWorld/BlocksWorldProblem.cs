@@ -13,7 +13,9 @@ namespace PADD.DomainDependentSolvers.BlocksWorld
 		Dictionary<string, Block> blocksBySASNames;
 		HashSet<Block> blocksOnTop;
 		HashSet<Block> notCorrectBlocks;
+#if WINFORMS_UI
 		BlocksWorldVisualizer vis;
+#endif
 		public Block blockInHoist;
 
 		public List<BlocksAction> actions;
@@ -93,6 +95,7 @@ namespace PADD.DomainDependentSolvers.BlocksWorld
 			}
 			while (notCorrectBlocks.Count > 0)
 			{
+#if WINFORMS_UI
 				if (drawStates)
 				{
 					if (vis == null)
@@ -100,6 +103,7 @@ namespace PADD.DomainDependentSolvers.BlocksWorld
 					vis.draw(this);
 					vis.ShowDialog();
 				}
+#endif
 
 				var canBePlacedCorrectly = blocksOnTop.Where(b => !b.isCorrect() && (b.targetBlockBelow == null || (b.targetBlockBelow.isOnTop() && b.targetBlockBelow.isCorrect()))).Take(1);
 				if (canBePlacedCorrectly.Any())
@@ -116,6 +120,7 @@ namespace PADD.DomainDependentSolvers.BlocksWorld
 				moveBlockToTable(blockToMove);
 				actionsCount += 2;
 			}
+#if WINFORMS_UI
 			if (drawStates)
 			{
 				if (vis == null)
@@ -123,6 +128,7 @@ namespace PADD.DomainDependentSolvers.BlocksWorld
 				vis.draw(this);
 				vis.ShowDialog();
 			}
+#endif
 			//	new BlocksWorldVisualizer(this).ShowDialog();
 			return actionsCount;
 		}

@@ -5,7 +5,7 @@ namespace PAD.Planner.Heaps
     /// <summary>
     /// Implementation of a non-generic version of leftist heap, used in search algorithms.
     /// </summary>
-    public class LeftistHeap : LeftistHeap<ISearchNode>, IHeap
+    public class LeftistHeap : LeftistHeap<ISearchNode>, ISearchHeap
     {
     }
 

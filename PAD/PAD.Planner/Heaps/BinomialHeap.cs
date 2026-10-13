@@ -7,7 +7,7 @@ namespace PAD.Planner.Heaps
     /// <summary>
     /// Implementation of a non-generic version of binomial heap, used in search algorithms.
     /// </summary>
-    public class BinomialHeap : BinomialHeap<ISearchNode>, IHeap
+    public class BinomialHeap : BinomialHeap<ISearchNode>, ISearchHeap
     {
     }
 

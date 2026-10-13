@@ -96,6 +96,7 @@ namespace PADD_Support.KnowledgeExtraction
 			return false;
 		}
 
+#if WINFORMS_UI
 		public void visualize(bool isLabeled = true, System.Windows.Forms.Panel panel = null)
 		{
 			Microsoft.Msagl.Drawing.Graph g = new Microsoft.Msagl.Drawing.Graph("PlanningProblem Transition Graph of variable " + variable);
@@ -148,6 +149,7 @@ namespace PADD_Support.KnowledgeExtraction
 				panel.Controls.Add(viewer);
 			}
 		}
+#endif
 
 		/// <summary>
 		/// Finds a path in DTG from given value to another value. Should be called only for black variables, and no other black variables should occur

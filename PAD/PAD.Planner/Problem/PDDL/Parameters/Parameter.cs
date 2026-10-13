@@ -85,7 +85,7 @@ namespace PAD.Planner.PDDL
             List<string> typeNames = new List<string>();
             foreach (var typeId in TypeNamesIDs)
             {
-                typeNames.Add(IdManager.Types.GetNameFromId(typeId));
+                typeNames.Add(IdManager.Types.GetNameFromID(typeId));
             }
 
             if (typeNames.Count == 0)

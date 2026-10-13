@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+#if WINFORMS_UI
 using System.Drawing;
 using System.Windows.Forms;
+#endif
 using TSP;
 using PAD.Planner.SAS;
 
@@ -13,7 +15,9 @@ namespace PADD.DomainDependentSolvers.VisitAll
 	public class VisitAllSolver : DomainDependentSolver
 	{
 		protected VisitAllDomain dom;
+#if WINFORMS_UI
 		protected VisitAllVisualizer vis;
+#endif
 		double previousBest = double.MaxValue;
 		int withoutImprovement = 0;
 		bool drawNonimproving = false;
@@ -26,10 +30,12 @@ namespace PADD.DomainDependentSolvers.VisitAll
 			var tspinp = new VisitAllState((IState)this.sasProblem.GetInitialState(), dom).toTSP();
 			var solution = solver.solveStartPoint(tspinp.input, tspinp.position);
 			plan = dom.transformToPlan((TSPSolutionPath)solution);
+#if WINFORMS_UI
 			if (drawTSPPlan)
 			{
 				vis.draw(plan);
 			}
+#endif
 
 			VisitAllGoalDistanceCalculator c = new VisitAllGoalDistanceCalculator();
 			var state = new VisitAllState((IState)this.sasProblem.GetInitialState(), dom);
@@ -42,10 +48,12 @@ namespace PADD.DomainDependentSolvers.VisitAll
 			}
 			else withoutImprovement++;
 
+#if WINFORMS_UI
 			if (drawNonimproving && withoutImprovement >= 8)
 			{
 				vis.draw(state);
 			}
+#endif
 			return plan.Count() - 1;
 			return c.computeDistance(state);
 		}
@@ -57,14 +65,18 @@ namespace PADD.DomainDependentSolvers.VisitAll
 			VisitAllNode.resetIDCounter();
 
 			dom = new VisitAllDomain(this, sasProblem);
+#if WINFORMS_UI
 			vis = new VisitAllVisualizer(dom);
+#endif
 			//vis.draw(new VisitAllState((IState)sasProblem.GetInitialState(), dom));
 		}
 
+#if WINFORMS_UI
 		public void drawPlan(List<IState> states)
 		{
 			vis.draw(states);
 		}
+#endif
 
 		public override List<string> getPDDLPlan()
 		{

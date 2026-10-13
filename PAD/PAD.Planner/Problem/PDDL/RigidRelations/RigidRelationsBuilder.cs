@@ -33,7 +33,7 @@ namespace PAD.Planner.PDDL
             HashSet<IAtom> rigidRelations = new HashSet<IAtom>();
             foreach (var predicate in initialState.GetPredicates())
             {
-                if (!PredicatesInfluencedByOperators.Contains(predicate.GetNameId()))
+                if (!PredicatesInfluencedByOperators.Contains(predicate.GetNameID()))
                 {
                     rigidRelations.Add(predicate);
                 }
@@ -66,7 +66,7 @@ namespace PAD.Planner.PDDL
         /// <param name="effect">Effect.</param>
         public void Visit(PredicateEffect effect)
         {
-            PredicatesInfluencedByOperators.Add(effect.PredicateAtom.GetNameId());
+            PredicatesInfluencedByOperators.Add(effect.PredicateAtom.GetNameID());
         }
 
         /// <summary>

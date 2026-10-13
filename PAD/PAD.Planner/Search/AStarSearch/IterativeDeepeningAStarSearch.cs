@@ -113,7 +113,7 @@ namespace PAD.Planner.Search
         /// Gets the search procedure description.
         /// </summary>
         /// <returns>Search procedure description.</returns>
-        public override string GetName()
+        public override string GetDescription()
         {
             return (SearchType == SearchType.Forward) ? "Iterative Deepening A* Search" : "Iterative Deepening A* Search (Backward)";
         }

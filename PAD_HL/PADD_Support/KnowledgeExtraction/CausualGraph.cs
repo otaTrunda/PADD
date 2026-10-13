@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.Msagl.Drawing;
+#if WINFORMS_UI
 using Microsoft.Msagl.GraphViewerGdi;
+#endif
 
 namespace PADD_Support.KnowledgeExtraction
 {
@@ -18,6 +20,7 @@ namespace PADD_Support.KnowledgeExtraction
 			hasSomeEdge = true;
 		}
 
+#if WINFORMS_UI
 		public void visualize(System.Windows.Forms.Panel panel = null, HashSet<int> invertibleVariables = null)
 		{
 			Graph g = new Graph("Causual Graph");
@@ -54,6 +57,7 @@ namespace PADD_Support.KnowledgeExtraction
 				panel.Controls.Add(viewer);
 			}
 		}
+#endif
 
 		public CausualGraph projection(HashSet<int> variables)
 		{

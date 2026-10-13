@@ -45,7 +45,7 @@ namespace PAD.Planner.Heuristics
         /// Gets the heuristic description.
         /// </summary>
         /// <returns>Heuristic description.</returns>
-        public override string GetName()
+        public override string GetDescription()
         {
             return "Max Relaxation Heuristic";
         }

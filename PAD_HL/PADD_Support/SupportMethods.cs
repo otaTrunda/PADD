@@ -495,11 +495,13 @@ namespace PADD_Support
 			var sasProblem = new Problem(problemFile, false);
 			PADD.StatesDB.StatesEnumerator e = new RandomWalksFromGoalPathStateSpaceEnumerator(sasProblem, domainSpecificSolver);
 			DBCreator c = new DBCreator(e);
+#if WINFORMS_UI
 			if (domainSpecificSolver is PADD.DomainDependentSolvers.VisitAll.VisitAllSolver)
 			{
 				var goalPath = ((RandomWalksFromGoalPathStateSpaceEnumerator)e).goalPath;
 				((PADD.DomainDependentSolvers.VisitAll.VisitAllSolver)domainSpecificSolver).drawPlan(goalPath);
 			}
+#endif
 
 			c.createDB(problemFile, domainSpecificSolver, 100000, TimeSpan.FromHours(1));
 			var states = c.DB.getAllElements().ToList();
@@ -582,14 +584,22 @@ namespace PADD_Support
 				var domain = Path.Combine(Path.GetDirectoryName(problemFile), "domain.pddl");
 				h = KnowledgeHolder.create(new PAD.Planner.PDDL.Problem(domain, problemFile));
 			}
+#if WINFORMS_UI
 			h.visualize();
+#else
+			throw new NotSupportedException("Knowledge graph visualization is not available yet (the WinForms visualizer was not ported).");
+#endif
 		}
 
 		public static void visualizePDDLKnowledgeGraphs(string PDDLDomainFile, string PDDLProblemFile)
 		{
 			var problem = new PAD.Planner.PDDL.Problem(PDDLDomainFile, PDDLProblemFile);
 			KnowledgeHolder h = KnowledgeHolder.create(problem);
+#if WINFORMS_UI
 			h.visualize();
+#else
+			throw new NotSupportedException("Knowledge graph visualization is not available yet (the WinForms visualizer was not ported).");
+#endif
 		}
 
 		/// <summary>

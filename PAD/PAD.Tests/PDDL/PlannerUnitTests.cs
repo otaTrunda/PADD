@@ -26,7 +26,7 @@ namespace PAD.Tests.PDDL
         /// <returns>Filepath to the test case.</returns>
         private static string GetFilePath(string fileName)
         {
-            return $@"..\..\PDDL\PlannerTestCases\{fileName}";
+            return TestFiles.GetPath("PDDL", "PlannerTestCases", fileName);
         }
 
         [TestMethod]
@@ -41,7 +41,7 @@ namespace PAD.Tests.PDDL
 
             PredicateExpression pred0 = (PredicateExpression)preconditions[0];
             IAtom atom0 = pred0.PredicateAtom;
-            Assert.AreEqual(factory.CreatePredicate("pred0").GetNameId(), atom0.GetNameId());
+            Assert.AreEqual(factory.CreatePredicate("pred0").GetNameID(), atom0.GetNameID());
             Assert.AreEqual(0, atom0.GetArity());
             Assert.AreEqual(0, atom0.GetTerms().Count);
             Assert.AreEqual("pred0", ((Atom)atom0).GetFullName(idManager.Predicates));
@@ -53,7 +53,7 @@ namespace PAD.Tests.PDDL
 
             PredicateExpression pred1 = (PredicateExpression)preconditions[1];
             IAtom atom1 = pred1.PredicateAtom;
-            Assert.AreEqual(factory.CreatePredicate("pred1", "constA", "constA", "constA").GetNameId(), atom1.GetNameId());
+            Assert.AreEqual(factory.CreatePredicate("pred1", "constA", "constA", "constA").GetNameID(), atom1.GetNameID());
             Assert.AreEqual(3, atom1.GetArity());
             Assert.AreEqual(Atom.NotGroundedTerm, atom1.GetGroundedTerm(0));
             Assert.AreEqual(idManager.Constants.GetId("constA"), atom1.GetGroundedTerm(1));
@@ -72,7 +72,7 @@ namespace PAD.Tests.PDDL
             EqualsExpression equals2 = (EqualsExpression)preconditions[2];
             ObjectFunctionTerm objFunc2 = (ObjectFunctionTerm)equals2.LeftArgument;
             IAtom atom2 = objFunc2.FunctionAtom;
-            Assert.AreEqual(factory.CreateFunction("objFunc").GetNameId(), atom2.GetNameId());
+            Assert.AreEqual(factory.CreateFunction("objFunc").GetNameID(), atom2.GetNameID());
             Assert.AreEqual(0, atom2.GetArity());
             Assert.AreEqual(0, atom2.GetTerms().Count);
             Assert.AreEqual("objFunc", ((Atom)atom2).GetFullName(idManager.Functions));
@@ -85,7 +85,7 @@ namespace PAD.Tests.PDDL
             NumericCompareExpression compare3 = (NumericCompareExpression)preconditions[3];
             NumericFunction numFunc3 = (NumericFunction)compare3.LeftArgument;
             IAtom atom3 = numFunc3.FunctionAtom;
-            Assert.AreEqual(factory.CreateFunction("numFunc", "constA").GetNameId(), atom3.GetNameId());
+            Assert.AreEqual(factory.CreateFunction("numFunc", "constA").GetNameID(), atom3.GetNameID());
             Assert.AreEqual(1, atom3.GetArity());
             Assert.AreEqual(idManager.Constants.GetId("constA"), atom3.GetGroundedTerm(0));
             Assert.AreEqual(1, atom3.GetTerms().Count);
@@ -370,13 +370,13 @@ namespace PAD.Tests.PDDL
             Assert.AreEqual(2, conditions1.Count);
             PredicateLiteralCNF pred1 = conditions1.First() as PredicateLiteralCNF;
             Assert.IsNotNull(pred1);
-            Assert.IsTrue(!pred1.IsNegated && pred1.PredicateAtom.GetNameId() == predEConstA.GetNameId());
+            Assert.IsTrue(!pred1.IsNegated && pred1.PredicateAtom.GetNameID() == predEConstA.GetNameID());
             VariableTerm varTerm1 = (VariableTerm)pred1.PredicateAtom.GetTerms()[0];
             Assert.IsTrue(varTerm1.NameId == conditions1.Parameters[0].ParameterNameId);
 
             PredicateLiteralCNF pred2 = (PredicateLiteralCNF)conditions1.Last();
             Assert.IsNotNull(pred2);
-            Assert.IsTrue(pred2.IsNegated && pred2.PredicateAtom.GetNameId() == predDConstA.GetNameId());
+            Assert.IsTrue(pred2.IsNegated && pred2.PredicateAtom.GetNameID() == predDConstA.GetNameID());
             VariableTerm varTerm2 = (VariableTerm)pred2.PredicateAtom.GetTerms()[0];
             Assert.IsTrue(varTerm2.NameId == conditions1.Parameters[1].ParameterNameId);
         }
@@ -903,7 +903,7 @@ namespace PAD.Tests.PDDL
             Assert.AreEqual(factory.CreateConstant("constB"), const10.NameId);
             ObjectFunctionTerm objFunc10 = equals10.RightArgument as ObjectFunctionTerm;
             Assert.IsNotNull(objFunc10);
-            Assert.AreEqual(factory.CreateFunction("objFunc6").GetNameId(), objFunc10.FunctionAtom.GetNameId());
+            Assert.AreEqual(factory.CreateFunction("objFunc6").GetNameID(), objFunc10.FunctionAtom.GetNameID());
 
             EffectsBackwardsConditionsApplier backwardsApplier2 = new EffectsBackwardsConditionsApplier(problem.Operators[2].Preconditions, problem.Operators[2].Effects, evaluationManager);
             IConditions resultConditions2 = backwardsApplier2.ApplyBackwards(new Conditions(goalConds[2], evaluationManager), new Substitution());
@@ -925,10 +925,10 @@ namespace PAD.Tests.PDDL
             Assert.AreEqual(2, resultConditionsCnf3.Count);
             PredicateLiteralCNF pred30 = resultConditionsCnf3.First() as PredicateLiteralCNF;
             Assert.IsNotNull(pred30);
-            Assert.AreEqual(factory.CreatePredicate("predF", "constA", "constB").GetNameId(), pred30.PredicateAtom.GetNameId());
+            Assert.AreEqual(factory.CreatePredicate("predF", "constA", "constB").GetNameID(), pred30.PredicateAtom.GetNameID());
             PredicateLiteralCNF pred31 = resultConditionsCnf3.Last() as PredicateLiteralCNF;
             Assert.IsNotNull(pred31);
-            Assert.AreEqual(factory.CreatePredicate("predF", "constA", "constB").GetNameId(), pred31.PredicateAtom.GetNameId());
+            Assert.AreEqual(factory.CreatePredicate("predF", "constA", "constB").GetNameID(), pred31.PredicateAtom.GetNameID());
 
             EffectsBackwardsConditionsApplier backwardsApplier4 = new EffectsBackwardsConditionsApplier(problem.Operators[4].Preconditions, problem.Operators[4].Effects, evaluationManager);
             IConditions resultConditions4 = backwardsApplier4.ApplyBackwards(new Conditions(goalConds[4], evaluationManager), new Substitution());
@@ -970,7 +970,7 @@ namespace PAD.Tests.PDDL
 
             Assert.AreEqual(1, newConditions.Parameters.Count);
             PredicateLiteralCNF predicate0 = (PredicateLiteralCNF)newConditions.First();
-            Assert.AreEqual(factory.CreatePredicate("pred", "x1").GetNameId(), predicate0.PredicateAtom.GetNameId());
+            Assert.AreEqual(factory.CreatePredicate("pred", "x1").GetNameID(), predicate0.PredicateAtom.GetNameID());
             VariableTerm variableTerm0 = predicate0.PredicateAtom.GetTerms()[0] as VariableTerm;
             Assert.IsNotNull(variableTerm0);
             Assert.IsTrue(variableTerm0.NameId == newConditions.Parameters[0].ParameterNameId);
@@ -1860,9 +1860,9 @@ namespace PAD.Tests.PDDL
             IdManager idManager = new IdManager(data);
 
             Assert.AreEqual(3, idManager.Predicates.Count());
-            Assert.AreEqual("predA", idManager.Predicates.GetNameFromId(idManager.Predicates.GetId("predA")));
-            Assert.AreEqual("predB", idManager.Predicates.GetNameFromId(idManager.Predicates.GetId("predB", 1)));
-            Assert.AreEqual("predB", idManager.Predicates.GetNameFromId(idManager.Predicates.GetId("predB", 2)));
+            Assert.AreEqual("predA", idManager.Predicates.GetNameFromID(idManager.Predicates.GetId("predA")));
+            Assert.AreEqual("predB", idManager.Predicates.GetNameFromID(idManager.Predicates.GetId("predB", 1)));
+            Assert.AreEqual("predB", idManager.Predicates.GetNameFromID(idManager.Predicates.GetId("predB", 2)));
             Assert.IsTrue(idManager.Predicates.GetId("predB", 1) != idManager.Predicates.GetId("predB", 2));
 
             Assert.AreEqual(2, idManager.Functions.Count());
@@ -1874,7 +1874,7 @@ namespace PAD.Tests.PDDL
             idManager.Functions.Unregister("objFunc");
             Assert.IsFalse(idManager.Functions.IsRegistered("objFunc"));
             Assert.IsTrue(idManager.Functions.IsRegistered("numFunc", 1));
-            Assert.AreEqual(1, idManager.Functions.GetNumberOfArgumentsFromId(idManager.Functions.GetId("numFunc", 1)));
+            Assert.AreEqual(1, idManager.Functions.GetNumberOfArgumentsFromID(idManager.Functions.GetId("numFunc", 1)));
 
             Assert.AreEqual(3, idManager.Constants.Count());
             Assert.IsTrue(idManager.Constants.IsRegistered("constA"));
@@ -2608,7 +2608,7 @@ namespace PAD.Tests.PDDL
             Assert.AreEqual(factory.CreateState(pred0, pred2), problem.InitialState);
             Assert.AreEqual(new Conditions(new PredicateExpression(pred1, idManager), evaluationManager), problem.GoalConditions);
             Assert.IsTrue(problem.RigidRelations.Contains(predRigid));
-            Assert.IsNotNull(problem.IdManager);
+            Assert.IsNotNull(problem.IDManager);
             Assert.IsNotNull(problem.EvaluationManager);
 
             Assert.AreEqual("domainName", problem.GetDomainName());

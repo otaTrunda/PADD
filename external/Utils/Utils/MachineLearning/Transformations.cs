@@ -7,7 +7,6 @@ using MathNet.Numerics.LinearAlgebra;
 using Utils.ExtensionMethods;
 using Utils.Transformations;
 using System.IO;
-using UtilsNetStandard.ExtensionMethods;
 using System.Runtime.Serialization;
 
 namespace Utils.MachineLearning
@@ -203,6 +202,14 @@ namespace Utils.MachineLearning
 			var sw = new BinaryWriter(memoryStream);
 			WriteToStream(sw);
 			return memoryStream.ToArray();
+		}
+
+		/// <summary>
+		/// Loads the normalizer from the parameters exported together with a network (NeuralNetTrainer.Network.loadParams); they are its serialized bytes.
+		/// </summary>
+		public static DataNormalizer LoadFromParams(byte[] serialized)
+		{
+			return LoadFromBytes(serialized);
 		}
 
 		public static DataNormalizer LoadFromBytes(byte[] serialized)

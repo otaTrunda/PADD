@@ -126,12 +126,12 @@ namespace PAD.Planner.PDDL
             List<string> returnList = new List<string>();
             foreach (var item in this)
             {
-                string typeName = IdManager.Types.GetNameFromId(item.Key);
+                string typeName = IdManager.Types.GetNameFromID(item.Key);
 
                 List<string> constantNames = new List<string>();
                 foreach (ConstantId constantId in item.Value)
                 {
-                    string constantName = IdManager.Constants.GetNameFromId(constantId);
+                    string constantName = IdManager.Constants.GetNameFromID(constantId);
                     constantNames.Add(constantName);
                 }
 

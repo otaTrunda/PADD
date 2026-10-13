@@ -5,8 +5,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Utils.Datastructures;
-using UtilsNetStandard;
-using UtilsNetStandard.ExtensionMethods;
+using Utils;
+using Utils.ExtensionMethods;
 
 namespace Utils.ExtensionMethods
 {

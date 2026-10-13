@@ -56,7 +56,7 @@ namespace PAD.Launcher.Tasks
         {
             Planner.IProblem problem = GetProblem();
             Planner.Heuristics.IHeuristic heuristic = GetHeuristic(problem);
-            Planner.Heaps.IHeap heap = GetHeap();
+            Planner.Heaps.ISearchHeap heap = GetHeap();
             System.TimeSpan timeLimit = System.TimeSpan.FromMinutes(TimeLimit);
             long memoryLimit = MemoryLimit;
 
@@ -122,7 +122,7 @@ namespace PAD.Launcher.Tasks
         /// Creates and returns the corresponding heap for the search engine.
         /// </summary>
         /// <returns>Corresponding planning problem for the search engine.</returns>
-        private Planner.Heaps.IHeap GetHeap()
+        private Planner.Heaps.ISearchHeap GetHeap()
         {
             switch (Heap)
             {

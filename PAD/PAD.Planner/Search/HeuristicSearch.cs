@@ -13,7 +13,7 @@ namespace PAD.Planner.Search
         /// <summary>
         /// Instance of the planning problem.
         /// </summary>
-        protected ISearchableProblem Problem { set; get; }
+        protected IProblem Problem { set; get; }
 
         /// <summary>
         /// Heuristic function.
@@ -88,7 +88,7 @@ namespace PAD.Planner.Search
         /// <param name="loggingEnabled">Is logging of the search enabled?.</param>
         protected HeuristicSearch(ISearchableProblem problem, ISearchableHeuristic heuristic = null, bool loggingEnabled = false)
         {
-            Problem = problem;
+            Problem = (IProblem)problem; // IProblem is the only implementation of ISearchableProblem
             Heuristic = heuristic ?? new BlindHeuristic();
             LoggingEnabled = loggingEnabled;
             IsComplexHeuristic = Heuristic is ComplexHeuristic;
@@ -164,8 +164,8 @@ namespace PAD.Planner.Search
                 ResultStatus = ResultStatus,
                 DomainName = (problem != null) ? problem.GetDomainName() : "",
                 ProblemName = Problem.GetProblemName(),
-                Algorithm = GetName(),
-                Heuristic = Heuristic.GetName(),
+                Algorithm = GetDescription(),
+                Heuristic = Heuristic.GetDescription(),
                 SearchTime = GetSearchTime(),
                 ClosedNodes = GetClosedNodesCount(),
                 OpenNodes = GetOpenNodesCount(),
@@ -261,7 +261,7 @@ namespace PAD.Planner.Search
         {
             if (LoggingEnabled)
             {
-                LogMessage($"Search started. Algorithm: {GetName()}, Problem: {Problem.GetProblemName()}, Heuristics: {Heuristic.GetName()}");
+                LogMessage($"Search started. Algorithm: {GetDescription()}, Problem: {Problem.GetProblemName()}, Heuristics: {Heuristic.GetDescription()}");
             }
         }
 
@@ -345,6 +345,6 @@ namespace PAD.Planner.Search
         /// Gets the search procedure description.
         /// </summary>
         /// <returns>Search procedure description.</returns>
-        public abstract string GetName();
+        public abstract string GetDescription();
     }
 }

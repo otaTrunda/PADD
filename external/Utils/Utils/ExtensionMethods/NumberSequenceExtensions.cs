@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Numerics;
 using MathNet.Numerics;
-using UtilsNetStandard.ExtensionMethods;
+using Utils.ExtensionMethods;
 
 namespace Utils.ExtensionMethods
 {

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MathNet.Numerics.LinearAlgebra;
-using UtilsNetStandard.ExtensionMethods;
+using Utils.ExtensionMethods;
 using System.IO;
 using System.Runtime.Serialization;
 

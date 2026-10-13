@@ -51,7 +51,7 @@ namespace PAD.Planner.PDDL
 
             Func<IAtom, int> objectFunctionChecker = relativeState.GetObjectFunctionValue;
 
-            IState initState = new State(problem.IdManager);
+            IState initState = new State(problem.IDManager);
             foreach (var numericFunction in relativeState.GetNumericFunctions())
             {
                 initState.AssignNumericFunction(numericFunction.Key, numericFunction.Value);
@@ -77,7 +77,7 @@ namespace PAD.Planner.PDDL
         /// <returns>All possible PDDL relative states meeting the conditions.</returns>
         public static IEnumerable<IRelativeState> EnumerateRelativeStates(IConditions conditions, Problem problem)
         {
-            return EnumerateRelativeStatesByCNF(0, new List<IConjunctCNF>((ConditionsCNF)conditions.GetCNF()), new RelativeState(problem.IdManager));
+            return EnumerateRelativeStatesByCNF(0, new List<IConjunctCNF>((ConditionsCNF)conditions.GetCNF()), new RelativeState(problem.IDManager));
         }
 
         /// <summary>

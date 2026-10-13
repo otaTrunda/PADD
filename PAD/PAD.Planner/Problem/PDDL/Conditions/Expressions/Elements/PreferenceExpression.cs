@@ -41,7 +41,7 @@ namespace PAD.Planner.PDDL
         /// <returns>String representation.</returns>
         public override string ToString()
         {
-            return $"(preference {IdManager.Preferences.GetNameFromId(PreferenceNameId)} {Child})";
+            return $"(preference {IdManager.Preferences.GetNameFromID(PreferenceNameId)} {Child})";
         }
 
         /// <summary>

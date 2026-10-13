@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>GraphUtils</RootNamespace>
+    <AssemblyName>GraphUtils</AssemblyName>
+    <!-- NU1701: QuickGraph and Accord packages target .NET Framework; SYSLIB0011: BinaryFormatter is obsolete (see Directory.Build.props) -->
+    <NoWarn>$(NoWarn);NU1701;SYSLIB0011</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- not part of the original build -->
+    <Compile Remove="GraphFeatureGeneration/SubgraphsSignatures_FeaturesGenerator.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Accord" Version="3.8.0" />
+    <PackageReference Include="Accord.MachineLearning" Version="3.8.0" />
+    <PackageReference Include="Accord.Math" Version="3.8.0" />
+    <PackageReference Include="Accord.Statistics" Version="3.8.0" />
+    <PackageReference Include="Microsoft.Msagl" Version="1.1.6" />
+    <PackageReference Include="Microsoft.Msagl.Drawing" Version="1.1.6" />
+    <PackageReference Include="QuickGraph" Version="3.6.61119.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Utils/Utils/Utils.csproj" />
+  </ItemGroup>
+
+</Project>

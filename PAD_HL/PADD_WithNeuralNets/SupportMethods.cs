@@ -210,7 +210,11 @@ namespace PADD_WithNeuralNets
 						case SearchAlgorithmType.doubleListFF_FileMedian:
 						case SearchAlgorithmType.heurFile_Mean:
 						case SearchAlgorithmType.heurFile_Median:
+#if BRIGHTWIRE
 							h = new FileBasedHeuristic(d, dataFile, false);
+#else
+							throw new NotSupportedException("FileBasedHeuristic is not available (BrightWire was removed).");
+#endif
 							break;
 					}
 
@@ -343,6 +347,9 @@ namespace PADD_WithNeuralNets
 			}
 			//return allResults;
 		}
+
+		// [pozn. HurtT]: tyto polozky byly puvodne ve WeightedSumHeuristic, ale jsou to nejake specificke veci a ani se nikde neinituji?
+		public static double WeightedSumHeuristicMaxNoice, WeightedSumHeuristicMaxWeight, WeightedSumHeuristicMinWeight;
 
 		/// <summary>
 		/// Main function for creating heuristic-distance histograms OR planners results statistics

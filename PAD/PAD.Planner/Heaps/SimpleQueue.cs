@@ -6,7 +6,7 @@ namespace PAD.Planner.Heaps
     /// <summary>
     /// Implementation of a non-generic version of simple queue.
     /// </summary>
-    public class SimpleQueue : SimpleQueue<ISearchNode>, IHeap
+    public class SimpleQueue : SimpleQueue<ISearchNode>, ISearchHeap
     {
     }
 

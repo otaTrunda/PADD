@@ -13,38 +13,43 @@ namespace Utils.Serialization
 	using System.Dynamic;
 	using System.Linq;
 	using System.Text;
-	using System.Web.Script.Serialization;
+	using Newtonsoft.Json.Linq;
 
-	public sealed class DynamicJsonConverter : JavaScriptConverter
+	/// <summary>
+	/// Parses JSON into a dynamic object. Originally based on System.Web's JavaScriptSerializer (not available in modern .NET);
+	/// now parsed by Newtonsoft.Json, producing the same value types as JavaScriptSerializer did:
+	/// objects as IDictionary&lt;string, object&gt;, arrays as ArrayList, integers as int (long if too big), other numbers as decimal.
+	/// </summary>
+	public sealed class DynamicJsonConverter
 	{
-		private static JavaScriptSerializer serializer;
-		static DynamicJsonConverter()
-		{
-			serializer = new JavaScriptSerializer();
-			serializer.RegisterConverters(new[] { new DynamicJsonConverter() });
-		}
-
 		public static dynamic Deserialize(string json)
 		{
-			return serializer.Deserialize(json, typeof(object));
+			var value = ToPlainValue(JToken.Parse(json));
+			return value is IDictionary<string, object> dictionary ? new DynamicJsonObject(dictionary) : value;
 		}
 
-		public override object Deserialize(IDictionary<string, object> dictionary, Type type, JavaScriptSerializer serializer)
+		private static object ToPlainValue(JToken token)
 		{
-			if (dictionary == null)
-				throw new ArgumentNullException("dictionary");
-
-			return type == typeof(object) ? new DynamicJsonObject(dictionary) : null;
-		}
-
-		public override IDictionary<string, object> Serialize(object obj, JavaScriptSerializer serializer)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override IEnumerable<Type> SupportedTypes
-		{
-			get { return new ReadOnlyCollection<Type>(new List<Type>(new[] { typeof(object) })); }
+			switch (token.Type)
+			{
+				case JTokenType.Object:
+					var dictionary = new Dictionary<string, object>();
+					foreach (var property in ((JObject)token).Properties())
+						dictionary[property.Name] = ToPlainValue(property.Value);
+					return dictionary;
+				case JTokenType.Array:
+					return new ArrayList(((JArray)token).Select(ToPlainValue).ToList());
+				case JTokenType.Integer:
+					var integer = token.Value<long>();
+					return integer >= int.MinValue && integer <= int.MaxValue ? (object)(int)integer : integer;
+				case JTokenType.Float:
+					return token.Value<decimal>();
+				case JTokenType.Null:
+				case JTokenType.Undefined:
+					return null;
+				default:
+					return ((JValue)token).Value;
+			}
 		}
 
 		#region Nested type: DynamicJsonObject

@@ -48,7 +48,7 @@ namespace PAD.Planner.PDDL
         /// Gets the name of the atom.
         /// </summary>
         /// <returns>Name ID of the atom.</returns>
-        public int GetNameId()
+        public int GetNameID()
         {
             return NameId;
         }
@@ -90,7 +90,7 @@ namespace PAD.Planner.PDDL
         /// <returns>Unification in the form of variable substitution.</returns>
         public ISubstitution GetUnificationWith(IAtom referenceAtom)
         {
-            Debug.Assert(GetNameId() == referenceAtom.GetNameId() && GetTerms().Count == referenceAtom.GetTerms().Count, "Unification of incompatible atoms!");
+            Debug.Assert(GetNameID() == referenceAtom.GetNameID() && GetTerms().Count == referenceAtom.GetTerms().Count, "Unification of incompatible atoms!");
 
             ISubstitution unification = new Substitution();
 
@@ -128,7 +128,7 @@ namespace PAD.Planner.PDDL
         /// <returns>Full atom name.</returns>
         public string GetFullName(EntityIdManager idManager)
         {
-            return idManager.GetNameFromId(GetNameId());
+            return idManager.GetNameFromID(GetNameID());
         }
 
         /// <summary>

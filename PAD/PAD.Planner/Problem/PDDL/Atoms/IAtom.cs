@@ -12,7 +12,7 @@ namespace PAD.Planner.PDDL
         /// Gets the name of the atom.
         /// </summary>
         /// <returns>Name ID of the atom.</returns>
-        int GetNameId();
+        int GetNameID();
 
         /// <summary>
         /// Gets the atom arity (number of arguments).

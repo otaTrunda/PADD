@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 // ReSharper disable CommentTypo
 
 namespace PAD.Planner.Heaps
@@ -6,7 +7,7 @@ namespace PAD.Planner.Heaps
     /// <summary>
     /// Implementation of a non-generic version of red-black heap, used in search algorithms.
     /// </summary>
-    public class RedBlackTreeHeap : RedBlackTreeHeap<ISearchNode>, IHeap
+    public class RedBlackTreeHeap : RedBlackTreeHeap<ISearchNode>, ISearchHeap
     {
     }
 
@@ -17,16 +18,26 @@ namespace PAD.Planner.Heaps
     public class RedBlackTreeHeap<Value> : IHeap<double, Value>
     {
         /// <summary>
-        /// Internal Wintellect collection.
+        /// Internal collection (SortedSet is a red-black tree). The sequence number keeps items with equal keys
+        /// in the insertion order (FIFO), the same as the original Wintellect OrderedBag.
         /// </summary>
-        private Wintellect.PowerCollections.OrderedBag<Wintellect.PowerCollections.Pair<double, Value>> Collection { get; }
+        private SortedSet<(double Key, long Seq, Value Value)> Collection { get; }
+
+        /// <summary>
+        /// Sequence number of the next inserted item.
+        /// </summary>
+        private long NextSeq { get; set; }
 
         /// <summary>
         /// Constructs the heap.
         /// </summary>
         public RedBlackTreeHeap()
         {
-            Collection = new Wintellect.PowerCollections.OrderedBag<Wintellect.PowerCollections.Pair<double, Value>>((a, b) => Math.Sign(a.First - b.First));
+            Collection = new SortedSet<(double Key, long Seq, Value Value)>(Comparer<(double Key, long Seq, Value Value)>.Create((a, b) =>
+            {
+                int result = Math.Sign(a.Key - b.Key);
+                return result != 0 ? result : a.Seq.CompareTo(b.Seq);
+            }));
         }
 
         /// <summary>
@@ -36,7 +47,7 @@ namespace PAD.Planner.Heaps
         /// <param name="value">Value item.</param>
         public void Add(double key, Value value)
         {
-            Collection.Add(new Wintellect.PowerCollections.Pair<double, Value>(key, value));
+            Collection.Add((key, NextSeq++, value));
         }
 
         /// <summary>
@@ -45,7 +56,9 @@ namespace PAD.Planner.Heaps
         /// <returns>Value item with the minimal key.</returns>
         public Value RemoveMin()
         {
-            return Collection.RemoveFirst().Second;
+            var first = Collection.Min;
+            Collection.Remove(first);
+            return first.Value;
         }
 
         /// <summary>
@@ -54,7 +67,7 @@ namespace PAD.Planner.Heaps
         /// <returns>Minimal key.</returns>
         public double GetMinKey()
         {
-            return Collection.GetFirst().First;
+            return Collection.Min.Key;
         }
 
         /// <summary>

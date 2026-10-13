@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using Utils.ExtensionMethods;
 using MathNet.Numerics.LinearAlgebra;
 using Accord.Collections;
-using UtilsNetStandard.ExtensionMethods;
 
 namespace Utils
 {

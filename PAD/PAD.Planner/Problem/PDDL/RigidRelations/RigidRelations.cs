@@ -53,7 +53,7 @@ namespace PAD.Planner.PDDL
         {
             foreach (var item in this)
             {
-                if (item.GetNameId() == predicateAtom.GetNameId())
+                if (item.GetNameID() == predicateAtom.GetNameID())
                 {
                     return true;
                 }

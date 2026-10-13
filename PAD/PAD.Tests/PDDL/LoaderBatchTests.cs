@@ -20,7 +20,7 @@ namespace PAD.Tests.PDDL
         /// <returns>Pair of paths to domain and problem files.</returns>
         private static FilePaths GetFilePaths(string subFolder, string problemName)
         {
-            string rootFilePath = $@"..\..\PDDL\LoaderBatchTestCases\{subFolder}\{problemName}";
+            string rootFilePath = TestFiles.GetPath("PDDL", "LoaderBatchTestCases", subFolder, problemName);
             return new FilePaths(problemName, $"{rootFilePath}_domain.pddl", $"{rootFilePath}_problem.pddl");
         }
 

@@ -15,7 +15,7 @@ namespace PAD.Planner.Search
         /// <summary>
         /// Open nodes of the A* search.
         /// </summary>
-        public IHeap OpenNodes { set; get; }
+        public ISearchHeap OpenNodes { set; get; }
 
         /// <summary>
         /// Information about already processed nodes (gValue, predecessor, open/closed).
@@ -29,7 +29,7 @@ namespace PAD.Planner.Search
         /// <param name="heuristic">Heuristic (if not specified, blind heuristic will be used).</param>
         /// <param name="heap">Heap collection (if not specified, red-black heap will be used).</param>
         /// <param name="loggingEnabled">Is logging of the search enabled?</param>
-        public AStarSearch(ISearchableProblem problem, ISearchableHeuristic heuristic = null, IHeap heap = null, bool loggingEnabled = false)
+        public AStarSearch(ISearchableProblem problem, ISearchableHeuristic heuristic = null, ISearchHeap heap = null, bool loggingEnabled = false)
             : base(problem, heuristic, loggingEnabled)
         {
             OpenNodes = heap ?? GetDefaultHeap();
@@ -44,7 +44,7 @@ namespace PAD.Planner.Search
         /// <param name="loggingEnabled">Is logging of the search enabled?</param>
         /// <param name="timeLimitOfSearch">Time limit of the search.</param>
         /// <param name="memoryLimitOfStates">Memory limit of searched nodes.</param>
-        public AStarSearch(ISearchableProblem problem, ISearchableHeuristic heuristic, IHeap heap, bool loggingEnabled, TimeSpan timeLimitOfSearch, long memoryLimitOfStates)
+        public AStarSearch(ISearchableProblem problem, ISearchableHeuristic heuristic, ISearchHeap heap, bool loggingEnabled, TimeSpan timeLimitOfSearch, long memoryLimitOfStates)
             : this(problem, heuristic, heap, loggingEnabled)
         {
             TimeLimitOfSearch = timeLimitOfSearch;
@@ -55,7 +55,7 @@ namespace PAD.Planner.Search
         /// Specifies the default heap used, if not provided by the user.
         /// </summary>
         /// <returns>Default heap.</returns>
-        protected static IHeap GetDefaultHeap()
+        protected static ISearchHeap GetDefaultHeap()
         {
             return new RedBlackTreeHeap();
         }
@@ -214,7 +214,7 @@ namespace PAD.Planner.Search
         /// <param name="appliedOperator">Predecessor operator.</param>
         protected virtual void ComputeHeuristicAndInsertNewOpenNode(ISearchNode node, int gValue, ISearchNode predecessor, IOperator appliedOperator)
         {
-            double hValue = (IsComplexHeuristic) ? ((ComplexHeuristic)Heuristic).GetValue(node, predecessor, appliedOperator) : Heuristic.GetValue(node);
+            double hValue = Heuristic.GetValue(node, predecessor, appliedOperator);
 
             if (!double.IsInfinity(hValue)) // Infinity heuristic indicates dead-end
             {
@@ -354,7 +354,7 @@ namespace PAD.Planner.Search
         /// Gets the search procedure description.
         /// </summary>
         /// <returns>Search procedure description.</returns>
-        public override string GetName()
+        public override string GetDescription()
         {
             return (SearchType == SearchType.Forward) ? "A* Search" : "A* Search (Backward)";
         }

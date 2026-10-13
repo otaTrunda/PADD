@@ -41,6 +41,7 @@ namespace PADD_Support.KnowledgeExtraction
 
 		}
 
+#if WINFORMS_UI
 		public void show(int variable, System.Windows.Forms.Panel panel)
 		{
 			if (predConstGraph != null)
@@ -61,7 +62,9 @@ namespace PADD_Support.KnowledgeExtraction
 			}
 			DTGs[variable - CG.vertices.Count - 1].visualize(false, panel);
 		}
+#endif
 
+#if WINFORMS_UI
 		public void visualize(bool isSAS = true)
 		{
 			KnowledgeVisualizerForm f = new KnowledgeVisualizerForm();
@@ -85,6 +88,7 @@ namespace PADD_Support.KnowledgeExtraction
 			f.h = this;
 			System.Windows.Forms.Application.Run(f);
 		}
+#endif
 	}
 
 }

@@ -23,7 +23,7 @@ namespace PAD.Tests.SAS
         /// <returns>Filepath to the test case.</returns>
         private static string GetFilePath(string fileName)
         {
-            return $@"..\..\SAS\PlannerTestCases\{fileName}";
+            return TestFiles.GetPath("SAS", "PlannerTestCases", fileName);
         }
 
         [TestMethod]

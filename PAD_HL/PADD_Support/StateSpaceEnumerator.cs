@@ -4,10 +4,16 @@ using System.Linq;
 using System.Text;
 using System.Diagnostics;
 using System.Collections;
+#if BRIGHTWIRE
 using BrightWire;
+#endif
+#if BRIGHTWIRE
 using BrightWire.ExecutionGraph;
+#endif
 using System.IO;
+#if BRIGHTWIRE
 using BrightWire.Models;
+#endif
 using ProtoBuf;
 using PAD.Planner.SAS;
 using PAD.Planner.Heaps;
@@ -1999,6 +2005,8 @@ namespace PADD_Support
 
 	}
 
+// BrightWire was removed (it will be replaced by another NN library); this code is excluded until then.
+#if BRIGHTWIRE
 	public class BrightWireNN : MLModel
 	{
 		IGraphTrainingEngine trainingEngine;
@@ -2262,6 +2270,7 @@ namespace PADD_Support
 		}
 
 	}
+#endif
 
 
 
