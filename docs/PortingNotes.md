@@ -1,0 +1,83 @@
+# Porting notes
+
+Decisions and findings from porting the thesis code to .NET 10 / Linux that are not obvious from the code.
+
+## Library choices
+
+Rule: a library is replaced only if the replacement performs better; old .NET Framework libraries that still run on
+.NET 10 (via .NET Framework compatibility, warning NU1701) are kept.
+
+### GAF (genetic algorithms) — kept
+
+`ZenotravelGASolver` (GAF 2.3.1) is the default Zenotravel solver. `ZenotravelGeneticSharpSolver` implements the same
+algorithm with GeneticSharp 3.1.4 and is kept as an alternative (commented out in `ZenotravelSolver`).
+
+Thesis zenotravel problems, 10 runs each, population 100, 20 generations without improvement (plan length, lower is better):
+
+| Problem | GAF mean (min–max) | GeneticSharp mean (min–max) | s/run GAF / GeneticSharp |
+|---|---|---|---|
+| pfile3 | 6.0 (6–6) | 6.0 (6–6) | 0.08 / 0.03 |
+| pfile8 | 11.0 (11–11) | 11.0 (11–11) | 0.04 / 0.03 |
+| pfile12 | 21.0 (21–21) | 21.7 (21–22) | 0.10 / 0.04 |
+| pfile14 | 30.0 (30–30) | 30.0 (30–30) | 0.07 / 0.04 |
+| pfile16 | 42.6 (42–43) | 42.5 (42–44) | 0.12 / 0.07 |
+| pfile17 | 63.7 (61–69) | 62.6 (61–65) | 0.17 / 0.11 |
+| pfile18 | 65.0 (63–69) | 66.5 (63–70) | 0.19 / 0.11 |
+| pfile19 | 77.2 (73–82) | 77.4 (73–81) | 0.22 / 0.15 |
+| pfile20 | 86.7 (84–88) | 87.7 (82–94) | 0.24 / 0.17 |
+
+GeneticSharp is faster but slightly worse on some problems; it may need tuning.
+
+### QuickGraph (graph data structure in GraphUtils) — kept
+
+QuikGraph 2.5.0 is a drop-in replacement: only the namespace (`QuickGraph` -> `QuikGraph`) and the package reference
+change. Benchmark of the feature pipeline (450 object graphs of random-walk states from zenotravel pfile5/8/12):
+
+| Step | QuickGraph 3.6 | QuikGraph 2.5 |
+|---|---|---|
+| Convert MSAGL graph to IntLabeledGraph | 55 ms | 55 ms |
+| Subgraph size 2: train / extract | 659 / 571 ms | 661 / 573 ms |
+| Subgraph size 3: train / extract | 2804 / 2458 ms | 2962 / 2378 ms |
+| Subgraph size 4: train / extract | 15508 / 14341 ms | 16756 / 15369 ms |
+
+The features are identical up to the order of the feature columns. That order (the order of the selected subgraphs)
+differs between runs even with QuickGraph alone, so it is not a property of the library; a saved generator keeps its order.
+
+### BrightWire — removed
+
+Replaced by the `NeuralNetworks` abstraction (`INeuralNetwork`, `INetworkTrainer`, compatibility class
+`NeuralNetTrainer.Network`); the NN library is not chosen yet. Code using BrightWire directly is excluded by `#if BRIGHTWIRE`.
+
+## PAD
+
+The thesis code (PAD_HL) was written against a modified version of PAD ("PAD-hurthys") that is not available; the PAD in
+the supplementary materials is a later, cleaned-up release. The missing API was reconstructed in PAD (see the commit
+"Port to .NET 10 ..."): GetDescription, ISearchHeap, ...ID names, heuristic evaluation with predecessor and operator,
+SetNextCallHint, enumerable solution plans.
+
+Known limitation (also in the original PAD): PDDL files with upper-case names (e.g. the thesis blocksworld PDDL files) fail
+to load.
+
+## Data
+
+### The training data does not match the supplied SAS files (decision postponed)
+
+The states in the supplementary training data (`Training data/<domain>/states for training/*.tsv`) have values out of
+range for the variables of the supplied SAS files (checked zenotravel pfile3, pfile5, pfile8). The variables appear to be
+in a different order (e.g. pfile5: the training states have the 4 person variables first and the planes last; the supplied
+SAS file has the planes first). The training data was generated from SAS files of a different translator run, which are
+not in the supplementary materials.
+
+Options: reconstruct the variable mapping (guesswork where variables have the same range; the order of values inside a
+variable may differ too), regenerate the training data from the supplied SAS files, or find the original SAS files.
+
+### Missing data
+
+The `plans/` and `pddl/_problemInfo/` folders read by some code (`DBCreator.getPlanLength`, `solveDomain`) are not in the
+supplementary materials.
+
+### Performance note
+
+Building the object graph of a state (`KnowledgeExtractionGraphs.computeObjectGraph`) takes about 70 ms per state: it
+writes the state as a temporary PDDL file and parses it with the PDDL parser. This is in the hot path of the feature
+extraction (`SimpleFFNetHeuristic`).
