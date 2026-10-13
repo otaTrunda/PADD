@@ -4,9 +4,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Msagl.Drawing;
-#if WINFORMS_UI
-using System.Windows.Forms;
-#endif
 using PADD_Support;
 using Utils.ExtensionMethods;
 
@@ -35,12 +32,13 @@ namespace PADD.DomainDependentSolvers.Zenotravel
 			this.problem = problem;
 		}
 
-#if WINFORMS_UI
+		/// <summary>
+		/// Shows the delivery graph of the first plane in the PADD visualizer and waits until its window is closed.
+		/// </summary>
 		public void showTravelGraph(ZenoTravelProblem problem, List<Person> onlyThesePersons = null)
 		{
 			singleSolver.showDeliveryGraph((onlyThesePersons == null ? problem.personsByIDs.Values.ToList() : onlyThesePersons), problem.planesByIDs.Values.First());
 		}
-#endif
 
 		/// <summary>
 		/// Returns length of a plan that solves the given problem.
@@ -406,17 +404,22 @@ namespace PADD.DomainDependentSolvers.Zenotravel
 			return g;
 		}
 
-#if WINFORMS_UI
+		/// <summary>
+		/// Graph of cities where edges represent the desired travels of persons (labeled by the number of persons);
+		/// the plane's own destination is a blue edge.
+		/// </summary>
+		public Graph getDeliveryGraph(List<Person> persons, Plane plane)
+		{
+			return createMSAGLGraph(persons, plane);
+		}
+
+		/// <summary>
+		/// Shows the delivery graph in the PADD visualizer and waits until its window is closed.
+		/// </summary>
 		public void showDeliveryGraph(List<Person> persons, Plane plane)
 		{
-			Form f = new Form();
-			var graphDrawer = new Microsoft.Msagl.GraphViewerGdi.GViewer();
-			graphDrawer.Dock = DockStyle.Fill;
-			f.Controls.Add(graphDrawer);
-			graphDrawer.Graph = createMSAGLGraph(persons, plane);
-			f.ShowDialog();
+			GraphUtils.Visualization.VisualizerLauncher.ShowGraph("Delivery graph of plane " + plane.ID, createMSAGLGraph(persons, plane), waitForClose: true);
 		}
-#endif
 
 		/// <summary>
 		/// Edge represents a desire of some person to travel from <paramref name="from"/> to <paramref name="to"/>

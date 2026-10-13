@@ -5,10 +5,5 @@
     <AssemblyName>Utilities</AssemblyName>
   </PropertyGroup>
 
-  <ItemGroup>
-    <!-- not part of the original build (WinForms graph viewer) -->
-    <Compile Remove="GraphVisualization/**" />
-    <EmbeddedResource Remove="GraphVisualization/**" />
-  </ItemGroup>
 
 </Project>

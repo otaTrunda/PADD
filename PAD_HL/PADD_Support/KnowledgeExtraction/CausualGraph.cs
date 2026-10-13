@@ -1,9 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.Msagl.Drawing;
-#if WINFORMS_UI
-using Microsoft.Msagl.GraphViewerGdi;
-#endif
 
 namespace PADD_Support.KnowledgeExtraction
 {
@@ -20,8 +17,10 @@ namespace PADD_Support.KnowledgeExtraction
 			hasSomeEdge = true;
 		}
 
-#if WINFORMS_UI
-		public void visualize(System.Windows.Forms.Panel panel = null, HashSet<int> invertibleVariables = null)
+		/// <summary>
+		/// Creates the graph for visualization: variables that are not RSE-invertible have red border, variables mentioned in the goal are yellow.
+		/// </summary>
+		public Graph toMSAGLGraph(HashSet<int> invertibleVariables = null)
 		{
 			Graph g = new Graph("Causual Graph");
 			foreach (var item in vertices)
@@ -37,27 +36,8 @@ namespace PADD_Support.KnowledgeExtraction
 			for (int i = 0; i < isEdge.GetLength(0); i++)
 				for (int j = 0; j < isEdge.GetLength(1); j++)
 					if (isEdge[i, j]) g.AddEdge(i.ToString(), j.ToString());
-
-			GViewer viewer = new GViewer();
-			viewer.Graph = g;
-			viewer.CurrentLayoutMethod = LayoutMethod.MDS;
-			if (panel == null)
-			{
-				KnowledgeVisualizerForm form = new KnowledgeVisualizerForm();
-				form.SuspendLayout();
-				viewer.Dock = System.Windows.Forms.DockStyle.Fill;
-				form.Controls.Add(viewer);
-				form.ResumeLayout();
-				System.Windows.Forms.Application.Run(form);
-			}
-			else
-			{
-				viewer.Dock = System.Windows.Forms.DockStyle.Fill;
-				panel.Controls.Clear();
-				panel.Controls.Add(viewer);
-			}
+			return g;
 		}
-#endif
 
 		public CausualGraph projection(HashSet<int> variables)
 		{

@@ -13,9 +13,8 @@ namespace PADD.DomainDependentSolvers.BlocksWorld
 		Dictionary<string, Block> blocksBySASNames;
 		HashSet<Block> blocksOnTop;
 		HashSet<Block> notCorrectBlocks;
-#if WINFORMS_UI
-		BlocksWorldVisualizer vis;
-#endif
+		/// <summary>SAS+ file of the problem (used to show the problem in the visualizer).</summary>
+		string problemFile;
 		public Block blockInHoist;
 
 		public List<BlocksAction> actions;
@@ -75,7 +74,12 @@ namespace PADD.DomainDependentSolvers.BlocksWorld
 			}
 		}
 
-		public int simulate(bool drawStates = false)
+		/// <summary>
+		/// Solves the problem and returns the plan length. If <paramref name="recordedStates"/> is given, the states before each move
+		/// and the final state are added to it. If <paramref name="drawStates"/> is set, the problem is shown in the PADD visualizer
+		/// (which steps through the same states) and the method waits until its window is closed.
+		/// </summary>
+		public int simulate(bool drawStates = false, List<BlocksWorldSnapshot> recordedStates = null)
 		{
 			init();
 			int actionsCount = 0;
@@ -95,15 +99,7 @@ namespace PADD.DomainDependentSolvers.BlocksWorld
 			}
 			while (notCorrectBlocks.Count > 0)
 			{
-#if WINFORMS_UI
-				if (drawStates)
-				{
-					if (vis == null)
-						vis = new BlocksWorldVisualizer();
-					vis.draw(this);
-					vis.ShowDialog();
-				}
-#endif
+				recordedStates?.Add(BlocksWorldSnapshot.create(this, actionsCount));
 
 				var canBePlacedCorrectly = blocksOnTop.Where(b => !b.isCorrect() && (b.targetBlockBelow == null || (b.targetBlockBelow.isOnTop() && b.targetBlockBelow.isCorrect()))).Take(1);
 				if (canBePlacedCorrectly.Any())
@@ -120,21 +116,16 @@ namespace PADD.DomainDependentSolvers.BlocksWorld
 				moveBlockToTable(blockToMove);
 				actionsCount += 2;
 			}
-#if WINFORMS_UI
+			recordedStates?.Add(BlocksWorldSnapshot.create(this, actionsCount));
 			if (drawStates)
-			{
-				if (vis == null)
-					vis = new BlocksWorldVisualizer();
-				vis.draw(this);
-				vis.ShowDialog();
-			}
-#endif
+				GraphUtils.Visualization.VisualizerLauncher.Start(true, "blocks", problemFile);
 			//	new BlocksWorldVisualizer(this).ShowDialog();
 			return actionsCount;
 		}
 
 		public BlocksWorldProblem(Problem blockWorldInSAS)
 		{
+			this.problemFile = blockWorldInSAS.GetInputFilePath();
 			Block.resetIDHolder();
 
 			IState initialState = blockWorldInSAS.InitialState;

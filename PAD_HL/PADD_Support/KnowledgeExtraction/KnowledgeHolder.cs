@@ -41,54 +41,53 @@ namespace PADD_Support.KnowledgeExtraction
 
 		}
 
-#if WINFORMS_UI
-		public void show(int variable, System.Windows.Forms.Panel panel)
+		/// <summary>
+		/// Names of the graphs available by <see cref="getGraph(int)"/>, in the order of their indices.
+		/// </summary>
+		public List<string> getGraphNames()
 		{
 			if (predConstGraph != null)
-			{
-				predConstGraph.visualize(panel);
-				return;
-			}
+				return new List<string>() { "Object graph" };
 
-			if (variable == 0)
-			{
-				CG.visualize(panel, RSE_InvertibleVariables);
-				return;
-			}
-			if (variable <= CG.vertices.Count)
-			{
-				DTGs[variable - 1].visualize(true, panel);
-				return;
-			}
-			DTGs[variable - CG.vertices.Count - 1].visualize(false, panel);
+			var result = new List<string>() { "Causual Graph" };
+			for (int i = 0; i < CG.vertices.Count; i++)
+				result.Add("DTG var" + i.ToString());
+			for (int i = 0; i < CG.vertices.Count; i++)
+				result.Add("DTG NoLabel var" + i.ToString());
+			return result;
 		}
-#endif
 
-#if WINFORMS_UI
-		public void visualize(bool isSAS = true)
+		/// <summary>
+		/// Creates the graph with the given index (see <see cref="getGraphNames"/>): for a SAS+ problem, 0 is the causal graph,
+		/// then the labeled DTGs and the unlabeled DTGs of all variables; for a PDDL problem, the object graph.
+		/// The causal graph and the object graph are laid out by MDS (as in the original viewer).
+		/// </summary>
+		public Microsoft.Msagl.Drawing.Graph getGraph(int index)
 		{
-			KnowledgeVisualizerForm f = new KnowledgeVisualizerForm();
-			if (isSAS && CG != null)
-			{
-				f.listView1.Items.Add("Causual Graph");
-				for (int i = 0; i < CG.vertices.Count; i++)
-				{
-					f.listView1.Items.Add("DTG var" + i.ToString());
-				}
-				for (int i = 0; i < CG.vertices.Count; i++)
-				{
-					f.listView1.Items.Add("DTG NoLabel var" + i.ToString());
-				}
+			if (predConstGraph != null)
+				return withMDSLayout(predConstGraph.toMSAGLGraph());
 
-			}
-			else
-			{
-				f.listView1.Items.Add("Object graph");
-			}
-			f.h = this;
-			System.Windows.Forms.Application.Run(f);
+			if (index == 0)
+				return withMDSLayout(CG.toMSAGLGraph(RSE_InvertibleVariables));
+			if (index <= CG.vertices.Count)
+				return DTGs[index - 1].toMSAGLGraph(true);
+			return DTGs[index - CG.vertices.Count - 1].toMSAGLGraph(false);
 		}
-#endif
+
+		private static Microsoft.Msagl.Drawing.Graph withMDSLayout(Microsoft.Msagl.Drawing.Graph g)
+		{
+			g.LayoutAlgorithmSettings = new Microsoft.Msagl.Layout.MDS.MdsLayoutSettings();
+			return g;
+		}
+
+		/// <summary>
+		/// Shows all the graphs in the PADD visualizer and waits until its window is closed.
+		/// </summary>
+		public void visualize()
+		{
+			var names = getGraphNames();
+			GraphUtils.Visualization.VisualizerLauncher.ShowGraphs(names.Select((name, i) => (name, getGraph(i))), waitForClose: true);
+		}
 	}
 
 }

@@ -8,16 +8,6 @@
     <NoWarn>$(NoWarn);NU1701;SYSLIB0011</NoWarn>
   </PropertyGroup>
 
-  <ItemGroup>
-    <!-- TEMPORARILY EXCLUDED (.NET 10 port): WinForms visualizations, to be replaced by the Avalonia visualizer.
-         WinForms parts of other files are disabled by "#if WINFORMS_UI" (the symbol is not defined). -->
-    <Compile Remove="KnowledgeVisualizerForm*.cs" />
-    <Compile Remove="DomainDependentSolvers/BlocksWorld/BlocksWorldDrawer.cs" />
-    <Compile Remove="DomainDependentSolvers/BlocksWorld/BlocksWorldVisualizer*.cs" />
-    <Compile Remove="DomainDependentSolvers/VisitAll/VisitAllVisForm*.cs" />
-    <Compile Remove="DomainDependentSolvers/VisitAll/VisitAllVisualizer.cs" />
-    <EmbeddedResource Remove="**/*.resx" />
-  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="GAF" Version="2.3.1" />

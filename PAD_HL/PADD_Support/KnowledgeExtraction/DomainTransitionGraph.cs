@@ -96,8 +96,10 @@ namespace PADD_Support.KnowledgeExtraction
 			return false;
 		}
 
-#if WINFORMS_UI
-		public void visualize(bool isLabeled = true, System.Windows.Forms.Panel panel = null)
+		/// <summary>
+		/// Creates the graph for visualization: the goal value is yellow, edges that are not RSE-invertible are red.
+		/// </summary>
+		public Microsoft.Msagl.Drawing.Graph toMSAGLGraph(bool isLabeled = true)
 		{
 			Microsoft.Msagl.Drawing.Graph g = new Microsoft.Msagl.Drawing.Graph("PlanningProblem Transition Graph of variable " + variable);
 			foreach (var item in vertices)
@@ -130,26 +132,8 @@ namespace PADD_Support.KnowledgeExtraction
 					isEdge[item.from, item.to] = true;
 				}
 			}
-
-			Microsoft.Msagl.GraphViewerGdi.GViewer viewer = new Microsoft.Msagl.GraphViewerGdi.GViewer();
-			viewer.Graph = g;
-			if (panel == null)
-			{
-				KnowledgeVisualizerForm form = new KnowledgeVisualizerForm();
-				form.SuspendLayout();
-				viewer.Dock = System.Windows.Forms.DockStyle.Fill;
-				form.Controls.Add(viewer);
-				form.ResumeLayout();
-				System.Windows.Forms.Application.Run(form);
-			}
-			else
-			{
-				viewer.Dock = System.Windows.Forms.DockStyle.Fill;
-				panel.Controls.Clear();
-				panel.Controls.Add(viewer);
-			}
+			return g;
 		}
-#endif
 
 		/// <summary>
 		/// Finds a path in DTG from given value to another value. Should be called only for black variables, and no other black variables should occur

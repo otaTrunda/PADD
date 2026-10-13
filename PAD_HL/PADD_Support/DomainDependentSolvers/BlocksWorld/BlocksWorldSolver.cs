@@ -8,6 +8,12 @@ namespace PADD.DomainDependentSolvers.BlocksWorld
 {
 	public class BlocksWorldSolver : DomainDependentSolver
 	{
+		/// <summary>
+		/// If set, <see cref="Search"/> records the intermediate states into <see cref="recordedStates"/> (for visualization).
+		/// </summary>
+		public bool recordStates = false;
+		public List<BlocksWorldSnapshot> recordedStates { get; private set; }
+
 		BlocksWorldProblem p;
 		public BlocksWorldSolver()
 		{
@@ -48,7 +54,8 @@ namespace PADD.DomainDependentSolvers.BlocksWorld
 		{
 			bool draw = false;
 			this.p = new BlocksWorldProblem(this.sasProblem);
-			return p.simulate(draw);
+			recordedStates = recordStates ? new List<BlocksWorldSnapshot>() : null;
+			return p.simulate(draw, recordedStates);
 		}
 
 		protected override void init()

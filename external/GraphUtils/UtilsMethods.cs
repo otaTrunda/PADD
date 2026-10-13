@@ -10,11 +10,12 @@ namespace GraphUtils
 {
 	public static class UtilsMethods
 	{
+		/// <summary>
+		/// Shows the graph in the PADD visualizer and waits until its window is closed (like the original modal dialog).
+		/// </summary>
 		public static void GraphAsDialog(string title, Graph graph)
 		{
-			// The WinForms viewer (GViewer + ControlViewer) is not available on .NET 10 / Linux. This method already threw
-			// NotImplementedException before the port; graph display will be provided by the Avalonia visualizer.
-			throw new NotImplementedException();
+			Visualization.VisualizerLauncher.ShowGraph(title, graph, waitForClose: true);
 		}
 
 		/// <summary>

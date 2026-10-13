@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>PADD.Visualizer</RootNamespace>
+    <AssemblyName>PADD.Visualizer</AssemblyName>
+    <!-- this project has no AssemblyInfo.cs -->
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <!-- NU1701: some packages of the referenced projects target .NET Framework -->
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+    <!-- the same MSAGL version as the core projects (the graphs are created there) -->
+    <PackageReference Include="Microsoft.Msagl" Version="1.1.6" />
+    <PackageReference Include="Microsoft.Msagl.Drawing" Version="1.1.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../PAD_HL/PADD_Support/PADD_Support.csproj" />
+  </ItemGroup>
+
+</Project>
