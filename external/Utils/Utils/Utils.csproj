@@ -1,0 +1,283 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{60585D47-3E07-4E6F-B786-19F602841885}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Utils</RootNamespace>
+    <AssemblyName>Utils</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <WarningsNotAsErrors>618,612,162,1030</WarningsNotAsErrors>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug2|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug2\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Algorithms\MyParallel.cs" />
+    <Compile Include="Algorithms\NumberConversions.cs" />
+    <Compile Include="Algorithms\Selector.cs" />
+    <Compile Include="Algorithms\SetAlgorithms.cs" />
+    <Compile Include="Algorithms\UniqueStringSet.cs" />
+    <Compile Include="Asset.cs" />
+    <Compile Include="BatchGenerator.cs" />
+    <Compile Include="Cluster.cs" />
+    <Compile Include="Combinatorics.cs" />
+    <Compile Include="Company.cs" />
+    <Compile Include="CompanyInfoDto.cs" />
+    <Compile Include="Datastructures\ArrayInitialization.cs" />
+    <Compile Include="Entity.cs" />
+    <Compile Include="IO\ZippedFile.cs" />
+    <Compile Include="MachineLearning\NormalizationSettings.cs" />
+    <Compile Include="Transformations\CompoundTransformation.cs" />
+    <Compile Include="Transformations\CompoundTransformationFactory.cs" />
+    <Compile Include="Transformations\CovariancesStandartizationWithFilter.cs" />
+    <Compile Include="Datastructures\BiDirectionalDictionary.cs" />
+    <Compile Include="Datastructures\Histogram.cs" />
+    <Compile Include="Datastructures\InteractiveEnumerable.cs" />
+    <Compile Include="Datastructures\Internalizer.cs" />
+    <Compile Include="Datastructures\MyLinkedList.cs" />
+    <Compile Include="Datastructures\MyWorkflow.cs" />
+    <Compile Include="Datastructures\OccurenceCounter.cs" />
+    <Compile Include="Datastructures\Prerequisity.cs" />
+    <Compile Include="Datastructures\ResourcePool.cs" />
+    <Compile Include="Datastructures\Trie.cs" />
+    <Compile Include="Datastructures\UniqueCollection.cs" />
+    <Compile Include="ExtensionMethods\CachedEnumerable.cs" />
+    <Compile Include="ExtensionMethods\GraphicsExtensions.cs" />
+    <Compile Include="ExtensionMethods\HttpClientExtensions.cs" />
+    <Compile Include="ExtensionMethods\LinkedClone.cs" />
+    <Compile Include="ExtensionMethods\PrefetchedEnumerable.cs" />
+    <Compile Include="ExtensionMethods\QueueEnumerable.cs" />
+    <Compile Include="GUI\AskInteger.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\AskInteger.Designer.cs">
+      <DependentUpon>AskInteger.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\Column.cs" />
+    <Compile Include="GUI\UniversalDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\UniversalDialog.Designer.cs">
+      <DependentUpon>UniversalDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="IO\Directory.cs" />
+    <Compile Include="IO\CSV_Utils.cs" />
+    <Compile Include="IO\OpenFilesManager.cs" />
+    <Compile Include="LocalSearchSupport\HillClimbing.cs" />
+    <Compile Include="LocalSearchSupport\LocalSearchOperators.cs" />
+    <Compile Include="LocalSearchSupport\LocalSearchProblem.cs" />
+    <Compile Include="MachineLearning\ErrorMetric.cs" />
+    <Compile Include="MachineLearning\FeaturesKernel.cs" />
+    <Compile Include="MachineLearning\FileNames.cs" />
+    <Compile Include="MachineLearning\GaussianKernel.cs" />
+    <Compile Include="MachineLearning\NNConfiguration.cs" />
+    <Compile Include="MachineLearning\NNLayers.cs" />
+    <Compile Include="MachineLearning\TrainingSample.cs" />
+    <Compile Include="MachineLearning\Transformations.cs" />
+    <Compile Include="Serialization\DynamicJsonConverter.cs" />
+    <Compile Include="Serialization\StringCompression.cs" />
+    <Compile Include="TimeSeries\ValueRecord.cs" />
+    <Compile Include="ExceptionHandling.cs" />
+    <Compile Include="ExtensionMethods\BitArrayExtensions.cs" />
+    <Compile Include="ExtensionMethods\CollectionsExtenstensions.cs" />
+    <Compile Include="ColoredConsole.cs" />
+    <Compile Include="ExtensionMethods\DateTimeExtensions.cs" />
+    <Compile Include="EqualityComparers.cs" />
+    <Compile Include="Datastructures\FilledDictionary.cs" />
+    <Compile Include="ExtensionMethods\MathNetNumericsExtensions.cs" />
+    <Compile Include="ExtensionMethods\NumberSequenceExtensions.cs" />
+    <Compile Include="ExtensionMethods\StreamWriterExtensions.cs" />
+    <Compile Include="ExtensionMethods\StringExtensions.cs" />
+    <Compile Include="GUI\GridSelector.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\GridSelector.Designer.cs">
+      <DependentUpon>GridSelector.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\Misc.cs" />
+    <Compile Include="GUI\RowAdapter.cs" />
+    <Compile Include="GUI\TextViewer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="IntelligentEnumerator.cs" />
+    <Compile Include="IntervalWorker.cs" />
+    <Compile Include="LanguageSupport.cs" />
+    <Compile Include="ExtensionMethods\LinkedListExtensions.cs" />
+    <Compile Include="MachineLearning\Tensor.cs" />
+    <Compile Include="MatrixReader.cs" />
+    <Compile Include="MatrixWriter.cs" />
+    <Compile Include="Datastructures\NamedList.cs" />
+    <Compile Include="ExtensionMethods\ObjectExtensions.cs" />
+    <Compile Include="TimeSeries\MissingValuesPolicy.cs" />
+    <Compile Include="MultidimensionalCluster.cs" />
+    <Compile Include="TimeSeries\MultiSerie.cs" />
+    <Compile Include="NNContinueConditions.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ExtensionMethods\RandomExtensionsAndShuffle.cs" />
+    <Compile Include="Serialization\Serialization.cs" />
+    <Compile Include="Statistics.cs" />
+    <Compile Include="ExtensionMethods\TableWriter.cs" />
+    <Compile Include="TextSupportMethods.cs" />
+    <Compile Include="GUI\ControlViewer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlViewer.Designer.cs">
+      <DependentUpon>ControlViewer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TimeMeasurement.cs" />
+    <Compile Include="TimeSeries\TimeSerie.cs" />
+    <Compile Include="TimeSeries\TimeSerieOld.cs" />
+    <Compile Include="TimeSeries\TimeSerieOperators.cs" />
+    <Compile Include="Transformations\ColumnFilter.cs" />
+    <Compile Include="Transformations\ColumnFilterFactoryLinRes.cs" />
+    <Compile Include="Transformations\Discretization.cs" />
+    <Compile Include="Transformations\FunctionalTransformation.cs" />
+    <Compile Include="Transformations\IdentityTransformation.cs" />
+    <Compile Include="Transformations\IdentityTransformationFactory.cs" />
+    <Compile Include="Transformations\IntervalMapping.cs" />
+    <Compile Include="Transformations\FourierTransformHelper.cs" />
+    <Compile Include="Transformations\LinearTransformation.cs" />
+    <Compile Include="Transformations\FeatureScale01.cs" />
+    <Compile Include="Transformations\TestDemoClass.cs" />
+    <Compile Include="Transformations\Transformations.cs" />
+    <Compile Include="Transformations\UnitCovarianceStandardization.cs" />
+    <Compile Include="Transformations\UnitVariancesStandardization.cs" />
+    <Compile Include="VectorManipulation.cs" />
+    <Compile Include="Visualisation\Layer.cs" />
+    <Compile Include="Visualisation\YAxe.cs" />
+    <Compile Include="Visualisation\XAxe.cs" />
+    <Compile Include="Visualisation\CompoundDrawable.cs" />
+    <Compile Include="Visualisation\DataAndContourPlot.cs" />
+    <Compile Include="Visualisation\DataPoints.cs" />
+    <Compile Include="Visualisation\DataVisualiser.cs" />
+    <Compile Include="Visualisation\DataVisualiserComponent.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Visualisation\DataVisualiserComponent.Designer.cs">
+      <DependentUpon>DataVisualiserComponent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Visualisation\DateRange.cs" />
+    <Compile Include="Visualisation\Demo.cs" />
+    <Compile Include="Visualisation\Drawable.cs" />
+    <Compile Include="Visualisation\Func.cs" />
+    <Compile Include="Visualisation\PointD.cs" />
+    <Compile Include="Visualisation\Range.cs" />
+    <Compile Include="Visualisation\HighlightedRange.cs" />
+    <Compile Include="Visualisation\Serie.cs" />
+    <Compile Include="Visualisation\SmartVisualiser.cs" />
+    <Compile Include="Visualisation\SmartVisualiser.Designer.cs">
+      <DependentUpon>SmartVisualiser.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="GUI\AskInteger.resx">
+      <DependentUpon>AskInteger.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlViewer.resx">
+      <DependentUpon>ControlViewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\GridSelector.resx">
+      <DependentUpon>GridSelector.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\UniversalDialog.resx">
+      <DependentUpon>UniversalDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Visualisation\DataVisualiserComponent.resx">
+      <DependentUpon>DataVisualiserComponent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Visualisation\SmartVisualiser.resx">
+      <DependentUpon>SmartVisualiser.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Utils\UtilsNetStandard\UtilsNetStandard.csproj">
+      <Project>{1e1a99b9-e34d-41e1-ba29-94a825530b0d}</Project>
+      <Name>UtilsNetStandard</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Accord">
+      <Version>3.8.0</Version>
+    </PackageReference>
+    <PackageReference Include="Accord.MachineLearning">
+      <Version>3.8.0</Version>
+    </PackageReference>
+    <PackageReference Include="Accord.Math">
+      <Version>3.8.0</Version>
+    </PackageReference>
+    <PackageReference Include="Accord.Statistics">
+      <Version>3.8.0</Version>
+    </PackageReference>
+    <PackageReference Include="MathNet.Numerics">
+      <Version>5.0.0</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Primitives">
+      <Version>10.0.2</Version>
+    </PackageReference>
+    <PackageReference Include="Newtonsoft.Json">
+      <Version>13.0.4</Version>
+    </PackageReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
