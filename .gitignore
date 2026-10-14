@@ -261,3 +261,6 @@ experiment_results/
 
 # experiment data (PADD_Support.DataPaths.DataFolder), large
 /data/
+
+# Python virtual environment of the training scripts
+training/.venv/

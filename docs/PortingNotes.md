@@ -53,8 +53,9 @@ Replaced by the `RegressionModels` abstraction (`IRegressionModel`, `IRegression
 `NormalizedRegressionModel` used by the thesis code; originally `NeuralNetTrainer.Network`). Code using BrightWire directly is excluded by `#if BRIGHTWIRE`.
 
 Inference uses ONNX models (`RegressionModels.Onnx.OnnxModel`, ONNX Runtime): any regression model exported to ONNX can be
-used (PyTorch networks, scikit-learn models via skl2onnx, LightGBM/XGBoost via onnxmltools). Training is meant to be
-done outside .NET (e.g. Python) and is not set up yet. Conventions for the exported models:
+used (PyTorch networks, scikit-learn models via skl2onnx, LightGBM/XGBoost via onnxmltools). Training is done in
+Python: `training/train_regression_model.py` (PyTorch) trains on Parquet samples and exports the model (see
+`training/README.md`); the export of the samples (features of the training states) from the thesis code is not done yet. Conventions for the exported models:
 
 - a single input of shape [batch, features] (float or double), the first output of shape [batch, outputs] or [batch];
 - normalization of inputs/outputs is part of the model (e.g. a scikit-learn Pipeline with a scaler), because the
