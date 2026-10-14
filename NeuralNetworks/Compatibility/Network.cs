@@ -7,13 +7,14 @@ using Utils.Serialization;
 namespace NeuralNetTrainer
 {
 	/// <summary>
-	/// The network API used by the thesis code (originally from the BrightWire-based NeuralNetTrainer project).
-	/// It wraps an <see cref="INeuralNetwork"/> of the current neural network library and a <see cref="DataNormalizer"/>.
+	/// A regression model together with the normalization of its inputs and outputs: the API used by the thesis code
+	/// (originally the class Network of the BrightWire-based NeuralNetTrainer project).
+	/// It wraps an <see cref="IRegressionModel"/> and a <see cref="DataNormalizer"/>.
 	/// </summary>
 	public class Network
 	{
 		/// <summary>
-		/// The network itself.
+		/// The model itself.
 		/// </summary>
 		public INeuralNetwork model { get; protected set; }
 
@@ -29,7 +30,7 @@ namespace NeuralNetTrainer
 		}
 
 		/// <summary>
-		/// Computes the network output. If <paramref name="useNormalization"/> is set and the network has a normalizer, the inputs are
+		/// Computes the model output. If <paramref name="useNormalization"/> is set and there is a normalizer, the inputs are
 		/// normalized and the outputs de-normalized (the same as the original implementation).
 		/// </summary>
 		public double[] evaluate(double[] inputs, bool useNormalization = true)
@@ -43,7 +44,7 @@ namespace NeuralNetTrainer
 		}
 
 		/// <summary>
-		/// Saves the network and, next to it (file with <see cref="FileNames.MetaExtension"/>), the normalizer.
+		/// Saves the model and, next to it (file with <see cref="FileNames.MetaExtension"/>), the normalizer.
 		/// </summary>
 		public void save(string filePath)
 		{
@@ -52,7 +53,7 @@ namespace NeuralNetTrainer
 		}
 
 		/// <summary>
-		/// Loads a network saved by <see cref="save"/>. The network is loaded by the registered neural network library (<see cref="NeuralNetworkLoader"/>).
+		/// Loads a model saved by <see cref="save"/> (or any model file supported by <see cref="RegressionModelLoader"/>, e.g. an ONNX model).
 		/// </summary>
 		public static Network load(string filePath)
 		{
@@ -72,8 +73,14 @@ namespace NeuralNetTrainer
 		/// Loads the parameters of a feed-forward network (weights and biases of the layers, and the serialized normalizer), as saved by
 		/// the original NeuralNetTrainer's saveAsParams (BinarySerialization of the tuple). Kept for the thesis code.
 		/// </summary>
+		/// <remarks>
+		/// For an ONNX model (.onnx), there are no such parameters (the model, including its normalization, is in the ONNX file),
+		/// so <c>default</c> is returned; the thesis code then uses no normalizer and no output transformation.
+		/// </remarks>
 		public static (List<(float[,] weights, float[] biases)>, byte[]) loadParams(string filePath)
 		{
+			if (string.Equals(Path.GetExtension(filePath), ".onnx", System.StringComparison.OrdinalIgnoreCase))
+				return default;
 			return BinarySerialization.Deserialize<(List<(float[,] weights, float[] biases)>, byte[])>(filePath);
 		}
 	}

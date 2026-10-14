@@ -1,18 +1,32 @@
+using System.Collections.Generic;
+using System.Linq;
+
 namespace NeuralNetworks
 {
 	/// <summary>
-	/// A trained neural network, independent of the library that implements it.
-	/// Inputs and outputs are raw values; normalization is done by the caller (see <see cref="NeuralNetTrainer.Network"/>).
+	/// A trained model (a neural network, or any other regression model, e.g. a tree ensemble), independent of the library
+	/// that implements it.
+	/// Inputs and outputs are raw values; normalization is done either inside the model, or by the caller
+	/// (see <see cref="NormalizedRegressionModel"/>).
 	/// </summary>
 	public interface INeuralNetwork
 	{
 		/// <summary>
-		/// Computes the network outputs for the given inputs.
+		/// Computes the model outputs for the given inputs.
 		/// </summary>
 		double[] Evaluate(double[] inputs);
 
 		/// <summary>
-		/// Saves the network to the given file, in the format of the implementing library.
+		/// Computes the model outputs for several inputs at once (e.g. all successors of a search node), which can be
+		/// considerably faster than evaluating them one by one.
+		/// </summary>
+		IReadOnlyList<double[]> EvaluateBatch(IReadOnlyList<double[]> inputs)
+		{
+			return inputs.Select(Evaluate).ToList();
+		}
+
+		/// <summary>
+		/// Saves the model to the given file, in the format of the implementing library.
 		/// </summary>
 		void Save(string filePath);
 	}

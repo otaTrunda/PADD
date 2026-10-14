@@ -46,7 +46,16 @@ differs between runs even with QuickGraph alone, so it is not a property of the 
 ### BrightWire — removed
 
 Replaced by the `NeuralNetworks` abstraction (`INeuralNetwork`, `INetworkTrainer`, compatibility class
-`NeuralNetTrainer.Network`); the NN library is not chosen yet. Code using BrightWire directly is excluded by `#if BRIGHTWIRE`.
+`NeuralNetTrainer.Network`). Code using BrightWire directly is excluded by `#if BRIGHTWIRE`.
+
+Inference uses ONNX models (`NeuralNetworks.Onnx.OnnxModel`, ONNX Runtime): any regression model exported to ONNX can be
+used (PyTorch networks, scikit-learn models via skl2onnx, LightGBM/XGBoost via onnxmltools). Training is meant to be
+done outside .NET (e.g. Python) and is not set up yet. Conventions for the exported models:
+
+- a single input of shape [batch, features] (float or double), the first output of shape [batch, outputs] or [batch];
+- normalization of inputs/outputs is part of the model (e.g. a scikit-learn Pipeline with a scaler), because the
+  original normalizer files (`<model>.meta`, .NET BinaryFormatter) can't be written from Python;
+- `Network.load(path)` / `Network.loadParams(path)` (used by the thesis code) accept .onnx files directly.
 
 ## PAD
 

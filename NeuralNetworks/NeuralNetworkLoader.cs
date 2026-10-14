@@ -1,16 +1,24 @@
 using System;
+using System.IO;
 
 namespace NeuralNetworks
 {
 	/// <summary>
-	/// Loads saved networks. The implementation (a neural network library) registers itself by setting <see cref="Load"/>.
+	/// Loads saved models. By default, ONNX models (.onnx files) are loaded by <see cref="Onnx.OnnxModel"/>; other formats
+	/// can be supported by replacing <see cref="Load"/>.
 	/// </summary>
 	public static class NeuralNetworkLoader
 	{
 		/// <summary>
-		/// Function that loads a network from a file. Until a neural network implementation is registered, it throws NotSupportedException.
+		/// Function that loads a model from a file.
 		/// </summary>
-		public static Func<string, INeuralNetwork> Load = filePath =>
-			throw new NotSupportedException("No neural network implementation is available yet (BrightWire was removed and its replacement is not added yet).");
+		public static Func<string, INeuralNetwork> Load = loadDefault;
+
+		static INeuralNetwork loadDefault(string filePath)
+		{
+			if (string.Equals(Path.GetExtension(filePath), ".onnx", StringComparison.OrdinalIgnoreCase))
+				return new Onnx.OnnxModel(filePath);
+			throw new NotSupportedException($"Unsupported model file '{filePath}': only ONNX models (.onnx) are supported.");
+		}
 	}
 }

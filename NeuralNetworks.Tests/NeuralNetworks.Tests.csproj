@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>NeuralNetworks.Tests</RootNamespace>
+    <AssemblyName>NeuralNetworks.Tests</AssemblyName>
+    <IsTestProject>true</IsTestProject>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="4.5.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- small linear models with known outputs; created by TestModels/make_fixtures.py -->
+    <None Update="TestModels/*.onnx" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../NeuralNetworks/NeuralNetworks.csproj" />
+  </ItemGroup>
+
+</Project>
