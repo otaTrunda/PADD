@@ -5,7 +5,7 @@ using System.Linq;
 using Microsoft.ML.OnnxRuntime;
 using Microsoft.ML.OnnxRuntime.Tensors;
 
-namespace NeuralNetworks.Onnx
+namespace RegressionModels.Onnx
 {
 	/// <summary>
 	/// A model in the ONNX format, evaluated by ONNX Runtime. Any regression model exported to ONNX can be used: neural networks
@@ -17,7 +17,7 @@ namespace NeuralNetworks.Onnx
 	/// </para>
 	/// Thread-safe: several threads may evaluate the model at the same time.
 	/// </summary>
-	public sealed class OnnxModel : INeuralNetwork, IDisposable
+	public sealed class OnnxModel : IRegressionModel, IDisposable
 	{
 		readonly InferenceSession session;
 		readonly byte[] modelBytes;

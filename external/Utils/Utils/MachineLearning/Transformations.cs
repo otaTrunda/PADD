@@ -205,7 +205,7 @@ namespace Utils.MachineLearning
 		}
 
 		/// <summary>
-		/// Loads the normalizer from the parameters exported together with a network (NeuralNetTrainer.Network.loadParams); they are its serialized bytes.
+		/// Loads the normalizer from the parameters exported together with a network (RegressionModels.NormalizedRegressionModel.loadParams); they are its serialized bytes.
 		/// </summary>
 		public static DataNormalizer LoadFromParams(byte[] serialized)
 		{

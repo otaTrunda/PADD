@@ -1,7 +1,7 @@
 ﻿using GraphUtils;
 using GraphUtils.GraphFeatureGeneration;
 using GraphUtils.Graphs;
-using NeuralNetTrainer;
+using RegressionModels;
 using PADD;
 using PADD.DomainDependentSolvers;
 using PADD_Support;
@@ -19,7 +19,7 @@ using PAD.Planner;
 using IOperator = PAD.Planner.IOperator;
 using IState = PAD.Planner.IState;
 
-namespace PADD_WithNeuralNets
+namespace PADD_WithRegressionModels
 {
 	#region Learning heuristics
 
@@ -292,42 +292,42 @@ namespace PADD_WithNeuralNets
 	}
 	*/
 
-// BrightWire was removed (it will be replaced by another NN library); this code is excluded until then.
+// BrightWire was removed (it will be replaced by another ML library); this code is excluded until then.
 #if BRIGHTWIRE
-	class NNHeuristic : Heuristic
+	class RegressionModelHeuristic : Heuristic
 	{
-		public BrightWireNN network;
+		public BrightWireRegressionModel model;
 		FFHeuristic heur;
-		List<float> nnInputs;
+		List<float> modelInputs;
 		double nextFFHeurResult = -1;
 
 		public override string GetDescription()
 		{
-			return "Neural net heuristic";
+			return "Regression model heuristic";
 		}
 
 		protected override double GetValueImpl(PAD.Planner.IState state)
 		{
 			float heurVal = nextFFHeurResult == -1 ? (float)heur.GetValue(state) : (float)nextFFHeurResult;
 			nextFFHeurResult = -1;
-			nnInputs[nnInputs.Count - 1] = heurVal;
-			double networkVal = network.eval(nnInputs);
-			return networkVal >= 0 ? networkVal + (double)heurVal / 10000 : heurVal;    //breaking ties in this heuristic values by values of the inner heuristic 
+			modelInputs[modelInputs.Count - 1] = heurVal;
+			double modelValue = model.eval(modelInputs);
+			return modelValue >= 0 ? modelValue + (double)heurVal / 10000 : heurVal;    //breaking ties in this heuristic values by values of the inner heuristic 
 		}
 
-		public NNHeuristic(Problem p)
+		public RegressionModelHeuristic(Problem p)
 		{
 			this.heur = new FFHeuristic(p);
 			var features = FeaturesCalculator.generateFeaturesFromProblem(p);
 			features.Add(0);    //feature dependent on the state;
-			nnInputs = features.Select(d => (float)d).ToList();
+			modelInputs = features.Select(d => (float)d).ToList();
 		}
 
-		public NNHeuristic(Problem p, string trainedNetworkFile, bool useNetwork = true)
+		public RegressionModelHeuristic(Problem p, string trainedModelFile, bool useModel = true)
 			: this(p)
 		{
-			if (useNetwork)
-				this.network = BrightWireNN.load(trainedNetworkFile);
+			if (useModel)
+				this.model = BrightWireRegressionModel.load(trainedModelFile);
 		}
 
 		public override void SetNextCallHint(double heuristicValue)
@@ -337,17 +337,17 @@ namespace PADD_WithNeuralNets
 	}
 #endif
 
-	class SimpleFFNetHeuristic : Heuristic
+	class SimpleFFRegressionModelHeuristic : Heuristic
 	{
 		IState originalState;
 		Func<Microsoft.Msagl.Drawing.Node, int> labelingFunc;
 		int labelSize;
 		GraphsFeaturesGenerator<IntLabeledGraph, GraphNode, int> gen, genForStoring;
-		List<(float[,] weights, float[] biases)> netParams;
+		List<(float[,] weights, float[] biases)> modelParams;
 		DataNormalizer normalizer;
 		public List<(TrainingSample, double output)> newSamples;
 
-		Network net;
+		NormalizedRegressionModel model;
 		DomainDependentSolver solver;
 		bool storeStates = false;
 		bool useFFHeuristicAsFeature = false;
@@ -455,7 +455,7 @@ namespace PADD_WithNeuralNets
 			return true;
 		}
 
-		public SimpleFFNetHeuristic(string featuresGeneratorPath, string savedNetworkPath, Problem problem, bool useFFHeuristicAsFeature, TargetTransformationType targeTransformation)
+		public SimpleFFRegressionModelHeuristic(string featuresGeneratorPath, string savedModelPath, Problem problem, bool useFFHeuristicAsFeature, TargetTransformationType targeTransformation)
 		{
 			this.Problem = problem;
 			originalState = problem.InitialState;
@@ -469,26 +469,26 @@ namespace PADD_WithNeuralNets
 			else
 				this.gen = null;
 
-			var parms = savedNetworkPath != null ? Network.loadParams(savedNetworkPath) : default;
-			netParams = parms.Item1;
+			var parms = savedModelPath != null ? NormalizedRegressionModel.loadParams(savedModelPath) : default;
+			modelParams = parms.Item1;
 			normalizer = parms.Item2 != default ? DataNormalizer.LoadFromParams(parms.Item2) : null;
 			this.useFFHeuristicAsFeature = useFFHeuristicAsFeature;
 			//if (this.useFFHeuristicAsFeature)
 			this.ffH = new FFHeuristic(problem);
 			this.targetTransformation = targeTransformation;
-			net = Network.load(savedNetworkPath);
+			model = NormalizedRegressionModel.load(savedModelPath);
 		}
 
 		/// <summary>
 		/// If the solver is given, the heuristic will store all states on which it was evaluated as samples (it will store its features as well as target, for computing the target, the <paramref name="solver"/> will be used).
 		/// </summary>
 		/// <param name="featuresGeneratorPath"></param>
-		/// <param name="savedNetworkPath"></param>
+		/// <param name="savedModelPath"></param>
 		/// <param name="problem"></param>
 		/// <param name="solver"></param>
-		public SimpleFFNetHeuristic(string featuresGeneratorPath, string savedNetworkPath, Problem problem, bool useFFHeuristicAsFeature, TargetTransformationType targetTransformation,
+		public SimpleFFRegressionModelHeuristic(string featuresGeneratorPath, string savedModelPath, Problem problem, bool useFFHeuristicAsFeature, TargetTransformationType targetTransformation,
 			DomainDependentSolver solver, string generatorUsedForStoringStates) :
-			this(featuresGeneratorPath, savedNetworkPath, problem, useFFHeuristicAsFeature, targetTransformation)
+			this(featuresGeneratorPath, savedModelPath, problem, useFFHeuristicAsFeature, targetTransformation)
 		{
 			this.solver = solver;
 			this.storeStates = true;
@@ -502,7 +502,7 @@ namespace PADD_WithNeuralNets
 
 		public override string GetDescription()
 		{
-			return "FF-net heuristic";
+			return "FF regression model heuristic";
 		}
 
 		protected override double GetValueImpl(IState state)
@@ -557,21 +557,21 @@ namespace PADD_WithNeuralNets
 				features = normalizer.Transform(features.ToDoubles(), true).ToFloats();
 
 			//var netOutput = netParams != default ? Network.executeByParams(netParams, features) : new float[] { 0 };
-			var netOutput = net.evaluate(features.ToDoubles()).ToFloats();
+			var modelOutput = model.evaluate(features.ToDoubles()).ToFloats();
 
 			if (normalizer != null)
-				netOutput = normalizer.ReverseTransform(netOutput.ToDoubles(), false).ToFloats();
+				modelOutput = normalizer.ReverseTransform(modelOutput.ToDoubles(), false).ToFloats();
 
-			if (netParams != default)
-				netOutput = TargetTransformationTypeHelper.ReverseTransform(netOutput.ToDoubles(), targetTransformation).ToFloats();
+			if (modelParams != default)
+				modelOutput = TargetTransformationTypeHelper.ReverseTransform(modelOutput.ToDoubles(), targetTransformation).ToFloats();
 
 			if (storeStates)
 			{
-				newSamples.Add((s, netOutput.Single()));
+				newSamples.Add((s, modelOutput.Single()));
 			}
 
 			problem.SetInitialState(originalState);
-			return netOutput.Single();
+			return modelOutput.Single();
 		}
 
 		protected float[] getFeatures(IState state, IntLabeledGraph graph)
@@ -588,20 +588,20 @@ namespace PADD_WithNeuralNets
 
 	#endregion
 
-// BrightWire was removed (it will be replaced by another NN library); this code is excluded until then.
+// BrightWire was removed (it will be replaced by another ML library); this code is excluded until then.
 #if BRIGHTWIRE
-	class FileBasedHeuristic : NNHeuristic
+	class FileBasedHeuristic : RegressionModelHeuristic
 	{
-		public FileBasedHeuristic(Problem p, string trainedNetworkFile, bool useNetwork = false) : base(p, trainedNetworkFile, useNetwork)
+		public FileBasedHeuristic(Problem p, string trainedModelFile, bool useModel = false) : base(p, trainedModelFile, useModel)
 		{
-			this.network = new FileBasedModel(trainedNetworkFile);
+			this.model = new FileBasedModel(trainedModelFile);
 		}
 	}
 #endif
 
-	public class FFNetHeuristicFactory
+	public class FFRegressionModelHeuristicFactory
 	{
-		public string featuresGenPath, savedNetPath;
+		public string featuresGenPath, savedModelPath;
 		bool useFFasFeature;
 		TargetTransformationType transformation;
 		DomainDependentSolver solver = null;
@@ -610,21 +610,21 @@ namespace PADD_WithNeuralNets
 		public Heuristic create(Problem problem)
 		{
 			if (solver == null)
-				return new SimpleFFNetHeuristic(featuresGenPath, savedNetPath, problem, useFFasFeature, transformation);
-			return new SimpleFFNetHeuristic(featuresGenPath, savedNetPath, problem, useFFasFeature, transformation, solver, generatorUsedForStoringStates);
+				return new SimpleFFRegressionModelHeuristic(featuresGenPath, savedModelPath, problem, useFFasFeature, transformation);
+			return new SimpleFFRegressionModelHeuristic(featuresGenPath, savedModelPath, problem, useFFasFeature, transformation, solver, generatorUsedForStoringStates);
 		}
 
-		public FFNetHeuristicFactory(string featuresGeneratorPath, string savedNetworkPath, bool useFFHeuristicAsFeature, TargetTransformationType targeTransformation)
+		public FFRegressionModelHeuristicFactory(string featuresGeneratorPath, string savedModelPath, bool useFFHeuristicAsFeature, TargetTransformationType targeTransformation)
 		{
 			this.featuresGenPath = featuresGeneratorPath;
-			this.savedNetPath = savedNetworkPath;
+			this.savedModelPath = savedModelPath;
 			this.useFFasFeature = useFFHeuristicAsFeature;
 			this.transformation = targeTransformation;
 		}
 
-		public FFNetHeuristicFactory(string featuresGeneratorPath, string savedNetworkPath, bool useFFHeuristicAsFeature, TargetTransformationType targetTransformation, DomainDependentSolver solver,
+		public FFRegressionModelHeuristicFactory(string featuresGeneratorPath, string savedModelPath, bool useFFHeuristicAsFeature, TargetTransformationType targetTransformation, DomainDependentSolver solver,
 			string generatorUsedForStoringStates) :
-			this(featuresGeneratorPath, savedNetworkPath, useFFHeuristicAsFeature, targetTransformation)
+			this(featuresGeneratorPath, savedModelPath, useFFHeuristicAsFeature, targetTransformation)
 		{
 			this.solver = solver;
 			this.generatorUsedForStoringStates = generatorUsedForStoringStates;

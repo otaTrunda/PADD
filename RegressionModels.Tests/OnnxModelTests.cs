@@ -2,9 +2,9 @@ using System;
 using System.IO;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using NeuralNetworks.Onnx;
+using RegressionModels.Onnx;
 
-namespace NeuralNetworks.Tests
+namespace RegressionModels.Tests
 {
 	/// <summary>
 	/// Tests of the ONNX model wrapper on small linear models with known outputs (see TestModels/make_fixtures.py):
@@ -87,27 +87,27 @@ namespace NeuralNetworks.Tests
 		[TestMethod]
 		public void Loader_LoadsOnnxFiles()
 		{
-			var model = NeuralNetworkLoader.Load(modelPath("linear_double.onnx"));
+			var model = RegressionModelLoader.Load(modelPath("linear_double.onnx"));
 			Assert.IsInstanceOfType<OnnxModel>(model);
 			((IDisposable)model).Dispose();
-			Assert.ThrowsExactly<NotSupportedException>(() => NeuralNetworkLoader.Load("model.bin"));
+			Assert.ThrowsExactly<NotSupportedException>(() => RegressionModelLoader.Load("model.bin"));
 		}
 
 		[TestMethod]
-		public void CompatibilityNetwork_LoadsAndEvaluatesOnnxModel()
+		public void NormalizedRegressionModel_LoadsAndEvaluatesOnnxModel()
 		{
 			// the API used by the thesis code (originally the BrightWire-based NeuralNetTrainer.Network)
-			var model = NeuralNetTrainer.Network.load(modelPath("linear_float.onnx"));
+			var model = RegressionModels.NormalizedRegressionModel.load(modelPath("linear_float.onnx"));
 			Assert.IsNull(model.normalizer);  // no .meta file next to the model
 			var x = new[] { 0.5, 1.0, 2.0 };
 			assertClose(linearFloat(x), model.evaluate(x), 1e-5);
 		}
 
 		[TestMethod]
-		public void CompatibilityNetwork_LoadParamsOfOnnxModel_IsDefault()
+		public void NormalizedRegressionModel_LoadParamsOfOnnxModel_IsDefault()
 		{
 			// the thesis code calls loadParams before load; for ONNX models there are no separate parameters
-			var parameters = NeuralNetTrainer.Network.loadParams(modelPath("linear_float.onnx"));
+			var parameters = RegressionModels.NormalizedRegressionModel.loadParams(modelPath("linear_float.onnx"));
 			Assert.IsNull(parameters.Item1);
 			Assert.IsNull(parameters.Item2);
 		}

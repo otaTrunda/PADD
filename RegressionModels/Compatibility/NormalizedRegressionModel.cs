@@ -1,29 +1,28 @@
 using System.Collections.Generic;
 using System.IO;
-using NeuralNetworks;
 using Utils.MachineLearning;
 using Utils.Serialization;
 
-namespace NeuralNetTrainer
+namespace RegressionModels
 {
 	/// <summary>
 	/// A regression model together with the normalization of its inputs and outputs: the API used by the thesis code
 	/// (originally the class Network of the BrightWire-based NeuralNetTrainer project).
 	/// It wraps an <see cref="IRegressionModel"/> and a <see cref="DataNormalizer"/>.
 	/// </summary>
-	public class Network
+	public class NormalizedRegressionModel
 	{
 		/// <summary>
 		/// The model itself.
 		/// </summary>
-		public INeuralNetwork model { get; protected set; }
+		public IRegressionModel model { get; protected set; }
 
 		/// <summary>
 		/// Normalizes the inputs and de-normalizes the outputs; null if no normalization is used.
 		/// </summary>
 		public DataNormalizer normalizer;
 
-		public Network(INeuralNetwork model, DataNormalizer normalizer = null)
+		public NormalizedRegressionModel(IRegressionModel model, DataNormalizer normalizer = null)
 		{
 			this.model = model;
 			this.normalizer = normalizer;
@@ -55,9 +54,9 @@ namespace NeuralNetTrainer
 		/// <summary>
 		/// Loads a model saved by <see cref="save"/> (or any model file supported by <see cref="RegressionModelLoader"/>, e.g. an ONNX model).
 		/// </summary>
-		public static Network load(string filePath)
+		public static NormalizedRegressionModel load(string filePath)
 		{
-			var model = NeuralNetworkLoader.Load(filePath);
+			var model = RegressionModelLoader.Load(filePath);
 			DataNormalizer normalizer = null;
 			var metaFile = filePath + FileNames.MetaExtension;
 			if (File.Exists(metaFile))
@@ -66,7 +65,7 @@ namespace NeuralNetTrainer
 				if (meta.Item2 != null)
 					normalizer = DataNormalizer.LoadFromBytes(meta.Item2);
 			}
-			return new Network(model, normalizer);
+			return new NormalizedRegressionModel(model, normalizer);
 		}
 
 		/// <summary>

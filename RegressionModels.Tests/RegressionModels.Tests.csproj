@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <RootNamespace>NeuralNetworks.Tests</RootNamespace>
-    <AssemblyName>NeuralNetworks.Tests</AssemblyName>
+    <RootNamespace>RegressionModels.Tests</RootNamespace>
+    <AssemblyName>RegressionModels.Tests</AssemblyName>
     <IsTestProject>true</IsTestProject>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
   </PropertyGroup>
@@ -17,7 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../NeuralNetworks/NeuralNetworks.csproj" />
+    <ProjectReference Include="../RegressionModels/RegressionModels.csproj" />
   </ItemGroup>
 
 </Project>

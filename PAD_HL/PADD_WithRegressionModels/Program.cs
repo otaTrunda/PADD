@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PADD_WithNeuralNets
+namespace PADD_WithRegressionModels
 {
 	class Program
 	{
@@ -37,7 +37,7 @@ namespace PADD_WithNeuralNets
 
 			//runNetworks("blocks", 0, 1, false, 30, "FastForward", HeuristicType.FF); return;
 
-			SupportMethods.testNeuralNetHeuristic(Path.Combine(SAS_all_WithoutAxioms, "zenotravel", "pfile8.sas"), Path.Combine(DataPaths.DataFolder, "zenotravel", "uniqueSamplesFULL", "c_1000000", "4_ff,FULL_good6", "trainedNet.bin"), Path.Combine(DataPaths.DataFolder, "zenotravel", "featuresGen", "generator_4_FULL.bin"), 10, "zenotravel", false); return;
+			SupportMethods.testRegressionModelHeuristic(Path.Combine(SAS_all_WithoutAxioms, "zenotravel", "pfile8.sas"), Path.Combine(DataPaths.DataFolder, "zenotravel", "uniqueSamplesFULL", "c_1000000", "4_ff,FULL_good6", "trainedNet.bin"), Path.Combine(DataPaths.DataFolder, "zenotravel", "featuresGen", "generator_4_FULL.bin"), 10, "zenotravel", false); return;
 
 			//runNetworks("zenotravel", int.Parse(args[0]), int.Parse(args[1]), storeAdditionalSamples: false, architecture: args[2], timeMinutes: args.Length > 3 ? int.Parse(args[3]) : 30); return;
 
@@ -154,7 +154,7 @@ namespace PADD_WithNeuralNets
 			{
 				for (int i = 1; i < 20; i++)
 				{
-					SupportMethods.testFFNetHeuristic(i, /*(HeuristicType)item);*/ HeuristicType.net, MaxTime_Minutes: 10);
+					SupportMethods.testFFRegressionModelHeuristic(i, /*(HeuristicType)item);*/ HeuristicType.regressionModel, MaxTime_Minutes: 10);
 				}
 			}
 			return;

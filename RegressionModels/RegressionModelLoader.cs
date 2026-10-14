@@ -1,20 +1,20 @@
 using System;
 using System.IO;
 
-namespace NeuralNetworks
+namespace RegressionModels
 {
 	/// <summary>
 	/// Loads saved models. By default, ONNX models (.onnx files) are loaded by <see cref="Onnx.OnnxModel"/>; other formats
 	/// can be supported by replacing <see cref="Load"/>.
 	/// </summary>
-	public static class NeuralNetworkLoader
+	public static class RegressionModelLoader
 	{
 		/// <summary>
 		/// Function that loads a model from a file.
 		/// </summary>
-		public static Func<string, INeuralNetwork> Load = loadDefault;
+		public static Func<string, IRegressionModel> Load = loadDefault;
 
-		static INeuralNetwork loadDefault(string filePath)
+		static IRegressionModel loadDefault(string filePath)
 		{
 			if (string.Equals(Path.GetExtension(filePath), ".onnx", StringComparison.OrdinalIgnoreCase))
 				return new Onnx.OnnxModel(filePath);

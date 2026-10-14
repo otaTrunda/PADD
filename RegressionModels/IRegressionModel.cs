@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace NeuralNetworks
+namespace RegressionModels
 {
 	/// <summary>
 	/// A trained model (a neural network, or any other regression model, e.g. a tree ensemble), independent of the library
@@ -9,7 +9,7 @@ namespace NeuralNetworks
 	/// Inputs and outputs are raw values; normalization is done either inside the model, or by the caller
 	/// (see <see cref="NormalizedRegressionModel"/>).
 	/// </summary>
-	public interface INeuralNetwork
+	public interface IRegressionModel
 	{
 		/// <summary>
 		/// Computes the model outputs for the given inputs.

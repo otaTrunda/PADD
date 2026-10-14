@@ -1998,20 +1998,20 @@ namespace PADD_Support
 
 	}
 
-	public abstract class MLModel
+	public abstract class RegressionModelBase
 	{
 		public abstract double eval(List<float> inputs);
 		public abstract void train(string dataFilePath);
 
 	}
 
-// BrightWire was removed (it will be replaced by another NN library); this code is excluded until then.
+// BrightWire was removed (it will be replaced by another ML library); this code is excluded until then.
 #if BRIGHTWIRE
-	public class BrightWireNN : MLModel
+	public class BrightWireRegressionModel : RegressionModelBase
 	{
 		IGraphTrainingEngine trainingEngine;
 		IGraphEngine model;
-		private GraphModel bestNetwork;
+		private GraphModel bestModel;
 
 
 		public override double eval(List<float> inputs)
@@ -2020,7 +2020,7 @@ namespace PADD_Support
 			return g.Output.First().Data.First();
 		}
 
-		public BrightWireNN()
+		public BrightWireRegressionModel()
 		{
 		}
 
@@ -2123,9 +2123,9 @@ namespace PADD_Support
 					//.Add(graph.SigmoidActivation())
 					.AddBackpropagation(errorMetric);
 
-				trainingEngine.Train(5000, testData, errorMetric, bn => bestNetwork = bn, 50);
+				trainingEngine.Train(5000, testData, errorMetric, bn => bestModel = bn, 50);
 
-				model = graph.CreateEngine(bestNetwork.Graph);
+				model = graph.CreateEngine(bestModel.Graph);
 			}
 		}
 
@@ -2148,7 +2148,7 @@ namespace PADD_Support
 		/// Saves the trained model that can be loaded and used in the future.
 		/// </summary>
 		/// <param name="filePath"></param>
-		public static void save(BrightWireNN instance, string filePath)
+		public static void save(BrightWireRegressionModel instance, string filePath)
 		{
 			using (var fs = File.Create(filePath))
 			{
@@ -2161,9 +2161,9 @@ namespace PADD_Support
 		/// </summary>
 		/// <param name="filePath"></param>
 		/// <returns></returns>
-		public static BrightWireNN load(string filePath)
+		public static BrightWireRegressionModel load(string filePath)
 		{
-			BrightWireNN result = new BrightWireNN();
+			BrightWireRegressionModel result = new BrightWireRegressionModel();
 
 			var graph = new GraphFactory(BrightWireProvider.CreateLinearAlgebra(false));
 			ExecutionGraph executionGraphReloaded = null;
@@ -2177,7 +2177,7 @@ namespace PADD_Support
 		}
 	}
 
-	public class FileBasedModel : BrightWireNN
+	public class FileBasedModel : BrightWireRegressionModel
 	{
 		class MyList : List<float>
 		{

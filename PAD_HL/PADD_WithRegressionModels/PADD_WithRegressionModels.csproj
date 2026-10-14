@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <RootNamespace>PADD_WithNeuralNets</RootNamespace>
-    <AssemblyName>PADD_WithNeuralNets</AssemblyName>
+    <RootNamespace>PADD_WithRegressionModels</RootNamespace>
+    <AssemblyName>PADD_WithRegressionModels</AssemblyName>
     <!-- NU1701: QuickGraph package targets .NET Framework; SYSLIB0011: BinaryFormatter is obsolete (see Directory.Build.props) -->
     <NoWarn>$(NoWarn);NU1701;SYSLIB0011</NoWarn>
   </PropertyGroup>
@@ -20,7 +20,7 @@
     <ProjectReference Include="../../PAD/PAD.Planner/PAD.Planner.csproj" />
     <ProjectReference Include="../../PAD/PAD.Launcher/PAD.Launcher.csproj" />
     <ProjectReference Include="../../external/GraphUtils/GraphUtils.csproj" />
-    <ProjectReference Include="../../NeuralNetworks/NeuralNetworks.csproj" />
+    <ProjectReference Include="../../RegressionModels/RegressionModels.csproj" />
     <ProjectReference Include="../../external/Utils/Utils/Utils.csproj" />
     <ProjectReference Include="../PADD_Support/PADD_Support.csproj" />
   </ItemGroup>

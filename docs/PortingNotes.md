@@ -45,17 +45,21 @@ differs between runs even with QuickGraph alone, so it is not a property of the 
 
 ### BrightWire — removed
 
-Replaced by the `NeuralNetworks` abstraction (`INeuralNetwork`, `INetworkTrainer`, compatibility class
-`NeuralNetTrainer.Network`). Code using BrightWire directly is excluded by `#if BRIGHTWIRE`.
+All "neural network" names were renamed to "regression model" names (the models need not be networks), e.g.
+`PADD_WithNeuralNets` -> `PADD_WithRegressionModels`, `SimpleFFNetHeuristic` -> `SimpleFFRegressionModelHeuristic`,
+`HeuristicType.net` -> `HeuristicType.regressionModel`. File names of data/results in string literals were kept.
 
-Inference uses ONNX models (`NeuralNetworks.Onnx.OnnxModel`, ONNX Runtime): any regression model exported to ONNX can be
+Replaced by the `RegressionModels` abstraction (`IRegressionModel`, `IRegressionModelTrainer`, class
+`NormalizedRegressionModel` used by the thesis code; originally `NeuralNetTrainer.Network`). Code using BrightWire directly is excluded by `#if BRIGHTWIRE`.
+
+Inference uses ONNX models (`RegressionModels.Onnx.OnnxModel`, ONNX Runtime): any regression model exported to ONNX can be
 used (PyTorch networks, scikit-learn models via skl2onnx, LightGBM/XGBoost via onnxmltools). Training is meant to be
 done outside .NET (e.g. Python) and is not set up yet. Conventions for the exported models:
 
 - a single input of shape [batch, features] (float or double), the first output of shape [batch, outputs] or [batch];
 - normalization of inputs/outputs is part of the model (e.g. a scikit-learn Pipeline with a scaler), because the
   original normalizer files (`<model>.meta`, .NET BinaryFormatter) can't be written from Python;
-- `Network.load(path)` / `Network.loadParams(path)` (used by the thesis code) accept .onnx files directly.
+- `NormalizedRegressionModel.load(path)` / `loadParams(path)` (used by the thesis code) accept .onnx files directly.
 
 ## PAD
 
@@ -89,4 +93,4 @@ supplementary materials.
 
 Building the object graph of a state (`KnowledgeExtractionGraphs.computeObjectGraph`) takes about 70 ms per state: it
 writes the state as a temporary PDDL file and parses it with the PDDL parser. This is in the hot path of the feature
-extraction (`SimpleFFNetHeuristic`).
+extraction (`SimpleFFRegressionModelHeuristic`).

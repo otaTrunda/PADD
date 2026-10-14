@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <RootNamespace>NeuralNetworks</RootNamespace>
-    <AssemblyName>NeuralNetworks</AssemblyName>
+    <RootNamespace>RegressionModels</RootNamespace>
+    <AssemblyName>RegressionModels</AssemblyName>
     <!-- this project has no AssemblyInfo.cs -->
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
   </PropertyGroup>

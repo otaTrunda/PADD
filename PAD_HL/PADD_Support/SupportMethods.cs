@@ -822,13 +822,13 @@ namespace PADD_Support
 			{
 				case HeuristicType.FF:
 					return new FFHeuristic(p);
-				case HeuristicType.net:
+				case HeuristicType.regressionModel:
 				case HeuristicType.sum:
 				case HeuristicType.max:
 				case HeuristicType.min:
 				case HeuristicType.weighted10:
 				case HeuristicType.doubleList:
-				case HeuristicType.domainSolver_NN:
+				case HeuristicType.domainSolver_RegressionModel:
 				default:
 					throw new NotImplementedException();
 			}
@@ -838,13 +838,13 @@ namespace PADD_Support
 	public enum HeuristicType
 	{
 		FF,
-		net,
+		regressionModel,
 		sum,
 		max,
 		min,
 		weighted10,
 		doubleList,
-		domainSolver_NN
+		domainSolver_RegressionModel
 	}
 
 	public enum StatesHistogramType

@@ -1,4 +1,4 @@
-﻿using NeuralNetTrainer;
+﻿using RegressionModels;
 using PADD;
 using PADD.DomainDependentSolvers;
 using PADD.StatesDB;
@@ -19,7 +19,7 @@ using GraphUtils.GraphFeatureGeneration;
 using PADD_Support.KnowledgeExtraction;
 using GraphUtils;
 
-namespace PADD_WithNeuralNets
+namespace PADD_WithRegressionModels
 {
 	static class SupportMethods
 	{
@@ -274,7 +274,7 @@ namespace PADD_WithNeuralNets
 		/// <param name="time"></param>
 		/// <param name="hFactory"></param>
 		/// <returns></returns>
-		public static IEnumerable<SearchResults> runPlanner(string domainName, HeuristicType ht, TimeSpan time, FFNetHeuristicFactory hFactory, List<List<(TrainingSample, double)>> additionalSamplesPlaceholder = null)
+		public static IEnumerable<SearchResults> runPlanner(string domainName, HeuristicType ht, TimeSpan time, FFRegressionModelHeuristicFactory hFactory, List<List<(TrainingSample, double)>> additionalSamplesPlaceholder = null)
 		{
 			//List<SearchResults> allResults = new List<SearchResults>();
 
@@ -313,13 +313,13 @@ namespace PADD_WithNeuralNets
 					case HeuristicType.FF:
 						h = new FFHeuristic(problem);
 						break;
-					case HeuristicType.domainSolver_NN:
+					case HeuristicType.domainSolver_RegressionModel:
 						var q = int.Parse(Path.GetFileNameWithoutExtension(hFactory.featuresGenPath).Split('_').Last());
 						h = new WeightedSumHeuristic(new List<Tuple<IHeuristic, double>>() { Tuple.Create(
 							(IHeuristic)new NoisyPerfectHeuristic(problem, type, new List<HeuristicType>(), noiseMap.getVal(problemID)), (q - 1) * weightMap.getVal(problemID)),
 							Tuple.Create((IHeuristic)h, 1.0) });
 						break;
-					case HeuristicType.net:
+					case HeuristicType.regressionModel:
 						//nothing here
 						break;
 					default:
@@ -340,9 +340,9 @@ namespace PADD_WithNeuralNets
 				result.AverageHeuristicValue = h.Statistics.AverageHeuristicValue;
 
 				yield return result;
-				if (h is SimpleFFNetHeuristic && additionalSamplesPlaceholder != null)
+				if (h is SimpleFFRegressionModelHeuristic && additionalSamplesPlaceholder != null)
 				{
-					additionalSamplesPlaceholder.Add(((SimpleFFNetHeuristic)h).newSamples);
+					additionalSamplesPlaceholder.Add(((SimpleFFRegressionModelHeuristic)h).newSamples);
 				}
 			}
 			//return allResults;
@@ -415,11 +415,11 @@ namespace PADD_WithNeuralNets
 		/// <summary>
 		/// Takes a folder containing trainied networks and runs experiments using them as heuristics. Stores Results into same folders (if they are not present already)
 		/// </summary>
-		/// <param name="networksFolder"></param>
-		public static void runNetworks(string domain, int runnerID, int runnersTotal, bool storeAdditionalSamples, int timeMinutes = 30, string architecture = "good4", HeuristicType type = HeuristicType.net)
+		/// <param name="modelsFolder"></param>
+		public static void runRegressionModels(string domain, int runnerID, int runnersTotal, bool storeAdditionalSamples, int timeMinutes = 30, string architecture = "good4", HeuristicType type = HeuristicType.regressionModel)
 		{
 			string resultsFileName = "searchResults.txt";
-			string netFileName = "trainedNet.bin";
+			string modelFileName = "trainedNet.bin";
 			string collectionDir = Path.Combine(DataPaths.DataFolder, domain, "uniqueSamples");
 			string additionalSamplesDir = Path.Combine(DataPaths.DataFolder, domain, "additionalSamples");
 			string additionalSamplesFile = Path.Combine(additionalSamplesDir, "samples_" + DateTime.Now.Ticks + ".tsv");
@@ -428,10 +428,10 @@ namespace PADD_WithNeuralNets
 				Directory.CreateDirectory(additionalSamplesDir);
 			}
 
-			foreach (var networksFolder in Directory.EnumerateDirectories(collectionDir))
+			foreach (var modelsFolder in Directory.EnumerateDirectories(collectionDir))
 			{
 				int fileID = -1;
-				foreach (var item in Directory.EnumerateDirectories(networksFolder).Where(w => Path.GetFileName(w).Contains(architecture)))
+				foreach (var item in Directory.EnumerateDirectories(modelsFolder).Where(w => Path.GetFileName(w).Contains(architecture)))
 				{
 					fileID++;
 					if (fileID % runnersTotal != runnerID)
@@ -447,34 +447,34 @@ namespace PADD_WithNeuralNets
 					if (File.Exists(resPath) && false)
 						continue;
 
-					FFNetHeuristicFactory factory = null;
+					FFRegressionModelHeuristicFactory factory = null;
 					List<List<(TrainingSample, double)>> additionalSamples = null;
 					List<SearchResults> results = new List<SearchResults>();
 
 					if (type != HeuristicType.FF)
 					{
-						string netPath = Path.Combine(item, netFileName);
-						if (!File.Exists(netPath))
+						string modelPath = Path.Combine(item, modelFileName);
+						if (!File.Exists(modelPath))
 							continue;
-						var net = Network.load(netPath);
+						var model = NormalizedRegressionModel.load(modelPath);
 												
 						int q = int.Parse(Path.GetFileNameWithoutExtension(item).Split("_").First());
 						bool useFF = Path.GetFileNameWithoutExtension(item).Split("_").Skip(1).First() == "ff";
-						string featuresGenPath = Path.Combine(networksFolder, "..", "..", "featuresGen", "generator_" + q + ".bin");
+						string featuresGenPath = Path.Combine(modelsFolder, "..", "..", "featuresGen", "generator_" + q + ".bin");
 
-						factory = new FFNetHeuristicFactory(featuresGenPath, netPath, useFF, TargetTransformationType.none);
+						factory = new FFRegressionModelHeuristicFactory(featuresGenPath, modelPath, useFF, TargetTransformationType.none);
 						if (storeAdditionalSamples)
 						{
-							int q2GeneratorVectorSize = Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int>.load(Path.Combine(networksFolder, "..", "..", "featuresGen", "generator_2.bin")).vectorSize();
-							int q3GeneratorVectorSize = Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int>.load(Path.Combine(networksFolder, "..", "..", "featuresGen", "generator_3.bin")).vectorSize();
+							int q2GeneratorVectorSize = Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int>.load(Path.Combine(modelsFolder, "..", "..", "featuresGen", "generator_2.bin")).vectorSize();
+							int q3GeneratorVectorSize = Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int>.load(Path.Combine(modelsFolder, "..", "..", "featuresGen", "generator_3.bin")).vectorSize();
 
 							DomainDependentSolver s = null;
 							if (domain == "zenotravel")
 								s = new PADD.DomainDependentSolvers.Zenotravel.ZenotravelSolver();
 							if (domain == "blocks")
 								s = new PADD.DomainDependentSolvers.BlocksWorld.BlocksWorldSolver();
-							factory = new FFNetHeuristicFactory(featuresGenPath, netPath, useFF, TargetTransformationType.none, s,
-								Path.Combine(networksFolder, "..", "..", "featuresGen", "generator_4.bin"));
+							factory = new FFRegressionModelHeuristicFactory(featuresGenPath, modelPath, useFF, TargetTransformationType.none, s,
+								Path.Combine(modelsFolder, "..", "..", "featuresGen", "generator_4.bin"));
 						}
 						if (storeAdditionalSamples)
 							additionalSamples = new List<List<(TrainingSample, double)>>();
@@ -488,8 +488,8 @@ namespace PADD_WithNeuralNets
 					Console.WriteLine("search finished");
 					if (storeAdditionalSamples)
 					{
-						int q2GeneratorVectorSize = Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int>.load(Path.Combine(networksFolder, "..", "..", "featuresGen", "generator_2.bin")).vectorSize();
-						int q3GeneratorVectorSize = Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int>.load(Path.Combine(networksFolder, "..", "..", "featuresGen", "generator_3.bin")).vectorSize();
+						int q2GeneratorVectorSize = Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int>.load(Path.Combine(modelsFolder, "..", "..", "featuresGen", "generator_2.bin")).vectorSize();
+						int q3GeneratorVectorSize = Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int>.load(Path.Combine(modelsFolder, "..", "..", "featuresGen", "generator_3.bin")).vectorSize();
 						var samplesWithRes = additionalSamples.Zip(results).Where(w => w.Item2.ResultStatus != ResultStatus.SolutionFound);
 						using (var writter = new StreamWriter(additionalSamplesFile, append: true))
 							foreach (var newSamps in samplesWithRes)
@@ -519,12 +519,12 @@ namespace PADD_WithNeuralNets
 			string collectionDir = Path.Combine(DataPaths.DataFolder, domain, "uniqueSamples" + (useFullGenerators ? "FULL" : ""));
 			string logFileName = "trainingLog.tsv";
 
-			foreach (var networksFolder in Directory.EnumerateDirectories(collectionDir))
+			foreach (var modelsFolder in Directory.EnumerateDirectories(collectionDir))
 			{
 				Console.WriteLine("------------");
-				Console.WriteLine(networksFolder);
+				Console.WriteLine(modelsFolder);
 				Console.WriteLine("folder\tminTestErr\tTrainErr\tepoch\tMSE\t80%-q\t90%-q\t95%-q");
-				foreach (var item in Directory.EnumerateDirectories(networksFolder))
+				foreach (var item in Directory.EnumerateDirectories(modelsFolder))
 				{
 					string resPath = Path.Combine(item, logFileName);
 					if (!File.Exists(resPath))// && false)
@@ -1242,7 +1242,7 @@ namespace PADD_WithNeuralNets
 			return res;
 		}
 
-		public static void testNeuralNetHeuristic(string sasFilePath, string storedNetPath, string generatorPath, int maxTime, string domain, bool storeSamples)
+		public static void testRegressionModelHeuristic(string sasFilePath, string storedModelPath, string generatorPath, int maxTime, string domain, bool storeSamples)
 		{
 			bool useFFasFeature = true;
 			Problem p = new Problem(sasFilePath, false);
@@ -1260,9 +1260,9 @@ namespace PADD_WithNeuralNets
 					throw new ArgumentException();
 			}
 
-			SimpleFFNetHeuristic h = storeSamples ?
-				new SimpleFFNetHeuristic(generatorPath, storedNetPath, p, useFFasFeature, TargetTransformationType.none, domainSolver, generatorPath) :
-				new SimpleFFNetHeuristic(generatorPath, storedNetPath, p, useFFasFeature, TargetTransformationType.none);
+			SimpleFFRegressionModelHeuristic h = storeSamples ?
+				new SimpleFFRegressionModelHeuristic(generatorPath, storedModelPath, p, useFFasFeature, TargetTransformationType.none, domainSolver, generatorPath) :
+				new SimpleFFRegressionModelHeuristic(generatorPath, storedModelPath, p, useFFasFeature, TargetTransformationType.none);
 
 			var result = PADD_Support.SupportMethods.runPlanner(sasFilePath, h, maxTimeMinutes: maxTime);
 
@@ -1283,12 +1283,12 @@ namespace PADD_WithNeuralNets
 
 			for (int i = 1; i <= limit; i++)
 			{
-				testFFNetHeuristic(i, HeuristicType.net, iteration, maxMinutes, true, isBlocks: isBlocks);
+				testFFRegressionModelHeuristic(i, HeuristicType.regressionModel, iteration, maxMinutes, true, isBlocks: isBlocks);
 			}
 		}
 
 
-		public static void testFFNetHeuristic(int fileNumber, HeuristicType type, int filePrefix = 1, int MaxTime_Minutes = 1, bool storeSamples = false, bool isBlocks = false)
+		public static void testFFRegressionModelHeuristic(int fileNumber, HeuristicType type, int filePrefix = 1, int MaxTime_Minutes = 1, bool storeSamples = false, bool isBlocks = false)
 		{
 			string problem = "pfile" + fileNumber + ".sas";
 
@@ -1318,14 +1318,14 @@ namespace PADD_WithNeuralNets
 
 			string generatorsPath = Path.Combine(samplesFolder, subFolder, "graphFeaturesGen_Generator.bin");
 			//string generatorsPath = Path.Combine(samplesFolder, subFolder, "trainedGeneratorNEW.bin");
-			string savedNetPath = Path.Combine(samplesFolder, subFolder, "trainedNet_params.bin");
+			string savedModelPath = Path.Combine(samplesFolder, subFolder, "trainedNet_params.bin");
 
 			DomainDependentSolver domainSolver = new PADD.DomainDependentSolvers.Zenotravel.ZenotravelSolver();
 			if (isBlocks)
 				domainSolver = new PADD.DomainDependentSolvers.BlocksWorld.BlocksWorldSolver();
-			SimpleFFNetHeuristic h = storeSamples ?
-				new SimpleFFNetHeuristic(generatorsPath, savedNetPath, p, useFFasFeature, targeTransformation, domainSolver, generatorsPath) :
-				new SimpleFFNetHeuristic(generatorsPath, savedNetPath, p, useFFasFeature, targeTransformation);
+			SimpleFFRegressionModelHeuristic h = storeSamples ?
+				new SimpleFFRegressionModelHeuristic(generatorsPath, savedModelPath, p, useFFasFeature, targeTransformation, domainSolver, generatorsPath) :
+				new SimpleFFRegressionModelHeuristic(generatorsPath, savedModelPath, p, useFFasFeature, targeTransformation);
 			//var value = h.getValue(s);	//only works for pfile8.sas For testing purposes, the value should be close to 10
 
 			Heuristic heur = h;
@@ -1336,7 +1336,7 @@ namespace PADD_WithNeuralNets
 				case HeuristicType.FF:
 					heur = new FFHeuristic(p);
 					break;
-				case HeuristicType.net:
+				case HeuristicType.regressionModel:
 					break;
 				case HeuristicType.sum:
 					heur = new SumHeuristic(new List<Heuristic>() { h, new FFHeuristic(new Problem(Path.Combine(PADD_Support.SupportMethods.SAS_all_WithoutAxioms, "zenotravel", problem), false)) });
