@@ -95,9 +95,25 @@ namespace PAD.Planner.PDDL
     public class EntityIdManager
     {
         /// <summary>
-        /// Mapping of the original entity name with a number of arguments to its corresponding ID.
+        /// Mapping of the original entity name with a number of arguments to its corresponding ID. Names are case-insensitive (as in PDDL).
         /// </summary>
-        protected Dictionary<Tuple<string, int>, int> NameWithArgToId { set; get; } = new Dictionary<Tuple<string, int>, int>();
+        protected Dictionary<Tuple<string, int>, int> NameWithArgToId { set; get; } = new Dictionary<Tuple<string, int>, int>(new CaseInsensitiveNameComparer());
+
+        /// <summary>
+        /// Compares the (name, number of arguments) keys with case-insensitive names.
+        /// </summary>
+        private class CaseInsensitiveNameComparer : IEqualityComparer<Tuple<string, int>>
+        {
+            public bool Equals(Tuple<string, int> x, Tuple<string, int> y)
+            {
+                return StringComparer.OrdinalIgnoreCase.Equals(x.Item1, y.Item1) && x.Item2 == y.Item2;
+            }
+
+            public int GetHashCode(Tuple<string, int> obj)
+            {
+                return HashCode.Combine(StringComparer.OrdinalIgnoreCase.GetHashCode(obj.Item1), obj.Item2);
+            }
+        }
 
         /// <summary>
         /// Free ID to be used for the next entity registration.
@@ -155,7 +171,7 @@ namespace PAD.Planner.PDDL
             int value;
             if (!NameWithArgToId.TryGetValue(key, out value))
             {
-                Debug.Assert(false, "Invalid entity name requested!");
+                throw new KeyNotFoundException($"Invalid entity name requested: {name} (number of arguments: {numberOfArguments}).");
             }
             return value;
         }

@@ -68,8 +68,11 @@ the supplementary materials is a later, cleaned-up release. The missing API was 
 "Port to .NET 10 ..."): GetDescription, ISearchHeap, ...ID names, heuristic evaluation with predecessor and operator,
 SetNextCallHint, enumerable solution plans.
 
-Known limitation (also in the original PAD): PDDL files with upper-case names (e.g. the thesis blocksworld PDDL files) fail
-to load.
+PDDL names are case-insensitive (as PDDL defines them): the original PAD failed (assertion) on files whose names differ in
+case from the declarations, e.g. the thesis blocksworld problems (`(CLEAR C)` with the domain declaring `clear`). The ID
+mapping (`EntityIdManager`) now compares names case-insensitively; the names keep the case of their first registration
+(the declaration), so plans and loaded data keep their original case. An unknown name now throws `KeyNotFoundException`
+naming the entity instead of a debug assertion (which terminated the process).
 
 ## Data
 
