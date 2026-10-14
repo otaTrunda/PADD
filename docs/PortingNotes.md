@@ -80,16 +80,23 @@ have no SAS files, so the thesis code does not use them.
 
 ## Data
 
-### The training data does not match the supplied SAS files (decision postponed)
+### Training data and SAS files
 
-The states in the supplementary training data (`Training data/<domain>/states for training/*.tsv`) have values out of
-range for the variables of the supplied SAS files (checked zenotravel pfile3, pfile5, pfile8). The variables appear to be
-in a different order (e.g. pfile5: the training states have the 4 person variables first and the planes last; the supplied
-SAS file has the planes first). The training data was generated from SAS files of a different translator run, which are
-not in the supplementary materials.
+The states in the supplementary training data (`Training data/<domain>/states for training/*.tsv`) are arrays of SAS
+variable values, so they are only meaningful with the SAS files they were generated from.
 
-Options: reconstruct the variable mapping (guesswork where variables have the same range; the order of values inside a
-variable may differ too), regenerate the training data from the supplied SAS files, or find the original SAS files.
+- zenotravel: the SAS files of the supplementary materials did not match (different variable order; pfile2, 4, 7, 13, 14,
+  15 also lack one variable, e.g. the location of person2 in pfile2, which a newer translator removes). The matching files
+  were found in `D:\Projects\PADD\benchmarks\benchmarksSAS_ALL - medium\zenotravel` (same problems, older translator
+  run) and replaced the zenotravel SAS files in `benchmarks/` (converted to LF).
+- blocks: the supplied SAS files match (the `probBLOCKS-10-0.sas` of the "medium" folder does not). There is training data
+  for problems without SAS files (16-1, 21-0 ... 29-0 except 25 and 28); it can't be used without them.
+
+Checks (all zenotravel and blocks training files): state length = number of variables, all values in range, states with
+value 0 satisfy the goal. Column 2 ("real goal distance") was compared with the exact goal distance (breadth-first search
+over the SAS state space) on zenotravel pfile1-3 and blocks 4-0 ... 6-0: all states are valid, but the value is not always
+the exact distance (e.g. blocks 6-0: 90 % exact, otherwise larger in the examples checked; zenotravel pfile3: 75 % exact,
+otherwise larger in the examples checked). The problems' initial states are not in the data.
 
 ### Missing data
 
