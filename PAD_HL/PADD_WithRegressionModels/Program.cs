@@ -202,6 +202,7 @@ namespace PADD_WithRegressionModels
 		static void Main(string[] args)
 		{
 			//SupportMethods.printTestErrors("zenotravel", true); return;
+			//TrainingSamplesExport.exportTrainingSamples("zenotravel", 1000000, "generator_4.bin"); return;
 			//RunFakeNetworks(args);
 			SupportMethods.storeStatesForTraining("blocks", PADD.DomainDependentSolvers.DomainType.Blocks, new List<HeuristicType>() { HeuristicType.FF });
 		}
