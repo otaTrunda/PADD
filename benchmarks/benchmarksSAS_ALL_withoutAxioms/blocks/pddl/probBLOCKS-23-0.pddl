@@ -24,7 +24,7 @@
     C
     A
     B
- - block)
+)
 (:init
     (CLEAR V)
     (CLEAR Q)

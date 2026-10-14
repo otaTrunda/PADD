@@ -74,6 +74,10 @@ mapping (`EntityIdManager`) now compares names case-insensitively; the names kee
 (the declaration), so plans and loaded data keep their original case. An unknown name now throws `KeyNotFoundException`
 naming the entity instead of a debug assertion (which terminated the process).
 
+The blocksworld problems probBLOCKS-21-0 ... 29-0 (except 25 and 28) declared their objects `- block` although the domain
+has no types (`:requirements :strips`), which PAD rejects; `- block` was removed from these files in `benchmarks/`. They
+have no SAS files, so the thesis code does not use them.
+
 ## Data
 
 ### The training data does not match the supplied SAS files (decision postponed)

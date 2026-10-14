@@ -30,7 +30,7 @@
     C
     A
     B
- - block)
+)
 (:init
     (CLEAR G)
     (CLEAR W)

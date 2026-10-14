@@ -22,7 +22,7 @@
     C
     A
     B
- - block)
+)
 (:init
     (CLEAR K)
     (CLEAR H)

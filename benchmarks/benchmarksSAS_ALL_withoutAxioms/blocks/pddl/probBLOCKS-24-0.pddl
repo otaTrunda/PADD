@@ -25,7 +25,7 @@
     C
     A
     B
- - block)
+)
 (:init
     (CLEAR B)
     (CLEAR G)

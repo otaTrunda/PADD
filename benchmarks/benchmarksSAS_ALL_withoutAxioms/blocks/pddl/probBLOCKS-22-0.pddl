@@ -23,7 +23,7 @@
     C
     A
     B
- - block)
+)
 (:init
     (CLEAR N)
     (CLEAR P)
