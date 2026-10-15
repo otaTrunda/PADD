@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>PADD_WithRegressionModels.Tests</RootNamespace>
+    <AssemblyName>PADD_WithRegressionModels.Tests</AssemblyName>
+    <IsTestProject>true</IsTestProject>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <!-- NU1701: QuickGraph and GAF packages target .NET Framework; SYSLIB0011: BinaryFormatter is obsolete (see Directory.Build.props) -->
+    <NoWarn>$(NoWarn);NU1701;SYSLIB0011</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="4.5.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../PADD_WithRegressionModels/PADD_WithRegressionModels.csproj" />
+  </ItemGroup>
+
+</Project>

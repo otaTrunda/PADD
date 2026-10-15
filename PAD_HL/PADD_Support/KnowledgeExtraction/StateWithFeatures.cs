@@ -32,5 +32,15 @@ namespace PADD_Support.KnowledgeExtraction
 		{
 			return new StateWithFeatures(Values);
 		}
+
+		/// <summary>
+		/// Replaces the initial state of the problem by a <see cref="StateWithFeatures"/> with the same values, so that a search started
+		/// on the problem generates only <see cref="StateWithFeatures"/>. Call before creating the search.
+		/// </summary>
+		public static void SetAsInitialState(PAD.Planner.SAS.Problem problem)
+		{
+			if (!(problem.InitialState is StateWithFeatures))
+				problem.SetInitialState(new StateWithFeatures(problem.InitialState));
+		}
 	}
 }
