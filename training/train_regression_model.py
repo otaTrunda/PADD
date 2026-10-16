@@ -7,10 +7,16 @@ Input: one or more Parquet files (or directories with them), one row per state:
 
 Output (in --output):
   - model.onnx: input "features" [batch, n] float32 -> output "value" [batch, 1] float32. The normalization of inputs and
-    targets is part of the model, so it can be used directly by RegressionModels.Onnx.OnnxModel;
+    targets (and, for --loss msle, the logarithmic transformation of the target) is part of the model, so it can be used
+    directly by RegressionModels.Onnx.OnnxModel;
   - model.json: feature column names (in the order the model expects them), the architecture, training settings and metrics;
   - model.pt: the PyTorch weights (for further training);
   - training_log.tsv: train/validation loss per epoch.
+
+Losses: mse, l1, huber (on the goal distance), and msle, the mean squared logarithmic error (called LogMSE in the thesis,
+section 3.3.1; e.g. sklearn.metrics.mean_squared_log_error, Keras "msle"): mean of (log(y + 1) - log(y' + 1))^2 for target y
+and output y'. It is minimized by training with MSE on log(y + 1);
+the model's output is then exp(.) - 1, clamped at 0 (the thesis replaces negative estimates by 0).
 
 Example:
   training/.venv/bin/python training/train_regression_model.py data/zenotravel/samples --output data/zenotravel/models/mlp --hidden 64,32
@@ -37,7 +43,7 @@ def parse_args():
     p.add_argument("--exclude", default="", help="feature columns to leave out, comma-separated (e.g. ff)")
     p.add_argument("--hidden", default="64,32", help="sizes of the hidden layers, comma-separated (default: 64,32)")
     p.add_argument("--dropout", type=float, default=0.0)
-    p.add_argument("--loss", choices=["mse", "l1", "huber"], default="mse")
+    p.add_argument("--loss", choices=["mse", "l1", "huber", "msle"], default="mse")
     p.add_argument("--epochs", type=int, default=200)
     p.add_argument("--patience", type=int, default=20, help="stop after this many epochs without validation improvement")
     p.add_argument("--batch-size", type=int, default=1024)
@@ -89,10 +95,12 @@ def split(n, validation, groups, rng):
 
 
 class RegressionModel(nn.Module):
-    """MLP with built-in standardization of the inputs and the target (so the exported model takes raw features)."""
+    """MLP with built-in standardization of the inputs and the target (so the exported model takes raw features).
+    With log_target, the network estimates log(y + 1) (standardized by y_mean, y_std) and the output is exp(.) - 1, clamped at 0."""
 
-    def __init__(self, n_features, hidden, dropout, x_mean, x_std, y_mean, y_std):
+    def __init__(self, n_features, hidden, dropout, x_mean, x_std, y_mean, y_std, log_target=False):
         super().__init__()
+        self.log_target = log_target
         self.register_buffer("x_mean", torch.as_tensor(x_mean))
         self.register_buffer("x_std", torch.as_tensor(x_std))
         self.register_buffer("y_mean", torch.as_tensor(y_mean))
@@ -105,19 +113,29 @@ class RegressionModel(nn.Module):
         self.net = nn.Sequential(*layers)
 
     def forward_normalized(self, x):
-        """Output in the standardized target scale (used for the loss)."""
+        """Output in the standardized (and, with log_target, logarithmic) target scale (used for the loss)."""
         return self.net((x - self.x_mean) / self.x_std)
 
     def forward(self, x):
-        return self.forward_normalized(x) * self.y_std + self.y_mean
+        y = self.forward_normalized(x) * self.y_std + self.y_mean
+        return torch.clamp(torch.expm1(y), min=0) if self.log_target else y
+
+    def training_target(self, y):
+        """The target in the scale of forward_normalized."""
+        return ((torch.log1p(y) if self.log_target else y) - self.y_mean) / self.y_std
 
 
 def error_measures(target, output):
-    """The measures of the thesis (SupportMethods.getErrors): MSE and the 80/90/95% quantiles of the absolute error."""
+    """The measures of the thesis (SupportMethods.getErrors): MSE and the 80/90/95% quantiles of the absolute error; also MSLE
+    and the ratio max((y + 1) / (y' + 1), (y' + 1) / (y + 1)) of section 5.4.3 (outputs below 0 count as 0)."""
     abs_err = np.sort(np.abs(output - target))
     q = lambda p: float(abs_err[min(len(abs_err) - 1, int(len(abs_err) * p))])
+    nonneg = np.maximum(output, 0)
+    ratio = np.maximum((target + 1) / (nonneg + 1), (nonneg + 1) / (target + 1))
     return {"mse": float(np.mean((output - target) ** 2)), "mae": float(abs_err.mean()),
-            "abs_err_q80": q(0.8), "abs_err_q90": q(0.9), "abs_err_q95": q(0.95)}
+            "abs_err_q80": q(0.8), "abs_err_q90": q(0.9), "abs_err_q95": q(0.95),
+            "msle": float(np.mean((np.log1p(target) - np.log1p(nonneg)) ** 2)),
+            "ratio_mean": float(ratio.mean()), "ratio_max": float(ratio.max())}
 
 
 def predict(model, x, batch_size=65536):
@@ -146,17 +164,22 @@ def main():
     print(f"{len(files)} files, {len(y)} samples, {len(names)} features; training {len(train_idx)}, validation {len(val_idx)}")
 
     x_train, y_train = x[train_idx], y[train_idx]
+    log_target = args.loss == "msle"
+    if log_target and (y < 0).any():
+        raise SystemExit("--loss msle needs non-negative targets")
+    t_train = np.log1p(y_train) if log_target else y_train  # the target in the scale the network learns
     x_std = x_train.std(axis=0)
     x_std[x_std == 0] = 1  # constant features
-    y_std = max(float(y_train.std()), 1e-6)
+    t_std = max(float(t_train.std()), 1e-6)
     model = RegressionModel(len(names), hidden, args.dropout, x_train.mean(axis=0), x_std,
-                            np.float32(y_train.mean()), np.float32(y_std))
-    loss_fn = {"mse": nn.MSELoss(), "l1": nn.L1Loss(), "huber": nn.HuberLoss()}[args.loss]
+                            np.float32(t_train.mean()), np.float32(t_std), log_target)
+    # msle: MSE of the standardized log(y + 1), i.e. MSLE / t_std^2
+    loss_fn = {"mse": nn.MSELoss(), "l1": nn.L1Loss(), "huber": nn.HuberLoss(), "msle": nn.MSELoss()}[args.loss]
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
 
-    xt, yt = torch.from_numpy(x_train), torch.from_numpy((y_train - model.y_mean.item()) / y_std)[:, None]
-    xv = torch.from_numpy(x[val_idx])
-    yv = torch.from_numpy((y[val_idx] - model.y_mean.item()) / y_std)[:, None]
+    with torch.no_grad():
+        xt, yt = torch.from_numpy(x_train), model.training_target(torch.from_numpy(y_train))[:, None]
+        xv, yv = torch.from_numpy(x[val_idx]), model.training_target(torch.from_numpy(y[val_idx]))[:, None]
 
     args.output.mkdir(parents=True, exist_ok=True)
     best_val, best_state, best_epoch, log = math.inf, None, 0, []
