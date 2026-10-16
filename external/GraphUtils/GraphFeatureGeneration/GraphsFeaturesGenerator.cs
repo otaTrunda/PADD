@@ -17,14 +17,6 @@ namespace GraphUtils.GraphFeatureGeneration
 
 		public abstract void VisualizeSelectedSubgraphs();
 
-		public abstract void save(string file, bool useJson);
-
-		/// <summary>
-		/// Saves the generator in the binary format (the original signature, used by the thesis code).
-		/// </summary>
-		public void save(string file)
-		{
-			save(file, useJson: false);
-		}
+		public abstract void save(string file);
 	}
 }

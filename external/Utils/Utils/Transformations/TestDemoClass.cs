@@ -22,10 +22,10 @@ namespace Utils.Transformations
 			double[,] transformed = t.Transform(matrix).ToArray();
 
 
-			string filename = "serialize.bin";
-
-			t.Store(filename);
-			LinearTransformation q = LinearTransformation.Load(filename);
+			var stream = new System.IO.MemoryStream();
+			t.WriteToStream(new System.IO.BinaryWriter(stream));
+			stream.Position = 0;
+			LinearTransformation q = LinearTransformation.ReadFromStream(new System.IO.BinaryReader(stream), typeIsChecked: false);
 
 			double[,] transformed2 = q.Transform(matrix).ToArray();
 

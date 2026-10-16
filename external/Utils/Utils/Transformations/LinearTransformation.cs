@@ -78,12 +78,6 @@ namespace Utils.Transformations
 			return Description;
 		}
 
-		public void Store(string fileName)
-		{
-			(string Description, double[], List<double[]>) allData = (Description, subtract.ToArray(), multiply.EnumerateRows().Select(row => row.ToArray()).ToList());
-			Utils.Serialization.BinarySerialization.Serialize(allData, fileName);
-		}
-
 		private LinearTransformation()
 		{
 
@@ -99,12 +93,6 @@ namespace Utils.Transformations
 			};
 
 			return result;
-		}
-
-		public static LinearTransformation Load(string file)
-		{
-			(string Description, double[], List<double[]>) allData = Utils.Serialization.BinarySerialization.Deserialize<(string Description, double[], List<double[]>)>(file);
-			return LoadParams(allData);
 		}
 
 		public static LinearTransformation ReadFromStream(BinaryReader reader, bool typeIsChecked)

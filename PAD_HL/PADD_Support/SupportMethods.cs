@@ -555,7 +555,7 @@ namespace PADD_Support
 							Utils.GraphVisualization.GraphVis.showGraph(graph);
 							*/
 
-							string graphPath = Path.Combine(outputFolder, "graphs", currentID.ToString() + ".bin");
+							string graphPath = Path.Combine(outputFolder, "graphs", currentID.ToString() + ".msagl");
 							PADDUtils.FileSystemUtils.createDirIfNonExisting(Path.Combine(outputFolder, "graphs"));
 							using (var stream = new FileStream(graphPath, FileMode.Create))
 							{

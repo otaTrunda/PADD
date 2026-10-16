@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text;
 using System.IO;
 using System.Runtime.Serialization;
-using System.Runtime.Serialization.Formatters.Binary;
 
 namespace TSP
 {
@@ -102,30 +101,10 @@ namespace TSP
 			return result;
         }
 
-        public static TSPInput create(string file)
-        {
-            return TSPInput.load(file);
-        }
-
         #endregion constructorsAndFactories
 
         #region serializationMethods
 
-        public void save(string file)
-        {
-            IFormatter formatter = new BinaryFormatter();
-            Stream stream = new FileStream(file, FileMode.Create);
-            formatter.Serialize(stream, this);
-            stream.Close();
-        }
-        private static TSPInput load(string file)
-        {
-            IFormatter formatter = new BinaryFormatter();
-            Stream stream = new FileStream(file, FileMode.Open);
-            TSPInput t = (TSPInput)formatter.Deserialize(stream);
-            stream.Close();
-            return t;
-        }
         private void recalculateID()
         {
             this.position.Clear();

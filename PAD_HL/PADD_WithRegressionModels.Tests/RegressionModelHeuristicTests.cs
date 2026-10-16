@@ -108,8 +108,8 @@ namespace PADD_WithRegressionModels.Tests
 			var graphs = sampleStates(problem, 30, seed: 1).Select(s => template.BuildGraph(s.state)).ToList();
 			var generator = new Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int>();
 			generator.train(graphs, maxSubgraphSize, minOccurrence: 1, onlyGraphThatContainAtLeastOneVertexLikeThis: q => true);
-			string path = Path.Combine(tempDir, $"{problem.GetProblemName()}_{maxSubgraphSize}.bin");
-			generator.save(path, false);
+			string path = Path.Combine(tempDir, $"{problem.GetProblemName()}_{maxSubgraphSize}.json");
+			generator.save(path);
 			return path;
 		}
 
@@ -145,7 +145,7 @@ namespace PADD_WithRegressionModels.Tests
 			// the original heuristic took the labeling function from the object graph of the initial state
 			var labelingFunc = UtilsMethods.getLabelingFunction(PADD_Support.Tests.ReferenceObjectGraph.computeObjectGraph(problem).toMSAGLGraph()).labelingFunc;
 			var ff = new FFHeuristic(problem);
-			var heuristic = new SimpleFFRegressionModelHeuristic(generatorPath, fakeModelPath, problem, useFF, TargetTransformationType.none);
+			var heuristic = new SimpleFFRegressionModelHeuristic(generatorPath, fakeModelPath, problem, useFF);
 
 			var states = sampleStates(problem, 100, seed: 2);
 			var watchOriginal = new Stopwatch();
@@ -187,7 +187,7 @@ namespace PADD_WithRegressionModels.Tests
 				var problem = loadProblem(domain, problemFile);
 				if (storeInStates)
 					StateWithFeatures.SetAsInitialState(problem);
-				var astar = new AStarSearch(problem, new SimpleFFRegressionModelHeuristic(generatorPath, fakeModelPath, problem, true, TargetTransformationType.none),
+				var astar = new AStarSearch(problem, new SimpleFFRegressionModelHeuristic(generatorPath, fakeModelPath, problem, true),
 					null, false, TimeSpan.FromMinutes(30), memoryLimit);
 				astar.Start();
 				return astar.GetSearchResults();

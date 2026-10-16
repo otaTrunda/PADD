@@ -6,8 +6,7 @@ namespace RegressionModels
 	/// <summary>
 	/// A trained model (a neural network, or any other regression model, e.g. a tree ensemble), independent of the library
 	/// that implements it.
-	/// Inputs and outputs are raw values; normalization is done either inside the model, or by the caller
-	/// (see <see cref="NormalizedRegressionModel"/>).
+	/// Inputs and outputs are raw values; any normalization is done inside the model.
 	/// </summary>
 	public interface IRegressionModel
 	{

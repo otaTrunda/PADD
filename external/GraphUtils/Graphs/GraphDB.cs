@@ -361,17 +361,49 @@ namespace GraphUtils.Graphs
 			return res;
 		}
 
-		public void save(string file, bool useJson)
+		/// <summary>
+		/// A graph as stored in JSON files: labels of the vertices, edges as pairs of indices into the labels, and the count.
+		/// Indices (not vertex IDs) are stored, because vertex IDs are assigned anew when graphs are created.
+		/// </summary>
+		public class StoredGraph
 		{
-			var items = getAllItems().Select(q => (new SerializableGenericLabeledGraph<G, N, T>(q.graph), q.userData, q.count)).ToList();
-			Utils.Serialization.UniversalSerialization.Serialize(items, file, useJson);
+			public List<T> labels;
+			public List<int[]> edges;
+			public int count;
 		}
 
-		public static GraphDB<G, N, T, V> load(string file, bool useJson)
+		/// <summary>
+		/// Converts the items, in their order, to the form stored in JSON files.
+		/// </summary>
+		public List<StoredGraph> ToStoredGraphs()
 		{
-			var items = Utils.Serialization.UniversalSerialization.Deserialize<List<(SerializableGenericLabeledGraph<G, N, T>, V userData, int count)>>(file, useJson);
-			var res = createFromItems(items.Select(q => (q.Item1.ToGraph(), q.userData, q.count)));
-			return res;
+			return allItems.Select(item =>
+			{
+				var vertices = item.graph.Vertices.ToList();
+				var indexByID = vertices.Select((v, i) => (v.ID, i)).ToDictionary(q => q.ID, q => q.i);
+				return new StoredGraph()
+				{
+					labels = vertices.Select(v => v.label).ToList(),
+					edges = item.graph.Edges.Select(e => new[] { indexByID[e.Source.ID], indexByID[e.Target.ID] }).ToList(),
+					count = item.count
+				};
+			}).ToList();
+		}
+
+		/// <summary>
+		/// Creates the database from stored graphs (inverse of <see cref="ToStoredGraphs"/>), keeping their order.
+		/// </summary>
+		/// <param name="createUserData">Creates the user data of each graph (it is not stored).</param>
+		public static GraphDB<G, N, T, V> FromStoredGraphs(IEnumerable<StoredGraph> storedGraphs, Func<V> createUserData)
+		{
+			return createFromItems(storedGraphs.Select(stored =>
+			{
+				var graph = new G();
+				var vertexIDs = stored.labels.Select(label => graph.AddNode(label).ID).ToArray();
+				foreach (var edge in stored.edges)
+					graph.AddEdge(vertexIDs[edge[0]], vertexIDs[edge[1]]);
+				return (graph, createUserData(), stored.count);
+			}));
 		}
 	}
 

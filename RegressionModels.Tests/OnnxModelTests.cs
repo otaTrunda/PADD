@@ -92,24 +92,5 @@ namespace RegressionModels.Tests
 			((IDisposable)model).Dispose();
 			Assert.ThrowsExactly<NotSupportedException>(() => RegressionModelLoader.Load("model.bin"));
 		}
-
-		[TestMethod]
-		public void NormalizedRegressionModel_LoadsAndEvaluatesOnnxModel()
-		{
-			// the API used by the thesis code (originally the BrightWire-based NeuralNetTrainer.Network)
-			var model = RegressionModels.NormalizedRegressionModel.load(modelPath("linear_float.onnx"));
-			Assert.IsNull(model.normalizer);  // no .meta file next to the model
-			var x = new[] { 0.5, 1.0, 2.0 };
-			assertClose(linearFloat(x), model.evaluate(x), 1e-5);
-		}
-
-		[TestMethod]
-		public void NormalizedRegressionModel_LoadParamsOfOnnxModel_IsDefault()
-		{
-			// the thesis code calls loadParams before load; for ONNX models there are no separate parameters
-			var parameters = RegressionModels.NormalizedRegressionModel.loadParams(modelPath("linear_float.onnx"));
-			Assert.IsNull(parameters.Item1);
-			Assert.IsNull(parameters.Item2);
-		}
 	}
 }

@@ -37,7 +37,7 @@ namespace PADD_WithRegressionModels
 
 			//runNetworks("blocks", 0, 1, false, 30, "FastForward", HeuristicType.FF); return;
 
-			SupportMethods.testRegressionModelHeuristic(Path.Combine(SAS_all_WithoutAxioms, "zenotravel", "pfile8.sas"), Path.Combine(DataPaths.DataFolder, "zenotravel", "uniqueSamplesFULL", "c_1000000", "4_ff,FULL_good6", "trainedNet.bin"), Path.Combine(DataPaths.DataFolder, "zenotravel", "featuresGen", "generator_4_FULL.bin"), 10, "zenotravel", false); return;
+			SupportMethods.testRegressionModelHeuristic(Path.Combine(SAS_all_WithoutAxioms, "zenotravel", "pfile8.sas"), Path.Combine(DataPaths.DataFolder, "zenotravel", "uniqueSamplesFULL", "c_1000000", "4_ff,FULL_good6", "trainedNet.onnx"), Path.Combine(DataPaths.DataFolder, "zenotravel", "featuresGen", "generator_4_FULL.json"), 10, "zenotravel", false); return;
 
 			//runNetworks("zenotravel", int.Parse(args[0]), int.Parse(args[1]), storeAdditionalSamples: false, architecture: args[2], timeMinutes: args.Length > 3 ? int.Parse(args[3]) : 30); return;
 
@@ -202,7 +202,7 @@ namespace PADD_WithRegressionModels
 		static void Main(string[] args)
 		{
 			//SupportMethods.printTestErrors("zenotravel", true); return;
-			//TrainingSamplesExport.exportTrainingSamples("zenotravel", 1000000, "generator_4.bin"); return;
+			//TrainingSamplesExport.exportTrainingSamples("zenotravel", 1000000, "generator_4.json"); return;
 			//RunFakeNetworks(args);
 			SupportMethods.storeStatesForTraining("blocks", PADD.DomainDependentSolvers.DomainType.Blocks, new List<HeuristicType>() { HeuristicType.FF });
 		}

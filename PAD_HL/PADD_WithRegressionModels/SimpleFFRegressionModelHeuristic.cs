@@ -30,38 +30,33 @@ namespace PADD_WithRegressionModels
 	{
 		readonly ObjectGraphTemplate template;
 		readonly GraphsFeaturesGenerator<IntLabeledGraph, GraphNode, int> gen, genForStoring;
-		readonly List<(float[,] weights, float[] biases)> modelParams;
-		readonly DataNormalizer normalizer;
-		readonly NormalizedRegressionModel model;
+		readonly IRegressionModel model;
 		readonly DomainDependentSolver solver;
 		readonly bool storeStates = false;
 		readonly bool useFFHeuristicAsFeature;
-		readonly TargetTransformationType targetTransformation;
 		readonly FFHeuristic ffH;
 		public List<(TrainingSample, double output)> newSamples;
 
-		public SimpleFFRegressionModelHeuristic(string featuresGeneratorPath, string savedModelPath, Problem problem, bool useFFHeuristicAsFeature, TargetTransformationType targetTransformation)
+		/// <param name="savedModelPath">The model, an ONNX file (see <see cref="RegressionModelLoader"/>). Its output is the heuristic value:
+		/// any normalization of the inputs and transformation of the target must be part of the model.</param>
+		public SimpleFFRegressionModelHeuristic(string featuresGeneratorPath, string savedModelPath, Problem problem, bool useFFHeuristicAsFeature)
 		{
 			this.Problem = problem;
 			template = new ObjectGraphTemplate(problem);
 			gen = featuresGeneratorPath != null ? Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int>.load(featuresGeneratorPath) : null;
 
-			var parms = savedModelPath != null ? NormalizedRegressionModel.loadParams(savedModelPath) : default;
-			modelParams = parms.Item1;
-			normalizer = parms.Item2 != default ? DataNormalizer.LoadFromParams(parms.Item2) : null;
 			this.useFFHeuristicAsFeature = useFFHeuristicAsFeature;
 			ffH = new FFHeuristic(problem);
-			this.targetTransformation = targetTransformation;
-			model = NormalizedRegressionModel.load(savedModelPath);
+			model = RegressionModelLoader.Load(savedModelPath);
 		}
 
 		/// <summary>
 		/// If the solver is given, the heuristic will store all states on which it was evaluated as samples (it will store its features as well as target,
 		/// for computing the target, the <paramref name="solver"/> will be used). A state whose value is already stored in it is not evaluated (nor stored as a sample) again.
 		/// </summary>
-		public SimpleFFRegressionModelHeuristic(string featuresGeneratorPath, string savedModelPath, Problem problem, bool useFFHeuristicAsFeature, TargetTransformationType targetTransformation,
+		public SimpleFFRegressionModelHeuristic(string featuresGeneratorPath, string savedModelPath, Problem problem, bool useFFHeuristicAsFeature,
 			DomainDependentSolver solver, string generatorUsedForStoringStates) :
-			this(featuresGeneratorPath, savedModelPath, problem, useFFHeuristicAsFeature, targetTransformation)
+			this(featuresGeneratorPath, savedModelPath, problem, useFFHeuristicAsFeature)
 		{
 			this.solver = solver;
 			storeStates = true;
@@ -116,16 +111,7 @@ namespace PADD_WithRegressionModels
 				s.userData = stateInfo;
 			}
 
-			if (normalizer != null)
-				features = normalizer.Transform(features.ToDoubles(), true).ToFloats();
-
-			var modelOutput = model.evaluate(features.ToDoubles()).ToFloats();
-
-			if (normalizer != null)
-				modelOutput = normalizer.ReverseTransform(modelOutput.ToDoubles(), false).ToFloats();
-
-			if (modelParams != default)
-				modelOutput = TargetTransformationTypeHelper.ReverseTransform(modelOutput.ToDoubles(), targetTransformation).ToFloats();
+			var modelOutput = model.Evaluate(features.ToDoubles()).ToFloats();
 
 			if (storeStates)
 				newSamples.Add((s, modelOutput.Single()));

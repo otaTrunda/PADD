@@ -5,8 +5,8 @@
     <AssemblyName>PADD_WithRegressionModels.Tests</AssemblyName>
     <IsTestProject>true</IsTestProject>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
-    <!-- NU1701: QuickGraph and GAF packages target .NET Framework; SYSLIB0011: BinaryFormatter is obsolete (see Directory.Build.props) -->
-    <NoWarn>$(NoWarn);NU1701;SYSLIB0011</NoWarn>
+    <!-- NU1701: QuickGraph and GAF packages target .NET Framework -->
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

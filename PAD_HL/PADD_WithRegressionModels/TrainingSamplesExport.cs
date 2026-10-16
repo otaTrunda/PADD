@@ -31,7 +31,7 @@ namespace PADD_WithRegressionModels
 		/// </summary>
 		/// <param name="domainName">Domain (folder in the data folder and in the benchmarks).</param>
 		/// <param name="samplesCount">Number of samples of the sampled states (the c_[samplesCount] folder).</param>
-		/// <param name="generatorFileName">Features generator file in data/[domain]/featuresGen, e.g. "generator_4.bin".</param>
+		/// <param name="generatorFileName">Features generator file in data/[domain]/featuresGen, e.g. "generator_4.json".</param>
 		/// <param name="maxOccurrences">Maximal number of copies of a state.</param>
 		/// <param name="maxStatesPerFile">Process at most this many distinct states of every file (for testing); 0 = all.</param>
 		public static void exportTrainingSamples(string domainName, int samplesCount, string generatorFileName, int maxOccurrences = 10, int maxStatesPerFile = 0)

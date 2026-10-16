@@ -302,28 +302,35 @@ namespace GraphUtils.GraphFeatureGeneration
 			return selectedSubgraphs.getAllItems().Select(q => q.graph);
 		}
 
-		public override void save(string file, bool useJson)
+		/// <summary>
+		/// The generator as stored in its JSON file: the selected subgraphs in the order of the features.
+		/// </summary>
+		class StoredGenerator
 		{
-			selectedSubgraphs.save(file, useJson);
-			UniversalSerialization.Serialize((isTrained, maxSubgraphSize), file + "meta", useJson);
+			public int maxSubgraphSize;
+			public List<GraphDB<G, N, T, AdditionalCountHolder>.StoredGraph> subgraphs;
 		}
 
 		/// <summary>
-		/// Loads a generator saved in the binary format (the original signature, used by the thesis code).
+		/// Saves the generator to a JSON file.
+		/// </summary>
+		public override void save(string file)
+		{
+			if (!isTrained)
+				throw new InvalidOperationException("The generator is not trained.");
+			JsonSerialization.Serialize(new StoredGenerator() { maxSubgraphSize = maxSubgraphSize, subgraphs = selectedSubgraphs.ToStoredGraphs() }, file);
+		}
+
+		/// <summary>
+		/// Loads a generator saved by <see cref="save"/>.
 		/// </summary>
 		public static Subgraphs_FeaturesGenerator<G, N, T> load(string file)
 		{
-			return load(file, useJson: false);
-		}
-
-		public static Subgraphs_FeaturesGenerator<G, N, T> load(string file, bool useJson)
-		{
-			var meta = UniversalSerialization.Deserialize<(bool, int)>(file + "meta", useJson);
-			GraphDB<G, N, T, AdditionalCountHolder> db = GraphDB<G, N, T, AdditionalCountHolder>.load(file, useJson);
+			var stored = JsonSerialization.Deserialize<StoredGenerator>(file);
 			Subgraphs_FeaturesGenerator<G, N, T> res = new Subgraphs_FeaturesGenerator<G, N, T>();
-			res.isTrained = meta.Item1;
-			res.maxSubgraphSize = meta.Item2;
-			res.selectedSubgraphs = db;
+			res.isTrained = true;
+			res.maxSubgraphSize = stored.maxSubgraphSize;
+			res.selectedSubgraphs = GraphDB<G, N, T, AdditionalCountHolder>.FromStoredGraphs(stored.subgraphs, () => new AdditionalCountHolder());
 			res.selectedSubgraphsWithReferences = GraphDB<G, N, T, ReferencesHolder<G, N, T>>.
 				createFromItems(res.selectedSubgraphs.getAllItems().Select(q => (q.graph, new ReferencesHolder<G, N, T>(q.graph), q.count)));
 			//res.visualizeSelectedSubgraphs();
@@ -351,9 +358,9 @@ namespace GraphUtils.GraphFeatureGeneration
 			//graph.visualize();
 			Console.WriteLine(string.Join(" ", gen.getFeatures(graph)));
 
-			gen.save("saved.bin", useJson: false);
+			gen.save("saved.json");
 
-			var gen2 = Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int>.load("saved.bin", useJson: false);
+			var gen2 = Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int>.load("saved.json");
 
 			Console.WriteLine();
 			Console.WriteLine();
@@ -380,9 +387,9 @@ namespace GraphUtils.GraphFeatureGeneration
 			//graph.visualize();
 			Console.WriteLine(string.Join(" ", gen.getFeatures(graph)));
 
-			gen.save("saved.bin", useJson: true);
+			gen.save("saved.json");
 
-			var gen2 = Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int>.load("saved.bin", useJson: true);
+			var gen2 = Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int>.load("saved.json");
 
 			Console.WriteLine();
 			Console.WriteLine();
@@ -403,9 +410,9 @@ namespace GraphUtils.GraphFeatureGeneration
 			}
 
 			var listToSave = data.Select(q => new SerializableIntLabeledGraph(q)).ToList();
-			UniversalSerialization.Serialize(listToSave, "saved.json", useJson: true);
+			JsonSerialization.Serialize(listToSave, "saved.json");
 
-			var loadedList = UniversalSerialization.Deserialize<List<SerializableIntLabeledGraph>>("saved.json", useJson: true);
+			var loadedList = JsonSerialization.Deserialize<List<SerializableIntLabeledGraph>>("saved.json");
 			var loadedData = loadedList.Select(q => q.ToIntLabeledGraph()).ToList();
 		}
 
@@ -436,9 +443,9 @@ namespace GraphUtils.GraphFeatureGeneration
 			Console.WriteLine(res.features.ToStringValues());
 			//gen.visualizeSelectedSubgraphs();
 
-			gen.save("saved.bin", useJson: false);
+			gen.save("saved.json");
 
-			var gen2 = Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int>.load("saved.bin", useJson: false);
+			var gen2 = Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int>.load("saved.json");
 
 			Console.WriteLine();
 			Console.WriteLine();

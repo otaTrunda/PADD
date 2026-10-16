@@ -47,10 +47,12 @@ differs between runs even with QuickGraph alone, so it is not a property of the 
 
 All "neural network" names were renamed to "regression model" names (the models need not be networks), e.g.
 `PADD_WithNeuralNets` -> `PADD_WithRegressionModels`, `SimpleFFNetHeuristic` -> `SimpleFFRegressionModelHeuristic`,
-`HeuristicType.net` -> `HeuristicType.regressionModel`. File names of data/results in string literals were kept.
+`HeuristicType.net` -> `HeuristicType.regressionModel`. File names of data/results in string literals were kept, except
+their extensions: features generators are `.json`, models `.onnx`, stored MSAGL graphs `.msagl` (XML).
 
-Replaced by the `RegressionModels` abstraction (`IRegressionModel`, `IRegressionModelTrainer`, class
-`NormalizedRegressionModel` used by the thesis code; originally `NeuralNetTrainer.Network`). The code that used BrightWire directly (`BrightWireRegressionModel`) is removed; the file-based heuristic of the early experiments (`FileBasedHeuristic`, a lookup table `FileBasedModel` read from `histograms/dataToLearn_Mean.tsv` or `_Median.tsv`) no longer depends on it.
+Replaced by the `RegressionModels` abstraction (`IRegressionModel`, `IRegressionModelTrainer`; models are loaded by
+`RegressionModelLoader.Load`). The original `NeuralNetTrainer.Network` (a network with a normalizer of its inputs and
+outputs, and a transformation of the target) has no counterpart: all of that is part of the ONNX model. The code that used BrightWire directly (`BrightWireRegressionModel`) is removed; the file-based heuristic of the early experiments (`FileBasedHeuristic`, a lookup table `FileBasedModel` read from `histograms/dataToLearn_Mean.tsv` or `_Median.tsv`) no longer depends on it.
 
 Inference uses ONNX models (`RegressionModels.Onnx.OnnxModel`, ONNX Runtime): any regression model exported to ONNX can be
 used (PyTorch networks, scikit-learn models via skl2onnx, LightGBM/XGBoost via onnxmltools). Training is done in
@@ -58,9 +60,22 @@ Python: `training/train_regression_model.py` (PyTorch) trains on Parquet samples
 `training/README.md`) on the samples exported by `TrainingSamplesExport` (features of the training states, Parquet). Conventions for the exported models:
 
 - a single input of shape [batch, features] (float or double), the first output of shape [batch, outputs] or [batch];
-- normalization of inputs/outputs is part of the model (e.g. a scikit-learn Pipeline with a scaler), because the
-  original normalizer files (`<model>.meta`, .NET BinaryFormatter) can't be written from Python;
-- `NormalizedRegressionModel.load(path)` / `loadParams(path)` (used by the thesis code) accept .onnx files directly.
+- normalization of inputs/outputs and any transformation of the target are part of the model (e.g. a scikit-learn
+  Pipeline with a scaler); the model's output is used as the heuristic value.
+
+### BinaryFormatter — removed
+
+.NET 9+ removed BinaryFormatter; the code used it for its files. Now:
+
+- features generators: one JSON file (`Subgraphs_FeaturesGenerator.save`/`load`: the maximal subgraph size and the
+  selected subgraphs in the order of the features, each as vertex labels, edges as index pairs, and count);
+  saving and loading take about 1 ms (files of a few KB);
+- samples collected by the heuristic during search (`newSamples`): TSV (state, target, output, features);
+- removed as unused: `TSPInput` file save/load, `LinearTransformation` file store/load, the generators
+  `FuzzySubgraphs_FeaturesGenerator` and `SubgraphsSignatures_FeaturesGenerator` with `FuzzyGraphDB`, and the old
+  network files with their normalizers (`.meta`); models are ONNX files.
+
+Files written by the original code in these formats can't be read.
 
 ## PAD
 

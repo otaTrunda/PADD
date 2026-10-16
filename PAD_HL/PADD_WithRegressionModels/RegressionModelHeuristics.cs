@@ -353,28 +353,26 @@ namespace PADD_WithRegressionModels
 	{
 		public string featuresGenPath, savedModelPath;
 		bool useFFasFeature;
-		TargetTransformationType transformation;
 		DomainDependentSolver solver = null;
 		string generatorUsedForStoringStates;
 
 		public Heuristic create(Problem problem)
 		{
 			if (solver == null)
-				return new SimpleFFRegressionModelHeuristic(featuresGenPath, savedModelPath, problem, useFFasFeature, transformation);
-			return new SimpleFFRegressionModelHeuristic(featuresGenPath, savedModelPath, problem, useFFasFeature, transformation, solver, generatorUsedForStoringStates);
+				return new SimpleFFRegressionModelHeuristic(featuresGenPath, savedModelPath, problem, useFFasFeature);
+			return new SimpleFFRegressionModelHeuristic(featuresGenPath, savedModelPath, problem, useFFasFeature, solver, generatorUsedForStoringStates);
 		}
 
-		public FFRegressionModelHeuristicFactory(string featuresGeneratorPath, string savedModelPath, bool useFFHeuristicAsFeature, TargetTransformationType targeTransformation)
+		public FFRegressionModelHeuristicFactory(string featuresGeneratorPath, string savedModelPath, bool useFFHeuristicAsFeature)
 		{
 			this.featuresGenPath = featuresGeneratorPath;
 			this.savedModelPath = savedModelPath;
 			this.useFFasFeature = useFFHeuristicAsFeature;
-			this.transformation = targeTransformation;
 		}
 
-		public FFRegressionModelHeuristicFactory(string featuresGeneratorPath, string savedModelPath, bool useFFHeuristicAsFeature, TargetTransformationType targetTransformation, DomainDependentSolver solver,
+		public FFRegressionModelHeuristicFactory(string featuresGeneratorPath, string savedModelPath, bool useFFHeuristicAsFeature, DomainDependentSolver solver,
 			string generatorUsedForStoringStates) :
-			this(featuresGeneratorPath, savedModelPath, useFFHeuristicAsFeature, targetTransformation)
+			this(featuresGeneratorPath, savedModelPath, useFFHeuristicAsFeature)
 		{
 			this.solver = solver;
 			this.generatorUsedForStoringStates = generatorUsedForStoringStates;

@@ -24,7 +24,7 @@ namespace GraphUtils
 		public static IEnumerable<(IntLabeledGraph graph, float[] target, string userData)> parseMSAGLGraphs(string sampleFile, string graphsFolder)
 		{
 			//first graph in the folder is use to determine the number of predicate symbols and types.
-			string samplesGraphPath = System.IO.Directory.EnumerateFiles(graphsFolder).Where(f => System.IO.Path.GetExtension(f) == ".bin").First();
+			string samplesGraphPath = System.IO.Directory.EnumerateFiles(graphsFolder).Where(f => System.IO.Path.GetExtension(f) == ".msagl").First();
 			Microsoft.Msagl.Drawing.Graph sampleGraph = null;
 			using (var stream = new System.IO.FileStream(samplesGraphPath, System.IO.FileMode.Open))
 				sampleGraph = Microsoft.Msagl.Drawing.Graph.ReadGraphFromStream(stream);
@@ -45,7 +45,7 @@ namespace GraphUtils
 					string stateString = splitted[2];
 					string domain = splitted[3];
 					string problemName = splitted[4];
-					string graphPath = System.IO.Path.Combine(graphsFolder, ID + ".bin");
+					string graphPath = System.IO.Path.Combine(graphsFolder, ID + ".msagl");
 
 					Microsoft.Msagl.Drawing.Graph msaglGraph = null;
 					using (var stream = new System.IO.FileStream(graphPath, System.IO.FileMode.Open))
