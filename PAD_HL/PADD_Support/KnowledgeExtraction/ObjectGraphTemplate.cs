@@ -9,8 +9,8 @@ namespace PADD_Support.KnowledgeExtraction
 {
 	/// <summary>
 	/// Builds object graphs (thesis, section 4.1) of states of a SAS problem without going through PDDL files.
-	/// It produces the same graphs as <see cref="KnowledgeExtractionGraphs.computeObjectGraph"/> + <see cref="IntLabeledGraph.createFromMSAGLGraph"/>,
-	/// which writes every state to a temporary PDDL problem file and parses it.
+	/// It replaces the original KnowledgeExtractionGraphs.computeObjectGraph, which wrote every state to a temporary PDDL problem file and
+	/// parsed it, and produces the same graphs (checked by PADD_Support.Tests against a copy of the original code).
 	///
 	/// The template is created once per problem. The part of the graph that is the same for all states (types, constants, predicate symbols,
 	/// rigid relations, static facts and goal predicates) is built once by the original code (<see cref="PredicateConstantGraph"/>) from
@@ -26,9 +26,15 @@ namespace PADD_Support.KnowledgeExtraction
 		{
 			public int[] constantVertices;
 			public int predicateSymbolVertex;
+
+			/// <summary>
+			/// ID of the vertex of the fact in the MSAGL graph, as in PredicateConstantGraph: "name(arg1, arg2)\n[initial predicate]".
+			/// </summary>
+			public string msaglNodeID;
 		}
 
 		readonly int[] staticLabels;
+		readonly string[] staticNodeIDs;
 		readonly (int source, int target)[] staticEdges;
 		readonly int initialPredicateLabel;
 
@@ -38,8 +44,7 @@ namespace PADD_Support.KnowledgeExtraction
 		readonly Fact[][] facts;
 
 		/// <summary>
-		/// The labeling function of the object graphs of the problem (the same as from <see cref="UtilsMethods.getLabelingFunction"/> on the
-		/// object graph of any state of the problem).
+		/// The labeling function of the object graphs (by default from <see cref="UtilsMethods.getLabelingFunction"/> on the object graph of the problem).
 		/// </summary>
 		public Func<Node, int> LabelingFunc { get; }
 
@@ -50,11 +55,17 @@ namespace PADD_Support.KnowledgeExtraction
 		/// </summary>
 		public Graph StaticMSAGLGraph { get; }
 
-		public ObjectGraphTemplate(PAD.Planner.SAS.Problem sasProblem)
+		/// <param name="sasProblem">The problem.</param>
+		/// <param name="labelingFunc">Labeling function to use instead of the one of this problem (e.g. of another problem of the domain, so that
+		/// all graphs of the domain have the same labels even if some problem lacks some type); its <see cref="LabelSize"/> is then unknown (-1).</param>
+		public ObjectGraphTemplate(PAD.Planner.SAS.Problem sasProblem, Func<Node, int> labelingFunc = null)
 		{
 			var pddlProblem = loadStaticPDDLProblem(sasProblem);
 			StaticMSAGLGraph = new PredicateConstantGraph(pddlProblem).toMSAGLGraph();
-			(LabelingFunc, LabelSize) = UtilsMethods.getLabelingFunction(StaticMSAGLGraph);
+			if (labelingFunc != null)
+				(LabelingFunc, LabelSize) = (labelingFunc, -1);
+			else
+				(LabelingFunc, LabelSize) = UtilsMethods.getLabelingFunction(StaticMSAGLGraph);
 
 			// the static part, converted as in IntLabeledGraph.createFromMSAGLGraph
 			var vertexByNodeID = new Dictionary<string, int>();
@@ -65,6 +76,7 @@ namespace PADD_Support.KnowledgeExtraction
 				labels.Add(LabelingFunc(node));
 			}
 			staticLabels = labels.ToArray();
+			staticNodeIDs = StaticMSAGLGraph.Nodes.Select(n => n.Id).ToArray();
 			staticEdges = StaticMSAGLGraph.Edges.Select(e => (vertexByNodeID[e.SourceNode.Id], vertexByNodeID[e.TargetNode.Id])).ToArray();
 
 			var initialPredicateNode = new Node("initial predicate");
@@ -76,12 +88,18 @@ namespace PADD_Support.KnowledgeExtraction
 			var constantVertexByName = idManager.Constants.GetUsedIDs().ToDictionary(
 				id => idManager.Constants.GetNameFromID(id).ToLowerInvariant(),
 				id => vertexByNodeID[idManager.Constants.GetNameFromID(id) + "\n[const]"]);
+			var constantNameByLowerName = idManager.Constants.GetUsedIDs().ToDictionary(
+				id => idManager.Constants.GetNameFromID(id).ToLowerInvariant(), id => idManager.Constants.GetNameFromID(id));
 			var predicateSymbolVertexByName = new Dictionary<string, int>();
+			var predicateNameByLowerName = new Dictionary<string, string>();
 			foreach (var id in idManager.Predicates.GetUsedIDs())
 			{
 				string name = idManager.Predicates.GetNameFromID(id);
 				if (vertexByNodeID.TryGetValue(name + "\n[predicate symbol]", out int vertex))
+				{
 					predicateSymbolVertexByName.Add(name.ToLowerInvariant(), vertex);
+					predicateNameByLowerName.Add(name.ToLowerInvariant(), name);
+				}
 			}
 
 			facts = sasProblem.Variables.Select(variable => variable.Values.Select(value =>
@@ -95,7 +113,8 @@ namespace PADD_Support.KnowledgeExtraction
 				{
 					constantVertices = arguments.Select(a => constantVertexByName.TryGetValue(a, out int v) ? v :
 						throw new ArgumentException($"Constant \"{a}\" of the SAS value \"{value}\" not found in the object graph of {sasProblem.GetInputFilePath()}")).ToArray(),
-					predicateSymbolVertex = symbolVertex
+					predicateSymbolVertex = symbolVertex,
+					msaglNodeID = predicateNameByLowerName[predicate] + "(" + string.Join(", ", arguments.Select(a => constantNameByLowerName[a])) + ")\n[initial predicate]"
 				};
 			}).ToArray()).ToArray();
 		}
@@ -135,6 +154,41 @@ namespace PADD_Support.KnowledgeExtraction
 		}
 
 		/// <summary>
+		/// Builds the object graph of the given state as an MSAGL graph (for visualization or storing), the same as the original
+		/// PredicateConstantGraph.toMSAGLGraph of the state.
+		/// </summary>
+		public Graph BuildMSAGLGraph(PAD.Planner.IState state)
+		{
+			var graph = new Graph(StaticMSAGLGraph.Label?.Text ?? "");
+			foreach (var node in StaticMSAGLGraph.Nodes)
+			{
+				var copy = graph.AddNode(node.Id);
+				copy.LabelText = node.LabelText;
+				copy.Attr.FillColor = node.Attr.FillColor;
+				copy.Attr.Shape = node.Attr.Shape;
+			}
+			foreach (var edge in StaticMSAGLGraph.Edges)
+			{
+				var copy = edge.LabelText != null ? graph.AddEdge(edge.Source, edge.LabelText, edge.Target) : graph.AddEdge(edge.Source, edge.Target);
+				copy.Attr.Color = edge.Attr.Color;
+			}
+
+			var stateValues = ((PAD.Planner.SAS.IState)state).GetAllValues();
+			for (int variable = 0; variable < stateValues.Length; variable++)
+			{
+				var fact = facts[variable][stateValues[variable]];
+				if (fact == null)
+					continue;
+				var node = graph.AddNode(fact.msaglNodeID);
+				node.Attr.FillColor = Color.Green;
+				foreach (var constantVertex in fact.constantVertices)
+					graph.AddEdge(staticNodeIDs[constantVertex], fact.msaglNodeID);
+				graph.AddEdge(fact.msaglNodeID, staticNodeIDs[fact.predicateSymbolVertex]);
+			}
+			return graph;
+		}
+
+		/// <summary>
 		/// Parses "name(arg1, arg2)" (the format of the SAS values) into the lower-case name and arguments.
 		/// </summary>
 		static (string predicate, string[] arguments) parseAtom(string atom)
@@ -148,12 +202,12 @@ namespace PADD_Support.KnowledgeExtraction
 
 		/// <summary>
 		/// Loads the PDDL problem of the SAS problem with only those facts of the initial state that are not described by any SAS variable
-		/// (the same facts that <see cref="KnowledgeExtractionGraphs.translateSASProblemToPDDL"/> keeps from the original file in every state).
+		/// (the original KnowledgeExtractionGraphs.translateSASProblemToPDDL kept these facts from the original file in every state).
 		/// The PDDL file is written to a temporary file and parsed once.
 		/// </summary>
 		static PAD.Planner.PDDL.Problem loadStaticPDDLProblem(PAD.Planner.SAS.Problem s)
 		{
-			// the text processing of translateSASProblemToPDDL, without adding the facts of the state
+			// the text processing of the original translateSASProblemToPDDL, without adding the facts of the state
 			var pddlProblemPath = PADDUtils.FileSystemUtils.getPDDLProblemPath(s.GetInputFilePath());
 			string originalText = System.IO.File.ReadAllText(pddlProblemPath.problemFile).Replace("(:INIT", "(:init");
 

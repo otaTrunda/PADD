@@ -16,17 +16,17 @@ using IState = PAD.Planner.IState;
 namespace PADD_WithRegressionModels
 {
 	/// <summary>
-	/// The same heuristic as <see cref="SimpleFFRegressionModelHeuristic"/> (a regression model on the subgraph features of the object graph
-	/// of the state, optionally with the FF heuristic as an additional feature), with the same results, but faster:
+	/// Regression model on the subgraph features of the object graph of the state, optionally with the FF heuristic as an additional feature.
 	/// <list type="bullet">
 	/// <item>the object graph is built by <see cref="ObjectGraphTemplate"/>, without writing and parsing PDDL files;</item>
 	/// <item>the features and the value are stored in the state when it is a <see cref="StateWithFeatures"/>
-	/// (see <see cref="StateWithFeatures.SetAsInitialState"/>), so each state is evaluated only once;</item>
-	/// <item>the features of the predecessor (computed but not used by the original) are not computed.</item>
+	/// (see <see cref="StateWithFeatures.SetAsInitialState"/>), so each state is evaluated only once;
+	/// other states are evaluated without storing anything.</item>
 	/// </list>
-	/// Other states are evaluated without storing anything.
+	/// It gives the same values as the original thesis implementation, which built the object graph through a temporary PDDL file
+	/// for every evaluation (and also computed the unused features of the predecessor).
 	/// </summary>
-	class CachedFFRegressionModelHeuristic : Heuristic
+	class SimpleFFRegressionModelHeuristic : Heuristic
 	{
 		readonly ObjectGraphTemplate template;
 		readonly GraphsFeaturesGenerator<IntLabeledGraph, GraphNode, int> gen, genForStoring;
@@ -40,7 +40,7 @@ namespace PADD_WithRegressionModels
 		readonly FFHeuristic ffH;
 		public List<(TrainingSample, double output)> newSamples;
 
-		public CachedFFRegressionModelHeuristic(string featuresGeneratorPath, string savedModelPath, Problem problem, bool useFFHeuristicAsFeature, TargetTransformationType targetTransformation)
+		public SimpleFFRegressionModelHeuristic(string featuresGeneratorPath, string savedModelPath, Problem problem, bool useFFHeuristicAsFeature, TargetTransformationType targetTransformation)
 		{
 			this.Problem = problem;
 			template = new ObjectGraphTemplate(problem);
@@ -56,10 +56,10 @@ namespace PADD_WithRegressionModels
 		}
 
 		/// <summary>
-		/// If the solver is given, the heuristic will store all states on which it was evaluated as samples (as <see cref="SimpleFFRegressionModelHeuristic"/>).
-		/// A state whose value is already stored in it is not evaluated (nor stored as a sample) again.
+		/// If the solver is given, the heuristic will store all states on which it was evaluated as samples (it will store its features as well as target,
+		/// for computing the target, the <paramref name="solver"/> will be used). A state whose value is already stored in it is not evaluated (nor stored as a sample) again.
 		/// </summary>
-		public CachedFFRegressionModelHeuristic(string featuresGeneratorPath, string savedModelPath, Problem problem, bool useFFHeuristicAsFeature, TargetTransformationType targetTransformation,
+		public SimpleFFRegressionModelHeuristic(string featuresGeneratorPath, string savedModelPath, Problem problem, bool useFFHeuristicAsFeature, TargetTransformationType targetTransformation,
 			DomainDependentSolver solver, string generatorUsedForStoringStates) :
 			this(featuresGeneratorPath, savedModelPath, problem, useFFHeuristicAsFeature, targetTransformation)
 		{
@@ -71,7 +71,7 @@ namespace PADD_WithRegressionModels
 
 		public override string GetDescription()
 		{
-			return "FF regression model heuristic (cached)";
+			return "FF regression model heuristic";
 		}
 
 		protected override double GetValueImpl(IState state)

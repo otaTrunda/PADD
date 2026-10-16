@@ -42,8 +42,7 @@ namespace PADD_WithRegressionModels
 			string outputDir = Path.Combine(domainDirectory, "samples", "c_" + samplesCount, Path.GetFileNameWithoutExtension(generatorFileName));
 			Directory.CreateDirectory(outputDir);
 
-			// single-threaded: PAD's PDDL loader (used to build the object graphs) is not thread-safe
-			Func<Microsoft.Msagl.Drawing.Node, int> labelingFunc = null;
+			// single-threaded: the IDs of graph vertices (GraphNode) come from a static counter that is not thread-safe
 			var worker = new Worker(generatorPath);
 
 			foreach (var statesFile in Utils.IO.Directory.EnumerateFilesBySize(statesDir))
@@ -73,16 +72,13 @@ namespace PADD_WithRegressionModels
 				if (maxStatesPerFile > 0 && states.Count > maxStatesPerFile)
 					states = states.Take(maxStatesPerFile).ToList();
 
-				// the labeling function depends only on the domain (predicate and type symbols)
-				labelingFunc ??= UtilsMethods.getLabelingFunction(worker.computeGraph(states[0].id)).labelingFunc;
-
 				Console.WriteLine($"{DateTime.Now}: {problemName}: computing features of {states.Count} states");
 				var watch = System.Diagnostics.Stopwatch.StartNew();
 				var features = new double[states.Count][];
 				var ff = new double[states.Count];
 				for (int i = 0; i < states.Count; i++)
 				{
-					(features[i], ff[i]) = worker.computeFeatures(states[i].id, labelingFunc);
+					(features[i], ff[i]) = worker.computeFeatures(states[i].id);
 					if ((i + 1) % 1000 == 0)
 						Console.WriteLine($"\t{i + 1} / {states.Count} states, {watch.Elapsed.TotalSeconds / (i + 1) * 1000:F1} ms per state");
 				}
@@ -126,12 +122,17 @@ namespace PADD_WithRegressionModels
 		}
 
 		/// <summary>
-		/// The features generator and the loaded problems (with FF heuristics).
+		/// The features generator and the loaded problems (with object graph templates and FF heuristics).
 		/// </summary>
 		class Worker
 		{
 			readonly Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int> generator;
-			readonly Dictionary<string, (Problem problem, FFHeuristic ff)> problems = new Dictionary<string, (Problem, FFHeuristic)>();
+			readonly Dictionary<string, (Problem problem, ObjectGraphTemplate template, FFHeuristic ff)> problems = new Dictionary<string, (Problem, ObjectGraphTemplate, FFHeuristic)>();
+
+			/// <summary>
+			/// The labeling function depends only on the domain (predicate and type symbols); it is taken from the first problem.
+			/// </summary>
+			Func<Microsoft.Msagl.Drawing.Node, int> labelingFunc;
 
 			public Worker(string generatorPath)
 			{
@@ -142,31 +143,27 @@ namespace PADD_WithRegressionModels
 			/// Reconstructs the state from its ID ([domain]_[problem file]_[state values], as Helper.ReconstructState) and sets it as the
 			/// initial state of the problem.
 			/// </summary>
-			(Problem problem, FFHeuristic ff, IState state) setState(string stateID)
+			(Problem problem, ObjectGraphTemplate template, FFHeuristic ff, IState state) setState(string stateID)
 			{
 				string[] parts = stateID.Split('_');
 				string problemKey = parts[0] + "_" + parts[1];
 				if (!problems.TryGetValue(problemKey, out var p))
 				{
 					var problem = new Problem(Path.Combine(DataPaths.BenchmarksFolder, "benchmarksSAS_ALL_withoutAxioms", parts[0], parts[1]), false);
-					p = (problem, new FFHeuristic(problem));
+					var template = new ObjectGraphTemplate(problem, labelingFunc);
+					labelingFunc ??= template.LabelingFunc;
+					p = (problem, template, new FFHeuristic(problem));
 					problems.Add(problemKey, p);
 				}
 				var state = State.Parse(parts[2]);
 				p.problem.SetInitialState(state);
-				return (p.problem, p.ff, state);
+				return (p.problem, p.template, p.ff, state);
 			}
 
-			public Microsoft.Msagl.Drawing.Graph computeGraph(string stateID)
+			public (double[] features, double ff) computeFeatures(string stateID)
 			{
-				return KnowledgeExtractionGraphs.computeObjectGraph(setState(stateID).problem).toMSAGLGraph();
-			}
-
-			public (double[] features, double ff) computeFeatures(string stateID, Func<Microsoft.Msagl.Drawing.Node, int> labelingFunc)
-			{
-				var (problem, ff, state) = setState(stateID);
-				var graph = IntLabeledGraph.createFromMSAGLGraph(KnowledgeExtractionGraphs.computeObjectGraph(problem).toMSAGLGraph(), labelingFunc);
-				return (generator.getFeatures(graph), ff.GetValue(state));
+				var (problem, template, ff, state) = setState(stateID);
+				return (generator.getFeatures(template.BuildGraph(state)), ff.GetValue(state));
 			}
 		}
 	}

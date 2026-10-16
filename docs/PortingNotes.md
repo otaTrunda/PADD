@@ -106,6 +106,19 @@ supplementary materials.
 
 ### Performance note
 
-Building the object graph of a state (`KnowledgeExtractionGraphs.computeObjectGraph`) takes about 70 ms per state: it
-writes the state as a temporary PDDL file and parses it with the PDDL parser. This is in the hot path of the feature
-extraction (`SimpleFFRegressionModelHeuristic`).
+The original code built the object graph of a state (`KnowledgeExtractionGraphs.computeObjectGraph`) by writing the
+state as a temporary PDDL file and parsing it, about 70 ms per state, for every heuristic evaluation (twice: also for the
+predecessor, whose features were not used). The thesis (section 4.5.1) says the graph data was stored with each state in
+the open list; that code is not in the supplementary materials.
+
+It is replaced by `ObjectGraphTemplate` (PADD_Support/KnowledgeExtraction): the part of the graph that is the same for
+all states is built once per problem (by the original `PredicateConstantGraph` code), and only the facts of the SAS
+variables are added per state (about 0.02 ms). `SimpleFFRegressionModelHeuristic` stores the features and the value in
+the states when they are `StateWithFeatures` (a derived SAS state; successors are created by `Clone`, so a search started
+from one generates only those): call `StateWithFeatures.SetAsInitialState(problem)` before creating the search (both
+`runPlanner` methods do). Counting the subgraphs is now nearly the whole cost of an evaluation.
+
+The graphs, features, heuristic values and searches are the same as with the original code: PADD_Support.Tests and
+PADD_WithRegressionModels.Tests compare them with a copy of the original code (`ReferenceObjectGraph`, in the tests only).
+One difference: when collecting samples (`storeStates`), a state evaluated again (A* found a cheaper path to it) is not
+stored as a sample a second time.

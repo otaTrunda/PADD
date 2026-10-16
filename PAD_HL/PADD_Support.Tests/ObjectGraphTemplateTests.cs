@@ -15,8 +15,8 @@ using SASProblem = PAD.Planner.SAS.Problem;
 namespace PADD_Support.Tests
 {
 	/// <summary>
-	/// Checks that <see cref="ObjectGraphTemplate"/> builds the same object graphs (and so the same features) as the original
-	/// <see cref="KnowledgeExtractionGraphs.computeObjectGraph"/>, on states sampled by random walks.
+	/// Checks that <see cref="ObjectGraphTemplate"/> builds the same object graphs (and so the same features) as the original thesis code
+	/// (<see cref="ReferenceObjectGraph.computeObjectGraph"/>), on states sampled by random walks.
 	/// </summary>
 	[TestClass]
 	public class ObjectGraphTemplateTests
@@ -63,7 +63,7 @@ namespace PADD_Support.Tests
 			problem.SetInitialState(state);
 			try
 			{
-				return IntLabeledGraph.createFromMSAGLGraph(KnowledgeExtractionGraphs.computeObjectGraph(problem).toMSAGLGraph(), labelingFunc);
+				return IntLabeledGraph.createFromMSAGLGraph(ReferenceObjectGraph.computeObjectGraph(problem).toMSAGLGraph(), labelingFunc);
 			}
 			finally
 			{
@@ -104,7 +104,7 @@ namespace PADD_Support.Tests
 			var problem = loadProblem(domain, problemFile);
 			var states = sampleStates(problem, statesPerProblem, seed: 12345);
 
-			var labelingFunc = UtilsMethods.getLabelingFunction(KnowledgeExtractionGraphs.computeObjectGraph(problem).toMSAGLGraph()).labelingFunc;
+			var labelingFunc = UtilsMethods.getLabelingFunction(ReferenceObjectGraph.computeObjectGraph(problem).toMSAGLGraph()).labelingFunc;
 			var template = new ObjectGraphTemplate(problem);
 
 			var watchOriginal = new Stopwatch();
@@ -156,7 +156,7 @@ namespace PADD_Support.Tests
 			foreach (var file in Directory.EnumerateFiles(Path.Combine(DataPaths.BenchmarksFolder, "benchmarksSAS_ALL_withoutAxioms", domain), "*.sas").OrderBy(f => f))
 			{
 				var problem = loadProblem(domain, Path.GetFileName(file));
-				var labelingFunc = UtilsMethods.getLabelingFunction(KnowledgeExtractionGraphs.computeObjectGraph(problem).toMSAGLGraph()).labelingFunc;
+				var labelingFunc = UtilsMethods.getLabelingFunction(ReferenceObjectGraph.computeObjectGraph(problem).toMSAGLGraph()).labelingFunc;
 				var template = new ObjectGraphTemplate(problem);
 				var states = sampleStates(problem, 10, seed: 777);
 				foreach (var state in states)
@@ -167,6 +167,35 @@ namespace PADD_Support.Tests
 					CollectionAssert.AreEqual(structureSignature(original), structureSignature(fromTemplate), $"structure, {file}, state {state}");
 				}
 				Console.WriteLine($"{Path.GetFileName(file)}: {states.Count} states, graph of {template.BuildGraph(states[0]).VertexCount} vertices, equal");
+			}
+		}
+
+		/// <summary>
+		/// Nodes (ID, label, color, shape) and edges (source, target, label, color) of an MSAGL graph, sorted.
+		/// </summary>
+		static (List<string> nodes, List<string> edges) msaglSignature(Microsoft.Msagl.Drawing.Graph graph)
+		{
+			var nodes = graph.Nodes.Select(n => $"{n.Id}|{n.LabelText}|{n.Attr.FillColor}|{n.Attr.Shape}").OrderBy(x => x, StringComparer.Ordinal).ToList();
+			var edges = graph.Edges.Select(e => $"{e.Source}|{e.Target}|{e.LabelText}|{e.Attr.Color}").OrderBy(x => x, StringComparer.Ordinal).ToList();
+			return (nodes, edges);
+		}
+
+		[TestMethod]
+		[DataRow("zenotravel", "pfile3.sas")]
+		[DataRow("blocks", "probBLOCKS-6-0.sas")]
+		public void SameMSAGLGraphsAsOriginal(string domain, string problemFile)
+		{
+			var problem = loadProblem(domain, problemFile);
+			var template = new ObjectGraphTemplate(problem);
+			foreach (var state in sampleStates(problem, 20, seed: 99))
+			{
+				var initialState = problem.GetInitialState();
+				problem.SetInitialState(state);
+				var expected = msaglSignature(ReferenceObjectGraph.computeObjectGraph(problem).toMSAGLGraph());
+				problem.SetInitialState(initialState);
+				var actual = msaglSignature(template.BuildMSAGLGraph(state));
+				CollectionAssert.AreEqual(expected.nodes, actual.nodes, $"nodes, state {state}");
+				CollectionAssert.AreEqual(expected.edges, actual.edges, $"edges, state {state}");
 			}
 		}
 

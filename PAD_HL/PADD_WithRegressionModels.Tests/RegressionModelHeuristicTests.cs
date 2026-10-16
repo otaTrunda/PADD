@@ -8,6 +8,7 @@ using GraphUtils.GraphFeatureGeneration;
 using GraphUtils.Graphs;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using PAD.Planner;
+using PAD.Planner.Heuristics;
 using PAD.Planner.Search;
 using PADD_Support;
 using PADD_Support.KnowledgeExtraction;
@@ -18,11 +19,13 @@ using SASProblem = PAD.Planner.SAS.Problem;
 namespace PADD_WithRegressionModels.Tests
 {
 	/// <summary>
-	/// Checks that <see cref="CachedFFRegressionModelHeuristic"/> gives the same values and the same searches as <see cref="SimpleFFRegressionModelHeuristic"/>.
+	/// Checks that <see cref="SimpleFFRegressionModelHeuristic"/> gives the same values as the original thesis implementation (features of
+	/// the object graph built by <see cref="PADD_Support.Tests.ReferenceObjectGraph"/>, FF heuristic, model), and that storing the values in
+	/// <see cref="StateWithFeatures"/> doesn't change the search.
 	/// Uses a features generator trained here and a fixed linear model (instead of a trained network) in place of the model file.
 	/// </summary>
 	[TestClass]
-	public class CachedHeuristicTests
+	public class RegressionModelHeuristicTests
 	{
 		/// <summary>
 		/// Linear model with fixed weights: 1 for the last input (the FF heuristic, if used as a feature), small weights for the other inputs,
@@ -110,6 +113,24 @@ namespace PADD_WithRegressionModels.Tests
 			return path;
 		}
 
+		/// <summary>
+		/// The value as computed by the original implementation: features of the object graph built through a PDDL file, the FF heuristic
+		/// as the last feature, then the model (with no normalizer and no target transformation, as for ONNX models).
+		/// </summary>
+		static double originalValue(SASProblem problem, IState state, Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int> generator,
+			Func<Microsoft.Msagl.Drawing.Node, int> labelingFunc, FFHeuristic ff, bool useFF)
+		{
+			var initialState = problem.GetInitialState();
+			problem.SetInitialState(state);
+			var graph = IntLabeledGraph.createFromMSAGLGraph(PADD_Support.Tests.ReferenceObjectGraph.computeObjectGraph(problem).toMSAGLGraph(), labelingFunc);
+			problem.SetInitialState(initialState);
+
+			var features = generator.getFeatures(graph).Select(f => (float)f).ToArray();
+			if (useFF)
+				features = features.Append((float)ff.GetValue(state)).ToArray();
+			return (float)new FixedLinearModel().Evaluate(features.Select(f => (double)f).ToArray()).Single();
+		}
+
 		[TestMethod]
 		[DataRow("zenotravel", "pfile1.sas", true)]
 		[DataRow("zenotravel", "pfile3.sas", true)]
@@ -120,25 +141,28 @@ namespace PADD_WithRegressionModels.Tests
 		{
 			var problem = loadProblem(domain, problemFile);
 			string generatorPath = trainGenerator(problem, 3);
-			var original = new SimpleFFRegressionModelHeuristic(generatorPath, fakeModelPath, problem, useFF, TargetTransformationType.none);
-			var cached = new CachedFFRegressionModelHeuristic(generatorPath, fakeModelPath, problem, useFF, TargetTransformationType.none);
+			var generator = Subgraphs_FeaturesGenerator<IntLabeledGraph, GraphNode, int>.load(generatorPath);
+			// the original heuristic took the labeling function from the object graph of the initial state
+			var labelingFunc = UtilsMethods.getLabelingFunction(PADD_Support.Tests.ReferenceObjectGraph.computeObjectGraph(problem).toMSAGLGraph()).labelingFunc;
+			var ff = new FFHeuristic(problem);
+			var heuristic = new SimpleFFRegressionModelHeuristic(generatorPath, fakeModelPath, problem, useFF, TargetTransformationType.none);
 
 			var states = sampleStates(problem, 100, seed: 2);
 			var watchOriginal = new Stopwatch();
-			var watchCached = new Stopwatch();
+			var watchNew = new Stopwatch();
 			foreach (var (state, predecessor, op) in states)
 			{
 				watchOriginal.Start();
-				double expected = original.GetValue(state, predecessor, op);
+				double expected = originalValue(problem, state, generator, labelingFunc, ff, useFF);
 				watchOriginal.Stop();
 
 				// plain state (nothing stored) and StateWithFeatures (evaluated, then taken from the state)
-				watchCached.Start();
-				double actualPlain = cached.GetValue(state, predecessor, op);
-				watchCached.Stop();
+				watchNew.Start();
+				double actualPlain = heuristic.GetValue(state, predecessor, op);
+				watchNew.Stop();
 				var withFeatures = new StateWithFeatures((PAD.Planner.SAS.IState)state);
-				double actualFirst = cached.GetValue(withFeatures, predecessor, op);
-				double actualSecond = cached.GetValue(withFeatures, predecessor, op);
+				double actualFirst = heuristic.GetValue(withFeatures, predecessor, op);
+				double actualSecond = heuristic.GetValue(withFeatures, predecessor, op);
 
 				Assert.AreEqual(expected, actualPlain, $"state {state}");
 				Assert.AreEqual(expected, actualFirst, $"state {state}");
@@ -147,39 +171,39 @@ namespace PADD_WithRegressionModels.Tests
 				Assert.IsNotNull(withFeatures.Features);
 			}
 			Console.WriteLine($"{domain}/{problemFile}, FF as feature: {useFF}: {states.Count} states equal; original {watchOriginal.Elapsed.TotalMilliseconds / states.Count:F2} ms, " +
-				$"cached {watchCached.Elapsed.TotalMilliseconds / states.Count:F2} ms per evaluation");
+				$"new {watchNew.Elapsed.TotalMilliseconds / states.Count:F2} ms per evaluation");
 		}
 
 		[TestMethod]
 		[DataRow("zenotravel", "pfile3.sas")]
 		[DataRow("blocks", "probBLOCKS-6-0.sas")]
-		public void SameSearchAsOriginal(string domain, string problemFile)
+		public void SameSearchWithStoredValues(string domain, string problemFile)
 		{
 			const long memoryLimit = 2000;
 			string generatorPath = trainGenerator(loadProblem(domain, problemFile), 3);
 
-			var problemOriginal = loadProblem(domain, problemFile);
-			var searchOriginal = new AStarSearch(problemOriginal, new SimpleFFRegressionModelHeuristic(generatorPath, fakeModelPath, problemOriginal, true, TargetTransformationType.none),
-				null, false, TimeSpan.FromMinutes(30), memoryLimit);
-			searchOriginal.Start();
-			var resultsOriginal = searchOriginal.GetSearchResults();
+			SearchResults search(bool storeInStates)
+			{
+				var problem = loadProblem(domain, problemFile);
+				if (storeInStates)
+					StateWithFeatures.SetAsInitialState(problem);
+				var astar = new AStarSearch(problem, new SimpleFFRegressionModelHeuristic(generatorPath, fakeModelPath, problem, true, TargetTransformationType.none),
+					null, false, TimeSpan.FromMinutes(30), memoryLimit);
+				astar.Start();
+				return astar.GetSearchResults();
+			}
 
-			var problemCached = loadProblem(domain, problemFile);
-			StateWithFeatures.SetAsInitialState(problemCached);
-			var searchCached = new AStarSearch(problemCached, new CachedFFRegressionModelHeuristic(generatorPath, fakeModelPath, problemCached, true, TargetTransformationType.none),
-				null, false, TimeSpan.FromMinutes(30), memoryLimit);
-			searchCached.Start();
-			var resultsCached = searchCached.GetSearchResults();
+			var plain = search(false);
+			var stored = search(true);
+			Console.WriteLine($"plain states:       {plain.ResultStatus}, closed {plain.ClosedNodes}, open {plain.OpenNodes}, cost {plain.SolutionCost}, time {plain.SearchTime}");
+			Console.WriteLine($"StateWithFeatures:  {stored.ResultStatus}, closed {stored.ClosedNodes}, open {stored.OpenNodes}, cost {stored.SolutionCost}, time {stored.SearchTime}");
 
-			Console.WriteLine($"original: {resultsOriginal.ResultStatus}, closed {resultsOriginal.ClosedNodes}, open {resultsOriginal.OpenNodes}, cost {resultsOriginal.SolutionCost}, time {resultsOriginal.SearchTime}");
-			Console.WriteLine($"cached:   {resultsCached.ResultStatus}, closed {resultsCached.ClosedNodes}, open {resultsCached.OpenNodes}, cost {resultsCached.SolutionCost}, time {resultsCached.SearchTime}");
-
-			Assert.AreEqual(resultsOriginal.ResultStatus, resultsCached.ResultStatus);
-			Assert.AreEqual(resultsOriginal.ClosedNodes, resultsCached.ClosedNodes);
-			Assert.AreEqual(resultsOriginal.OpenNodes, resultsCached.OpenNodes);
-			Assert.AreEqual(resultsOriginal.MaxGValue, resultsCached.MaxGValue);
-			Assert.AreEqual(resultsOriginal.SolutionCost, resultsCached.SolutionCost);
-			Assert.AreEqual(resultsOriginal.SolutionPlan?.GetFullDescription(), resultsCached.SolutionPlan?.GetFullDescription());
+			Assert.AreEqual(plain.ResultStatus, stored.ResultStatus);
+			Assert.AreEqual(plain.ClosedNodes, stored.ClosedNodes);
+			Assert.AreEqual(plain.OpenNodes, stored.OpenNodes);
+			Assert.AreEqual(plain.MaxGValue, stored.MaxGValue);
+			Assert.AreEqual(plain.SolutionCost, stored.SolutionCost);
+			Assert.AreEqual(plain.SolutionPlan?.GetFullDescription(), stored.SolutionPlan?.GetFullDescription());
 		}
 	}
 }

@@ -418,6 +418,8 @@ namespace PADD_Support
 		{
 			Problem p = new Problem(problem, false);
 			p.DomainName = Path.GetFileName(Path.GetDirectoryName(problem));
+			// the regression model heuristic stores its results in the states (other heuristics don't mind)
+			StateWithFeatures.SetAsInitialState(p);
 
 			if (useTwoQueues)
 			{
@@ -528,7 +530,7 @@ namespace PADD_Support
 				foreach (var item in problemFiles)
 				{
 					var sasProblem = new Problem(item, false);
-					var initialState = sasProblem.InitialState;
+					var objectGraphTemplate = storeObjectGraphs ? new ObjectGraphTemplate(sasProblem) : null;
 					PADD.StatesDB.StatesEnumerator e = new RandomWalksFromGoalPathStateSpaceEnumerator(sasProblem, solver);
 					DBCreator c = new DBCreator(e);
 					var samples = c.createSamples(item, solver, samplesPerFile, TimeSpan.FromHours(5));
@@ -546,8 +548,7 @@ namespace PADD_Support
 						if (storeObjectGraphs)
 						{
 							IState s = State.Parse(sample.key);
-							sasProblem.SetInitialState(s);
-							var graph = KnowledgeExtractionGraphs.computeObjectGraph(sasProblem).toMSAGLGraph();
+							var graph = objectGraphTemplate.BuildMSAGLGraph(s);
 
 							/*
 							Console.WriteLine(sample.key + "\t" + s.toStringWithMeanings());
@@ -560,7 +561,6 @@ namespace PADD_Support
 							{
 								graph.WriteToStream(stream);
 							}
-							sasProblem.SetInitialState(initialState);
 						}
 						currentID++;
 					}

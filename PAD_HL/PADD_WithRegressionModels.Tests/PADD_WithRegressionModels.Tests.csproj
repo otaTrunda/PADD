@@ -14,6 +14,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- the original thesis code that built the object graphs, the reference for the tests -->
+    <Compile Include="../PADD_Support.Tests/ReferenceObjectGraph.cs" Link="ReferenceObjectGraph.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="../PADD_WithRegressionModels/PADD_WithRegressionModels.csproj" />
   </ItemGroup>
 

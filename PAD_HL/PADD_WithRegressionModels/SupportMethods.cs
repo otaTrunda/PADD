@@ -326,6 +326,8 @@ namespace PADD_WithRegressionModels
 						throw new Exception();
 				}
 
+				// the regression model heuristic stores its results in the states (other heuristics don't mind)
+				StateWithFeatures.SetAsInitialState(d);
 				ast = new AStarSearch(d, h);
 
 				ast.TimeLimitOfSearch = time;
@@ -843,6 +845,7 @@ namespace PADD_WithRegressionModels
 			string statesDir = Path.Combine(domainDirectory, "sampledStates");
 
 			(Func<Microsoft.Msagl.Drawing.Node, int> labelingFunc, int labelSize) labelingData = default;
+			var objectGraphTemplates = new Dictionary<string, ObjectGraphTemplate>();
 
 			string generatorsDir = Path.Combine(domainDirectory, "featuresGen");
 
@@ -883,11 +886,7 @@ namespace PADD_WithRegressionModels
 							var problem = stateAndProblem.problem;
 
 							problem.SetInitialState(state);
-							var graph = KnowledgeExtractionGraphs.computeObjectGraph(problem).toMSAGLGraph();
-							if (labelingData == default)
-								labelingData = UtilsMethods.getLabelingFunction(graph);
-
-							var myGraph = IntLabeledGraph.createFromMSAGLGraph(graph, labelingData.labelingFunc);
+							var myGraph = getObjectGraphTemplate(objectGraphTemplates, problem, ref labelingData).BuildGraph(state);
 
 							List<double[]> features = null;
 
@@ -1222,6 +1221,7 @@ namespace PADD_WithRegressionModels
 			var statesWithProblems = selectedLines.Select(q => Helper.ReconstructState(q.Split("\t").First())).ToList();
 			selectedLines.Clear();
 			(Func<Microsoft.Msagl.Drawing.Node, int> labelingFunc, int labelSize) labelingData = default;
+			var objectGraphTemplates = new Dictionary<string, ObjectGraphTemplate>();
 			Console.WriteLine("Computing graphs at " + DateTime.Now);
 			long completed = 1;
 			foreach (var item in statesWithProblems)
@@ -1231,15 +1231,27 @@ namespace PADD_WithRegressionModels
 				{
 					Console.WriteLine("completed " + completed + " out of " + statesWithProblems.Count + " (" + (completed * 100 / statesWithProblems.Count) + " %) at " + DateTime.Now);
 				}
-				var problem = item.problem;
-				problem.SetInitialState(item.state);
-				var graph = KnowledgeExtractionGraphs.computeObjectGraph(problem).toMSAGLGraph();
-				if (labelingData == default)
-					labelingData = UtilsMethods.getLabelingFunction(graph);
-				res.Add(IntLabeledGraph.createFromMSAGLGraph(graph, labelingData.labelingFunc));
+				res.Add(getObjectGraphTemplate(objectGraphTemplates, item.problem, ref labelingData).BuildGraph(item.state));
 			}
 
 			return res;
+		}
+
+		/// <summary>
+		/// Object graph template of the problem, created once per problem file. As the original code (which took the labeling function from the
+		/// first graph), all templates use the labeling function of the first one, so that all graphs of the domain have the same labels.
+		/// </summary>
+		static ObjectGraphTemplate getObjectGraphTemplate(Dictionary<string, ObjectGraphTemplate> templates, Problem problem,
+			ref (Func<Microsoft.Msagl.Drawing.Node, int> labelingFunc, int labelSize) labelingData)
+		{
+			if (!templates.TryGetValue(problem.GetInputFilePath(), out var template))
+			{
+				template = new ObjectGraphTemplate(problem, labelingData.labelingFunc);
+				if (labelingData == default)
+					labelingData = (template.LabelingFunc, template.LabelSize);
+				templates.Add(problem.GetInputFilePath(), template);
+			}
+			return template;
 		}
 
 		public static void testRegressionModelHeuristic(string sasFilePath, string storedModelPath, string generatorPath, int maxTime, string domain, bool storeSamples)
