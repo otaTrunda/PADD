@@ -1,0 +1,2 @@
+lowerBound	67
+upperBound	104

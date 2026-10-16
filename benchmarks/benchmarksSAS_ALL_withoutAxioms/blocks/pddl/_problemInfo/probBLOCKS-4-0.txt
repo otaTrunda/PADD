@@ -1,0 +1,5 @@
+lowerBound	6
+upperBound	6
+problemName	probBLOCKS-4-0.pddl
+problemID	3966
+domainID	112

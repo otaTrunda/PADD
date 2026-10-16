@@ -1,0 +1,2 @@
+lowerBound	49
+upperBound	74

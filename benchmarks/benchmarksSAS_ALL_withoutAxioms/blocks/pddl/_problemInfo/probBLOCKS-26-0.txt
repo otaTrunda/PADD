@@ -1,0 +1,5 @@
+lowerBound	52
+upperBound	
+problemName	probBLOCKS-26-0
+problemID	4484
+domainID	112

@@ -1,0 +1,5 @@
+lowerBound	68
+upperBound	142
+problemName	probBLOCKS-28-0.pddl
+problemID	3960
+domainID	112

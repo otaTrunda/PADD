@@ -55,7 +55,7 @@ Replaced by the `RegressionModels` abstraction (`IRegressionModel`, `IRegression
 Inference uses ONNX models (`RegressionModels.Onnx.OnnxModel`, ONNX Runtime): any regression model exported to ONNX can be
 used (PyTorch networks, scikit-learn models via skl2onnx, LightGBM/XGBoost via onnxmltools). Training is done in
 Python: `training/train_regression_model.py` (PyTorch) trains on Parquet samples and exports the model (see
-`training/README.md`); the export of the samples (features of the training states) from the thesis code is not done yet. Conventions for the exported models:
+`training/README.md`) on the samples exported by `TrainingSamplesExport` (features of the training states, Parquet). Conventions for the exported models:
 
 - a single input of shape [batch, features] (float or double), the first output of shape [batch, outputs] or [batch];
 - normalization of inputs/outputs is part of the model (e.g. a scikit-learn Pipeline with a scaler), because the
@@ -90,8 +90,11 @@ variable values, so they are only meaningful with the SAS files they were genera
   15 also lack one variable, e.g. the location of person2 in pfile2, which a newer translator removes). The matching files
   were found in `D:\Projects\PADD\benchmarks\benchmarksSAS_ALL - medium\zenotravel` (same problems, older translator
   run) and replaced the zenotravel SAS files in `benchmarks/` (converted to LF).
-- blocks: the supplied SAS files match (the `probBLOCKS-10-0.sas` of the "medium" folder does not). There is training data
-  for problems without SAS files (16-1, 21-0 ... 29-0 except 25 and 28); it can't be used without them.
+- blocks: the supplied SAS files match (the `probBLOCKS-10-0.sas` of the "medium" folder does not). The SAS files of the
+  training problems that were missing (16-1, 21-0 ... 24-0, 26-0, 27-0, 29-0) and the PDDL file of 16-1 were taken from the
+  thesis-time folder `I:\Zalohy\Studium\disertacka\results\newResults\blocks\problemy\blocks_Original`, whose other files
+  are identical to the ones here; all states of the training data are valid for them (number of variables, ranges of
+  values, mutex groups, goal exactly at distance 0). The zenotravel SAS files are identical to that folder's as well.
 
 Checks (all zenotravel and blocks training files): state length = number of variables, all values in range, states with
 value 0 satisfy the goal. Column 2 ("real goal distance") was compared with the exact goal distance (breadth-first search
@@ -99,10 +102,11 @@ over the SAS state space) on zenotravel pfile1-3 and blocks 4-0 ... 6-0: all sta
 the exact distance (e.g. blocks 6-0: 90 % exact, otherwise larger in the examples checked; zenotravel pfile3: 75 % exact,
 otherwise larger in the examples checked). The problems' initial states are not in the data.
 
-### Missing data
+### Plans and problem info
 
 The `plans/` and `pddl/_problemInfo/` folders read by some code (`DBCreator.getPlanLength`, `solveDomain`) are not in the
-supplementary materials.
+supplementary materials; they were taken from the same thesis-time folders (`...\problemy\blocks_Original`,
+`...\zeno\problemy\zenotravel`) for all problems here except blocks 16-0, which has none.
 
 ### Performance note
 

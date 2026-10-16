@@ -1,0 +1,5 @@
+lowerBound	48
+upperBound	58
+problemName	probBLOCKS-16-1.pddl
+problemID	3948
+domainID	112

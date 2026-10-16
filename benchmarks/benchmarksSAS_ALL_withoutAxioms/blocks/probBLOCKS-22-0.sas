@@ -1,0 +1,11092 @@
+begin_version
+3
+end_version
+begin_metric
+0
+end_metric
+45
+begin_variable
+var0
+-1
+23
+Atom holding(j)
+Atom on(j, a)
+Atom on(j, b)
+Atom on(j, c)
+Atom on(j, d)
+Atom on(j, e)
+Atom on(j, f)
+Atom on(j, g)
+Atom on(j, h)
+Atom on(j, i)
+Atom on(j, k)
+Atom on(j, l)
+Atom on(j, m)
+Atom on(j, n)
+Atom on(j, o)
+Atom on(j, p)
+Atom on(j, q)
+Atom on(j, r)
+Atom on(j, s)
+Atom on(j, t)
+Atom on(j, u)
+Atom on(j, v)
+Atom ontable(j)
+end_variable
+begin_variable
+var1
+-1
+2
+Atom clear(j)
+NegatedAtom clear(j)
+end_variable
+begin_variable
+var2
+-1
+2
+Atom clear(a)
+NegatedAtom clear(a)
+end_variable
+begin_variable
+var3
+-1
+2
+Atom clear(b)
+NegatedAtom clear(b)
+end_variable
+begin_variable
+var4
+-1
+2
+Atom clear(c)
+NegatedAtom clear(c)
+end_variable
+begin_variable
+var5
+-1
+2
+Atom clear(d)
+NegatedAtom clear(d)
+end_variable
+begin_variable
+var6
+-1
+2
+Atom clear(e)
+NegatedAtom clear(e)
+end_variable
+begin_variable
+var7
+-1
+2
+Atom clear(f)
+NegatedAtom clear(f)
+end_variable
+begin_variable
+var8
+-1
+2
+Atom clear(g)
+NegatedAtom clear(g)
+end_variable
+begin_variable
+var9
+-1
+2
+Atom clear(h)
+NegatedAtom clear(h)
+end_variable
+begin_variable
+var10
+-1
+2
+Atom clear(i)
+NegatedAtom clear(i)
+end_variable
+begin_variable
+var11
+-1
+2
+Atom clear(k)
+NegatedAtom clear(k)
+end_variable
+begin_variable
+var12
+-1
+2
+Atom clear(l)
+NegatedAtom clear(l)
+end_variable
+begin_variable
+var13
+-1
+2
+Atom clear(m)
+NegatedAtom clear(m)
+end_variable
+begin_variable
+var14
+-1
+2
+Atom clear(n)
+NegatedAtom clear(n)
+end_variable
+begin_variable
+var15
+-1
+2
+Atom clear(o)
+NegatedAtom clear(o)
+end_variable
+begin_variable
+var16
+-1
+2
+Atom clear(p)
+NegatedAtom clear(p)
+end_variable
+begin_variable
+var17
+-1
+2
+Atom clear(q)
+NegatedAtom clear(q)
+end_variable
+begin_variable
+var18
+-1
+2
+Atom clear(r)
+NegatedAtom clear(r)
+end_variable
+begin_variable
+var19
+-1
+2
+Atom clear(s)
+NegatedAtom clear(s)
+end_variable
+begin_variable
+var20
+-1
+2
+Atom clear(t)
+NegatedAtom clear(t)
+end_variable
+begin_variable
+var21
+-1
+2
+Atom clear(u)
+NegatedAtom clear(u)
+end_variable
+begin_variable
+var22
+-1
+2
+Atom clear(v)
+NegatedAtom clear(v)
+end_variable
+begin_variable
+var23
+-1
+2
+Atom handempty()
+NegatedAtom handempty()
+end_variable
+begin_variable
+var24
+-1
+23
+Atom holding(a)
+Atom on(a, b)
+Atom on(a, c)
+Atom on(a, d)
+Atom on(a, e)
+Atom on(a, f)
+Atom on(a, g)
+Atom on(a, h)
+Atom on(a, i)
+Atom on(a, j)
+Atom on(a, k)
+Atom on(a, l)
+Atom on(a, m)
+Atom on(a, n)
+Atom on(a, o)
+Atom on(a, p)
+Atom on(a, q)
+Atom on(a, r)
+Atom on(a, s)
+Atom on(a, t)
+Atom on(a, u)
+Atom on(a, v)
+Atom ontable(a)
+end_variable
+begin_variable
+var25
+-1
+23
+Atom holding(b)
+Atom on(b, a)
+Atom on(b, c)
+Atom on(b, d)
+Atom on(b, e)
+Atom on(b, f)
+Atom on(b, g)
+Atom on(b, h)
+Atom on(b, i)
+Atom on(b, j)
+Atom on(b, k)
+Atom on(b, l)
+Atom on(b, m)
+Atom on(b, n)
+Atom on(b, o)
+Atom on(b, p)
+Atom on(b, q)
+Atom on(b, r)
+Atom on(b, s)
+Atom on(b, t)
+Atom on(b, u)
+Atom on(b, v)
+Atom ontable(b)
+end_variable
+begin_variable
+var26
+-1
+23
+Atom holding(c)
+Atom on(c, a)
+Atom on(c, b)
+Atom on(c, d)
+Atom on(c, e)
+Atom on(c, f)
+Atom on(c, g)
+Atom on(c, h)
+Atom on(c, i)
+Atom on(c, j)
+Atom on(c, k)
+Atom on(c, l)
+Atom on(c, m)
+Atom on(c, n)
+Atom on(c, o)
+Atom on(c, p)
+Atom on(c, q)
+Atom on(c, r)
+Atom on(c, s)
+Atom on(c, t)
+Atom on(c, u)
+Atom on(c, v)
+Atom ontable(c)
+end_variable
+begin_variable
+var27
+-1
+23
+Atom holding(d)
+Atom on(d, a)
+Atom on(d, b)
+Atom on(d, c)
+Atom on(d, e)
+Atom on(d, f)
+Atom on(d, g)
+Atom on(d, h)
+Atom on(d, i)
+Atom on(d, j)
+Atom on(d, k)
+Atom on(d, l)
+Atom on(d, m)
+Atom on(d, n)
+Atom on(d, o)
+Atom on(d, p)
+Atom on(d, q)
+Atom on(d, r)
+Atom on(d, s)
+Atom on(d, t)
+Atom on(d, u)
+Atom on(d, v)
+Atom ontable(d)
+end_variable
+begin_variable
+var28
+-1
+23
+Atom holding(e)
+Atom on(e, a)
+Atom on(e, b)
+Atom on(e, c)
+Atom on(e, d)
+Atom on(e, f)
+Atom on(e, g)
+Atom on(e, h)
+Atom on(e, i)
+Atom on(e, j)
+Atom on(e, k)
+Atom on(e, l)
+Atom on(e, m)
+Atom on(e, n)
+Atom on(e, o)
+Atom on(e, p)
+Atom on(e, q)
+Atom on(e, r)
+Atom on(e, s)
+Atom on(e, t)
+Atom on(e, u)
+Atom on(e, v)
+Atom ontable(e)
+end_variable
+begin_variable
+var29
+-1
+23
+Atom holding(f)
+Atom on(f, a)
+Atom on(f, b)
+Atom on(f, c)
+Atom on(f, d)
+Atom on(f, e)
+Atom on(f, g)
+Atom on(f, h)
+Atom on(f, i)
+Atom on(f, j)
+Atom on(f, k)
+Atom on(f, l)
+Atom on(f, m)
+Atom on(f, n)
+Atom on(f, o)
+Atom on(f, p)
+Atom on(f, q)
+Atom on(f, r)
+Atom on(f, s)
+Atom on(f, t)
+Atom on(f, u)
+Atom on(f, v)
+Atom ontable(f)
+end_variable
+begin_variable
+var30
+-1
+23
+Atom holding(g)
+Atom on(g, a)
+Atom on(g, b)
+Atom on(g, c)
+Atom on(g, d)
+Atom on(g, e)
+Atom on(g, f)
+Atom on(g, h)
+Atom on(g, i)
+Atom on(g, j)
+Atom on(g, k)
+Atom on(g, l)
+Atom on(g, m)
+Atom on(g, n)
+Atom on(g, o)
+Atom on(g, p)
+Atom on(g, q)
+Atom on(g, r)
+Atom on(g, s)
+Atom on(g, t)
+Atom on(g, u)
+Atom on(g, v)
+Atom ontable(g)
+end_variable
+begin_variable
+var31
+-1
+23
+Atom holding(h)
+Atom on(h, a)
+Atom on(h, b)
+Atom on(h, c)
+Atom on(h, d)
+Atom on(h, e)
+Atom on(h, f)
+Atom on(h, g)
+Atom on(h, i)
+Atom on(h, j)
+Atom on(h, k)
+Atom on(h, l)
+Atom on(h, m)
+Atom on(h, n)
+Atom on(h, o)
+Atom on(h, p)
+Atom on(h, q)
+Atom on(h, r)
+Atom on(h, s)
+Atom on(h, t)
+Atom on(h, u)
+Atom on(h, v)
+Atom ontable(h)
+end_variable
+begin_variable
+var32
+-1
+23
+Atom holding(i)
+Atom on(i, a)
+Atom on(i, b)
+Atom on(i, c)
+Atom on(i, d)
+Atom on(i, e)
+Atom on(i, f)
+Atom on(i, g)
+Atom on(i, h)
+Atom on(i, j)
+Atom on(i, k)
+Atom on(i, l)
+Atom on(i, m)
+Atom on(i, n)
+Atom on(i, o)
+Atom on(i, p)
+Atom on(i, q)
+Atom on(i, r)
+Atom on(i, s)
+Atom on(i, t)
+Atom on(i, u)
+Atom on(i, v)
+Atom ontable(i)
+end_variable
+begin_variable
+var33
+-1
+23
+Atom holding(k)
+Atom on(k, a)
+Atom on(k, b)
+Atom on(k, c)
+Atom on(k, d)
+Atom on(k, e)
+Atom on(k, f)
+Atom on(k, g)
+Atom on(k, h)
+Atom on(k, i)
+Atom on(k, j)
+Atom on(k, l)
+Atom on(k, m)
+Atom on(k, n)
+Atom on(k, o)
+Atom on(k, p)
+Atom on(k, q)
+Atom on(k, r)
+Atom on(k, s)
+Atom on(k, t)
+Atom on(k, u)
+Atom on(k, v)
+Atom ontable(k)
+end_variable
+begin_variable
+var34
+-1
+23
+Atom holding(l)
+Atom on(l, a)
+Atom on(l, b)
+Atom on(l, c)
+Atom on(l, d)
+Atom on(l, e)
+Atom on(l, f)
+Atom on(l, g)
+Atom on(l, h)
+Atom on(l, i)
+Atom on(l, j)
+Atom on(l, k)
+Atom on(l, m)
+Atom on(l, n)
+Atom on(l, o)
+Atom on(l, p)
+Atom on(l, q)
+Atom on(l, r)
+Atom on(l, s)
+Atom on(l, t)
+Atom on(l, u)
+Atom on(l, v)
+Atom ontable(l)
+end_variable
+begin_variable
+var35
+-1
+23
+Atom holding(m)
+Atom on(m, a)
+Atom on(m, b)
+Atom on(m, c)
+Atom on(m, d)
+Atom on(m, e)
+Atom on(m, f)
+Atom on(m, g)
+Atom on(m, h)
+Atom on(m, i)
+Atom on(m, j)
+Atom on(m, k)
+Atom on(m, l)
+Atom on(m, n)
+Atom on(m, o)
+Atom on(m, p)
+Atom on(m, q)
+Atom on(m, r)
+Atom on(m, s)
+Atom on(m, t)
+Atom on(m, u)
+Atom on(m, v)
+Atom ontable(m)
+end_variable
+begin_variable
+var36
+-1
+23
+Atom holding(n)
+Atom on(n, a)
+Atom on(n, b)
+Atom on(n, c)
+Atom on(n, d)
+Atom on(n, e)
+Atom on(n, f)
+Atom on(n, g)
+Atom on(n, h)
+Atom on(n, i)
+Atom on(n, j)
+Atom on(n, k)
+Atom on(n, l)
+Atom on(n, m)
+Atom on(n, o)
+Atom on(n, p)
+Atom on(n, q)
+Atom on(n, r)
+Atom on(n, s)
+Atom on(n, t)
+Atom on(n, u)
+Atom on(n, v)
+Atom ontable(n)
+end_variable
+begin_variable
+var37
+-1
+23
+Atom holding(o)
+Atom on(o, a)
+Atom on(o, b)
+Atom on(o, c)
+Atom on(o, d)
+Atom on(o, e)
+Atom on(o, f)
+Atom on(o, g)
+Atom on(o, h)
+Atom on(o, i)
+Atom on(o, j)
+Atom on(o, k)
+Atom on(o, l)
+Atom on(o, m)
+Atom on(o, n)
+Atom on(o, p)
+Atom on(o, q)
+Atom on(o, r)
+Atom on(o, s)
+Atom on(o, t)
+Atom on(o, u)
+Atom on(o, v)
+Atom ontable(o)
+end_variable
+begin_variable
+var38
+-1
+23
+Atom holding(p)
+Atom on(p, a)
+Atom on(p, b)
+Atom on(p, c)
+Atom on(p, d)
+Atom on(p, e)
+Atom on(p, f)
+Atom on(p, g)
+Atom on(p, h)
+Atom on(p, i)
+Atom on(p, j)
+Atom on(p, k)
+Atom on(p, l)
+Atom on(p, m)
+Atom on(p, n)
+Atom on(p, o)
+Atom on(p, q)
+Atom on(p, r)
+Atom on(p, s)
+Atom on(p, t)
+Atom on(p, u)
+Atom on(p, v)
+Atom ontable(p)
+end_variable
+begin_variable
+var39
+-1
+23
+Atom holding(q)
+Atom on(q, a)
+Atom on(q, b)
+Atom on(q, c)
+Atom on(q, d)
+Atom on(q, e)
+Atom on(q, f)
+Atom on(q, g)
+Atom on(q, h)
+Atom on(q, i)
+Atom on(q, j)
+Atom on(q, k)
+Atom on(q, l)
+Atom on(q, m)
+Atom on(q, n)
+Atom on(q, o)
+Atom on(q, p)
+Atom on(q, r)
+Atom on(q, s)
+Atom on(q, t)
+Atom on(q, u)
+Atom on(q, v)
+Atom ontable(q)
+end_variable
+begin_variable
+var40
+-1
+23
+Atom holding(r)
+Atom on(r, a)
+Atom on(r, b)
+Atom on(r, c)
+Atom on(r, d)
+Atom on(r, e)
+Atom on(r, f)
+Atom on(r, g)
+Atom on(r, h)
+Atom on(r, i)
+Atom on(r, j)
+Atom on(r, k)
+Atom on(r, l)
+Atom on(r, m)
+Atom on(r, n)
+Atom on(r, o)
+Atom on(r, p)
+Atom on(r, q)
+Atom on(r, s)
+Atom on(r, t)
+Atom on(r, u)
+Atom on(r, v)
+Atom ontable(r)
+end_variable
+begin_variable
+var41
+-1
+23
+Atom holding(s)
+Atom on(s, a)
+Atom on(s, b)
+Atom on(s, c)
+Atom on(s, d)
+Atom on(s, e)
+Atom on(s, f)
+Atom on(s, g)
+Atom on(s, h)
+Atom on(s, i)
+Atom on(s, j)
+Atom on(s, k)
+Atom on(s, l)
+Atom on(s, m)
+Atom on(s, n)
+Atom on(s, o)
+Atom on(s, p)
+Atom on(s, q)
+Atom on(s, r)
+Atom on(s, t)
+Atom on(s, u)
+Atom on(s, v)
+Atom ontable(s)
+end_variable
+begin_variable
+var42
+-1
+23
+Atom holding(t)
+Atom on(t, a)
+Atom on(t, b)
+Atom on(t, c)
+Atom on(t, d)
+Atom on(t, e)
+Atom on(t, f)
+Atom on(t, g)
+Atom on(t, h)
+Atom on(t, i)
+Atom on(t, j)
+Atom on(t, k)
+Atom on(t, l)
+Atom on(t, m)
+Atom on(t, n)
+Atom on(t, o)
+Atom on(t, p)
+Atom on(t, q)
+Atom on(t, r)
+Atom on(t, s)
+Atom on(t, u)
+Atom on(t, v)
+Atom ontable(t)
+end_variable
+begin_variable
+var43
+-1
+23
+Atom holding(u)
+Atom on(u, a)
+Atom on(u, b)
+Atom on(u, c)
+Atom on(u, d)
+Atom on(u, e)
+Atom on(u, f)
+Atom on(u, g)
+Atom on(u, h)
+Atom on(u, i)
+Atom on(u, j)
+Atom on(u, k)
+Atom on(u, l)
+Atom on(u, m)
+Atom on(u, n)
+Atom on(u, o)
+Atom on(u, p)
+Atom on(u, q)
+Atom on(u, r)
+Atom on(u, s)
+Atom on(u, t)
+Atom on(u, v)
+Atom ontable(u)
+end_variable
+begin_variable
+var44
+-1
+23
+Atom holding(v)
+Atom on(v, a)
+Atom on(v, b)
+Atom on(v, c)
+Atom on(v, d)
+Atom on(v, e)
+Atom on(v, f)
+Atom on(v, g)
+Atom on(v, h)
+Atom on(v, i)
+Atom on(v, j)
+Atom on(v, k)
+Atom on(v, l)
+Atom on(v, m)
+Atom on(v, n)
+Atom on(v, o)
+Atom on(v, p)
+Atom on(v, q)
+Atom on(v, r)
+Atom on(v, s)
+Atom on(v, t)
+Atom on(v, u)
+Atom ontable(v)
+end_variable
+23
+begin_mutex_group
+23
+2 0
+24 0
+25 1
+26 1
+27 1
+28 1
+29 1
+30 1
+31 1
+32 1
+0 1
+33 1
+34 1
+35 1
+36 1
+37 1
+38 1
+39 1
+40 1
+41 1
+42 1
+43 1
+44 1
+end_mutex_group
+begin_mutex_group
+23
+3 0
+24 1
+25 0
+26 2
+27 2
+28 2
+29 2
+30 2
+31 2
+32 2
+0 2
+33 2
+34 2
+35 2
+36 2
+37 2
+38 2
+39 2
+40 2
+41 2
+42 2
+43 2
+44 2
+end_mutex_group
+begin_mutex_group
+23
+4 0
+24 2
+25 2
+26 0
+27 3
+28 3
+29 3
+30 3
+31 3
+32 3
+0 3
+33 3
+34 3
+35 3
+36 3
+37 3
+38 3
+39 3
+40 3
+41 3
+42 3
+43 3
+44 3
+end_mutex_group
+begin_mutex_group
+23
+5 0
+24 3
+25 3
+26 3
+27 0
+28 4
+29 4
+30 4
+31 4
+32 4
+0 4
+33 4
+34 4
+35 4
+36 4
+37 4
+38 4
+39 4
+40 4
+41 4
+42 4
+43 4
+44 4
+end_mutex_group
+begin_mutex_group
+23
+6 0
+24 4
+25 4
+26 4
+27 4
+28 0
+29 5
+30 5
+31 5
+32 5
+0 5
+33 5
+34 5
+35 5
+36 5
+37 5
+38 5
+39 5
+40 5
+41 5
+42 5
+43 5
+44 5
+end_mutex_group
+begin_mutex_group
+23
+7 0
+24 5
+25 5
+26 5
+27 5
+28 5
+29 0
+30 6
+31 6
+32 6
+0 6
+33 6
+34 6
+35 6
+36 6
+37 6
+38 6
+39 6
+40 6
+41 6
+42 6
+43 6
+44 6
+end_mutex_group
+begin_mutex_group
+23
+8 0
+24 6
+25 6
+26 6
+27 6
+28 6
+29 6
+30 0
+31 7
+32 7
+0 7
+33 7
+34 7
+35 7
+36 7
+37 7
+38 7
+39 7
+40 7
+41 7
+42 7
+43 7
+44 7
+end_mutex_group
+begin_mutex_group
+23
+9 0
+24 7
+25 7
+26 7
+27 7
+28 7
+29 7
+30 7
+31 0
+32 8
+0 8
+33 8
+34 8
+35 8
+36 8
+37 8
+38 8
+39 8
+40 8
+41 8
+42 8
+43 8
+44 8
+end_mutex_group
+begin_mutex_group
+23
+10 0
+24 8
+25 8
+26 8
+27 8
+28 8
+29 8
+30 8
+31 8
+32 0
+0 9
+33 9
+34 9
+35 9
+36 9
+37 9
+38 9
+39 9
+40 9
+41 9
+42 9
+43 9
+44 9
+end_mutex_group
+begin_mutex_group
+23
+1 0
+24 9
+25 9
+26 9
+27 9
+28 9
+29 9
+30 9
+31 9
+32 9
+0 0
+33 10
+34 10
+35 10
+36 10
+37 10
+38 10
+39 10
+40 10
+41 10
+42 10
+43 10
+44 10
+end_mutex_group
+begin_mutex_group
+23
+11 0
+24 10
+25 10
+26 10
+27 10
+28 10
+29 10
+30 10
+31 10
+32 10
+0 10
+33 0
+34 11
+35 11
+36 11
+37 11
+38 11
+39 11
+40 11
+41 11
+42 11
+43 11
+44 11
+end_mutex_group
+begin_mutex_group
+23
+12 0
+24 11
+25 11
+26 11
+27 11
+28 11
+29 11
+30 11
+31 11
+32 11
+0 11
+33 11
+34 0
+35 12
+36 12
+37 12
+38 12
+39 12
+40 12
+41 12
+42 12
+43 12
+44 12
+end_mutex_group
+begin_mutex_group
+23
+13 0
+24 12
+25 12
+26 12
+27 12
+28 12
+29 12
+30 12
+31 12
+32 12
+0 12
+33 12
+34 12
+35 0
+36 13
+37 13
+38 13
+39 13
+40 13
+41 13
+42 13
+43 13
+44 13
+end_mutex_group
+begin_mutex_group
+23
+14 0
+24 13
+25 13
+26 13
+27 13
+28 13
+29 13
+30 13
+31 13
+32 13
+0 13
+33 13
+34 13
+35 13
+36 0
+37 14
+38 14
+39 14
+40 14
+41 14
+42 14
+43 14
+44 14
+end_mutex_group
+begin_mutex_group
+23
+15 0
+24 14
+25 14
+26 14
+27 14
+28 14
+29 14
+30 14
+31 14
+32 14
+0 14
+33 14
+34 14
+35 14
+36 14
+37 0
+38 15
+39 15
+40 15
+41 15
+42 15
+43 15
+44 15
+end_mutex_group
+begin_mutex_group
+23
+16 0
+24 15
+25 15
+26 15
+27 15
+28 15
+29 15
+30 15
+31 15
+32 15
+0 15
+33 15
+34 15
+35 15
+36 15
+37 15
+38 0
+39 16
+40 16
+41 16
+42 16
+43 16
+44 16
+end_mutex_group
+begin_mutex_group
+23
+17 0
+24 16
+25 16
+26 16
+27 16
+28 16
+29 16
+30 16
+31 16
+32 16
+0 16
+33 16
+34 16
+35 16
+36 16
+37 16
+38 16
+39 0
+40 17
+41 17
+42 17
+43 17
+44 17
+end_mutex_group
+begin_mutex_group
+23
+18 0
+24 17
+25 17
+26 17
+27 17
+28 17
+29 17
+30 17
+31 17
+32 17
+0 17
+33 17
+34 17
+35 17
+36 17
+37 17
+38 17
+39 17
+40 0
+41 18
+42 18
+43 18
+44 18
+end_mutex_group
+begin_mutex_group
+23
+19 0
+24 18
+25 18
+26 18
+27 18
+28 18
+29 18
+30 18
+31 18
+32 18
+0 18
+33 18
+34 18
+35 18
+36 18
+37 18
+38 18
+39 18
+40 18
+41 0
+42 19
+43 19
+44 19
+end_mutex_group
+begin_mutex_group
+23
+20 0
+24 19
+25 19
+26 19
+27 19
+28 19
+29 19
+30 19
+31 19
+32 19
+0 19
+33 19
+34 19
+35 19
+36 19
+37 19
+38 19
+39 19
+40 19
+41 19
+42 0
+43 20
+44 20
+end_mutex_group
+begin_mutex_group
+23
+21 0
+24 20
+25 20
+26 20
+27 20
+28 20
+29 20
+30 20
+31 20
+32 20
+0 20
+33 20
+34 20
+35 20
+36 20
+37 20
+38 20
+39 20
+40 20
+41 20
+42 20
+43 0
+44 21
+end_mutex_group
+begin_mutex_group
+23
+22 0
+24 21
+25 21
+26 21
+27 21
+28 21
+29 21
+30 21
+31 21
+32 21
+0 21
+33 21
+34 21
+35 21
+36 21
+37 21
+38 21
+39 21
+40 21
+41 21
+42 21
+43 21
+44 0
+end_mutex_group
+begin_mutex_group
+23
+23 0
+24 0
+25 0
+26 0
+27 0
+28 0
+29 0
+30 0
+31 0
+32 0
+0 0
+33 0
+34 0
+35 0
+36 0
+37 0
+38 0
+39 0
+40 0
+41 0
+42 0
+43 0
+44 0
+end_mutex_group
+begin_state
+11
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+0
+1
+0
+1
+1
+1
+1
+0
+0
+0
+19
+9
+16
+2
+22
+5
+3
+22
+1
+14
+7
+18
+8
+6
+22
+17
+22
+4
+11
+9
+13
+end_state
+begin_goal
+21
+24 11
+25 3
+26 10
+27 5
+28 3
+29 5
+30 18
+31 14
+32 13
+33 1
+34 17
+35 16
+36 15
+37 13
+38 20
+39 7
+40 19
+41 9
+42 21
+43 2
+44 10
+end_goal
+968
+begin_operator
+pick-up a
+0
+3
+0 2 0 1
+0 23 0 1
+0 24 22 0
+1
+end_operator
+begin_operator
+pick-up b
+0
+3
+0 3 0 1
+0 23 0 1
+0 25 22 0
+1
+end_operator
+begin_operator
+pick-up c
+0
+3
+0 4 0 1
+0 23 0 1
+0 26 22 0
+1
+end_operator
+begin_operator
+pick-up d
+0
+3
+0 5 0 1
+0 23 0 1
+0 27 22 0
+1
+end_operator
+begin_operator
+pick-up e
+0
+3
+0 6 0 1
+0 23 0 1
+0 28 22 0
+1
+end_operator
+begin_operator
+pick-up f
+0
+3
+0 7 0 1
+0 23 0 1
+0 29 22 0
+1
+end_operator
+begin_operator
+pick-up g
+0
+3
+0 8 0 1
+0 23 0 1
+0 30 22 0
+1
+end_operator
+begin_operator
+pick-up h
+0
+3
+0 9 0 1
+0 23 0 1
+0 31 22 0
+1
+end_operator
+begin_operator
+pick-up i
+0
+3
+0 10 0 1
+0 23 0 1
+0 32 22 0
+1
+end_operator
+begin_operator
+pick-up j
+0
+3
+0 1 0 1
+0 23 0 1
+0 0 22 0
+1
+end_operator
+begin_operator
+pick-up k
+0
+3
+0 11 0 1
+0 23 0 1
+0 33 22 0
+1
+end_operator
+begin_operator
+pick-up l
+0
+3
+0 12 0 1
+0 23 0 1
+0 34 22 0
+1
+end_operator
+begin_operator
+pick-up m
+0
+3
+0 13 0 1
+0 23 0 1
+0 35 22 0
+1
+end_operator
+begin_operator
+pick-up n
+0
+3
+0 14 0 1
+0 23 0 1
+0 36 22 0
+1
+end_operator
+begin_operator
+pick-up o
+0
+3
+0 15 0 1
+0 23 0 1
+0 37 22 0
+1
+end_operator
+begin_operator
+pick-up p
+0
+3
+0 16 0 1
+0 23 0 1
+0 38 22 0
+1
+end_operator
+begin_operator
+pick-up q
+0
+3
+0 17 0 1
+0 23 0 1
+0 39 22 0
+1
+end_operator
+begin_operator
+pick-up r
+0
+3
+0 18 0 1
+0 23 0 1
+0 40 22 0
+1
+end_operator
+begin_operator
+pick-up s
+0
+3
+0 19 0 1
+0 23 0 1
+0 41 22 0
+1
+end_operator
+begin_operator
+pick-up t
+0
+3
+0 20 0 1
+0 23 0 1
+0 42 22 0
+1
+end_operator
+begin_operator
+pick-up u
+0
+3
+0 21 0 1
+0 23 0 1
+0 43 22 0
+1
+end_operator
+begin_operator
+pick-up v
+0
+3
+0 22 0 1
+0 23 0 1
+0 44 22 0
+1
+end_operator
+begin_operator
+put-down a
+0
+3
+0 2 -1 0
+0 23 -1 0
+0 24 0 22
+1
+end_operator
+begin_operator
+put-down b
+0
+3
+0 3 -1 0
+0 23 -1 0
+0 25 0 22
+1
+end_operator
+begin_operator
+put-down c
+0
+3
+0 4 -1 0
+0 23 -1 0
+0 26 0 22
+1
+end_operator
+begin_operator
+put-down d
+0
+3
+0 5 -1 0
+0 23 -1 0
+0 27 0 22
+1
+end_operator
+begin_operator
+put-down e
+0
+3
+0 6 -1 0
+0 23 -1 0
+0 28 0 22
+1
+end_operator
+begin_operator
+put-down f
+0
+3
+0 7 -1 0
+0 23 -1 0
+0 29 0 22
+1
+end_operator
+begin_operator
+put-down g
+0
+3
+0 8 -1 0
+0 23 -1 0
+0 30 0 22
+1
+end_operator
+begin_operator
+put-down h
+0
+3
+0 9 -1 0
+0 23 -1 0
+0 31 0 22
+1
+end_operator
+begin_operator
+put-down i
+0
+3
+0 10 -1 0
+0 23 -1 0
+0 32 0 22
+1
+end_operator
+begin_operator
+put-down j
+0
+3
+0 1 -1 0
+0 23 -1 0
+0 0 0 22
+1
+end_operator
+begin_operator
+put-down k
+0
+3
+0 11 -1 0
+0 23 -1 0
+0 33 0 22
+1
+end_operator
+begin_operator
+put-down l
+0
+3
+0 12 -1 0
+0 23 -1 0
+0 34 0 22
+1
+end_operator
+begin_operator
+put-down m
+0
+3
+0 13 -1 0
+0 23 -1 0
+0 35 0 22
+1
+end_operator
+begin_operator
+put-down n
+0
+3
+0 14 -1 0
+0 23 -1 0
+0 36 0 22
+1
+end_operator
+begin_operator
+put-down o
+0
+3
+0 15 -1 0
+0 23 -1 0
+0 37 0 22
+1
+end_operator
+begin_operator
+put-down p
+0
+3
+0 16 -1 0
+0 23 -1 0
+0 38 0 22
+1
+end_operator
+begin_operator
+put-down q
+0
+3
+0 17 -1 0
+0 23 -1 0
+0 39 0 22
+1
+end_operator
+begin_operator
+put-down r
+0
+3
+0 18 -1 0
+0 23 -1 0
+0 40 0 22
+1
+end_operator
+begin_operator
+put-down s
+0
+3
+0 19 -1 0
+0 23 -1 0
+0 41 0 22
+1
+end_operator
+begin_operator
+put-down t
+0
+3
+0 20 -1 0
+0 23 -1 0
+0 42 0 22
+1
+end_operator
+begin_operator
+put-down u
+0
+3
+0 21 -1 0
+0 23 -1 0
+0 43 0 22
+1
+end_operator
+begin_operator
+put-down v
+0
+3
+0 22 -1 0
+0 23 -1 0
+0 44 0 22
+1
+end_operator
+begin_operator
+stack a b
+0
+4
+0 2 -1 0
+0 3 0 1
+0 23 -1 0
+0 24 0 1
+1
+end_operator
+begin_operator
+stack a c
+0
+4
+0 2 -1 0
+0 4 0 1
+0 23 -1 0
+0 24 0 2
+1
+end_operator
+begin_operator
+stack a d
+0
+4
+0 2 -1 0
+0 5 0 1
+0 23 -1 0
+0 24 0 3
+1
+end_operator
+begin_operator
+stack a e
+0
+4
+0 2 -1 0
+0 6 0 1
+0 23 -1 0
+0 24 0 4
+1
+end_operator
+begin_operator
+stack a f
+0
+4
+0 2 -1 0
+0 7 0 1
+0 23 -1 0
+0 24 0 5
+1
+end_operator
+begin_operator
+stack a g
+0
+4
+0 2 -1 0
+0 8 0 1
+0 23 -1 0
+0 24 0 6
+1
+end_operator
+begin_operator
+stack a h
+0
+4
+0 2 -1 0
+0 9 0 1
+0 23 -1 0
+0 24 0 7
+1
+end_operator
+begin_operator
+stack a i
+0
+4
+0 2 -1 0
+0 10 0 1
+0 23 -1 0
+0 24 0 8
+1
+end_operator
+begin_operator
+stack a j
+0
+4
+0 2 -1 0
+0 1 0 1
+0 23 -1 0
+0 24 0 9
+1
+end_operator
+begin_operator
+stack a k
+0
+4
+0 2 -1 0
+0 11 0 1
+0 23 -1 0
+0 24 0 10
+1
+end_operator
+begin_operator
+stack a l
+0
+4
+0 2 -1 0
+0 12 0 1
+0 23 -1 0
+0 24 0 11
+1
+end_operator
+begin_operator
+stack a m
+0
+4
+0 2 -1 0
+0 13 0 1
+0 23 -1 0
+0 24 0 12
+1
+end_operator
+begin_operator
+stack a n
+0
+4
+0 2 -1 0
+0 14 0 1
+0 23 -1 0
+0 24 0 13
+1
+end_operator
+begin_operator
+stack a o
+0
+4
+0 2 -1 0
+0 15 0 1
+0 23 -1 0
+0 24 0 14
+1
+end_operator
+begin_operator
+stack a p
+0
+4
+0 2 -1 0
+0 16 0 1
+0 23 -1 0
+0 24 0 15
+1
+end_operator
+begin_operator
+stack a q
+0
+4
+0 2 -1 0
+0 17 0 1
+0 23 -1 0
+0 24 0 16
+1
+end_operator
+begin_operator
+stack a r
+0
+4
+0 2 -1 0
+0 18 0 1
+0 23 -1 0
+0 24 0 17
+1
+end_operator
+begin_operator
+stack a s
+0
+4
+0 2 -1 0
+0 19 0 1
+0 23 -1 0
+0 24 0 18
+1
+end_operator
+begin_operator
+stack a t
+0
+4
+0 2 -1 0
+0 20 0 1
+0 23 -1 0
+0 24 0 19
+1
+end_operator
+begin_operator
+stack a u
+0
+4
+0 2 -1 0
+0 21 0 1
+0 23 -1 0
+0 24 0 20
+1
+end_operator
+begin_operator
+stack a v
+0
+4
+0 2 -1 0
+0 22 0 1
+0 23 -1 0
+0 24 0 21
+1
+end_operator
+begin_operator
+stack b a
+0
+4
+0 2 0 1
+0 3 -1 0
+0 23 -1 0
+0 25 0 1
+1
+end_operator
+begin_operator
+stack b c
+0
+4
+0 3 -1 0
+0 4 0 1
+0 23 -1 0
+0 25 0 2
+1
+end_operator
+begin_operator
+stack b d
+0
+4
+0 3 -1 0
+0 5 0 1
+0 23 -1 0
+0 25 0 3
+1
+end_operator
+begin_operator
+stack b e
+0
+4
+0 3 -1 0
+0 6 0 1
+0 23 -1 0
+0 25 0 4
+1
+end_operator
+begin_operator
+stack b f
+0
+4
+0 3 -1 0
+0 7 0 1
+0 23 -1 0
+0 25 0 5
+1
+end_operator
+begin_operator
+stack b g
+0
+4
+0 3 -1 0
+0 8 0 1
+0 23 -1 0
+0 25 0 6
+1
+end_operator
+begin_operator
+stack b h
+0
+4
+0 3 -1 0
+0 9 0 1
+0 23 -1 0
+0 25 0 7
+1
+end_operator
+begin_operator
+stack b i
+0
+4
+0 3 -1 0
+0 10 0 1
+0 23 -1 0
+0 25 0 8
+1
+end_operator
+begin_operator
+stack b j
+0
+4
+0 3 -1 0
+0 1 0 1
+0 23 -1 0
+0 25 0 9
+1
+end_operator
+begin_operator
+stack b k
+0
+4
+0 3 -1 0
+0 11 0 1
+0 23 -1 0
+0 25 0 10
+1
+end_operator
+begin_operator
+stack b l
+0
+4
+0 3 -1 0
+0 12 0 1
+0 23 -1 0
+0 25 0 11
+1
+end_operator
+begin_operator
+stack b m
+0
+4
+0 3 -1 0
+0 13 0 1
+0 23 -1 0
+0 25 0 12
+1
+end_operator
+begin_operator
+stack b n
+0
+4
+0 3 -1 0
+0 14 0 1
+0 23 -1 0
+0 25 0 13
+1
+end_operator
+begin_operator
+stack b o
+0
+4
+0 3 -1 0
+0 15 0 1
+0 23 -1 0
+0 25 0 14
+1
+end_operator
+begin_operator
+stack b p
+0
+4
+0 3 -1 0
+0 16 0 1
+0 23 -1 0
+0 25 0 15
+1
+end_operator
+begin_operator
+stack b q
+0
+4
+0 3 -1 0
+0 17 0 1
+0 23 -1 0
+0 25 0 16
+1
+end_operator
+begin_operator
+stack b r
+0
+4
+0 3 -1 0
+0 18 0 1
+0 23 -1 0
+0 25 0 17
+1
+end_operator
+begin_operator
+stack b s
+0
+4
+0 3 -1 0
+0 19 0 1
+0 23 -1 0
+0 25 0 18
+1
+end_operator
+begin_operator
+stack b t
+0
+4
+0 3 -1 0
+0 20 0 1
+0 23 -1 0
+0 25 0 19
+1
+end_operator
+begin_operator
+stack b u
+0
+4
+0 3 -1 0
+0 21 0 1
+0 23 -1 0
+0 25 0 20
+1
+end_operator
+begin_operator
+stack b v
+0
+4
+0 3 -1 0
+0 22 0 1
+0 23 -1 0
+0 25 0 21
+1
+end_operator
+begin_operator
+stack c a
+0
+4
+0 2 0 1
+0 4 -1 0
+0 23 -1 0
+0 26 0 1
+1
+end_operator
+begin_operator
+stack c b
+0
+4
+0 3 0 1
+0 4 -1 0
+0 23 -1 0
+0 26 0 2
+1
+end_operator
+begin_operator
+stack c d
+0
+4
+0 4 -1 0
+0 5 0 1
+0 23 -1 0
+0 26 0 3
+1
+end_operator
+begin_operator
+stack c e
+0
+4
+0 4 -1 0
+0 6 0 1
+0 23 -1 0
+0 26 0 4
+1
+end_operator
+begin_operator
+stack c f
+0
+4
+0 4 -1 0
+0 7 0 1
+0 23 -1 0
+0 26 0 5
+1
+end_operator
+begin_operator
+stack c g
+0
+4
+0 4 -1 0
+0 8 0 1
+0 23 -1 0
+0 26 0 6
+1
+end_operator
+begin_operator
+stack c h
+0
+4
+0 4 -1 0
+0 9 0 1
+0 23 -1 0
+0 26 0 7
+1
+end_operator
+begin_operator
+stack c i
+0
+4
+0 4 -1 0
+0 10 0 1
+0 23 -1 0
+0 26 0 8
+1
+end_operator
+begin_operator
+stack c j
+0
+4
+0 4 -1 0
+0 1 0 1
+0 23 -1 0
+0 26 0 9
+1
+end_operator
+begin_operator
+stack c k
+0
+4
+0 4 -1 0
+0 11 0 1
+0 23 -1 0
+0 26 0 10
+1
+end_operator
+begin_operator
+stack c l
+0
+4
+0 4 -1 0
+0 12 0 1
+0 23 -1 0
+0 26 0 11
+1
+end_operator
+begin_operator
+stack c m
+0
+4
+0 4 -1 0
+0 13 0 1
+0 23 -1 0
+0 26 0 12
+1
+end_operator
+begin_operator
+stack c n
+0
+4
+0 4 -1 0
+0 14 0 1
+0 23 -1 0
+0 26 0 13
+1
+end_operator
+begin_operator
+stack c o
+0
+4
+0 4 -1 0
+0 15 0 1
+0 23 -1 0
+0 26 0 14
+1
+end_operator
+begin_operator
+stack c p
+0
+4
+0 4 -1 0
+0 16 0 1
+0 23 -1 0
+0 26 0 15
+1
+end_operator
+begin_operator
+stack c q
+0
+4
+0 4 -1 0
+0 17 0 1
+0 23 -1 0
+0 26 0 16
+1
+end_operator
+begin_operator
+stack c r
+0
+4
+0 4 -1 0
+0 18 0 1
+0 23 -1 0
+0 26 0 17
+1
+end_operator
+begin_operator
+stack c s
+0
+4
+0 4 -1 0
+0 19 0 1
+0 23 -1 0
+0 26 0 18
+1
+end_operator
+begin_operator
+stack c t
+0
+4
+0 4 -1 0
+0 20 0 1
+0 23 -1 0
+0 26 0 19
+1
+end_operator
+begin_operator
+stack c u
+0
+4
+0 4 -1 0
+0 21 0 1
+0 23 -1 0
+0 26 0 20
+1
+end_operator
+begin_operator
+stack c v
+0
+4
+0 4 -1 0
+0 22 0 1
+0 23 -1 0
+0 26 0 21
+1
+end_operator
+begin_operator
+stack d a
+0
+4
+0 2 0 1
+0 5 -1 0
+0 23 -1 0
+0 27 0 1
+1
+end_operator
+begin_operator
+stack d b
+0
+4
+0 3 0 1
+0 5 -1 0
+0 23 -1 0
+0 27 0 2
+1
+end_operator
+begin_operator
+stack d c
+0
+4
+0 4 0 1
+0 5 -1 0
+0 23 -1 0
+0 27 0 3
+1
+end_operator
+begin_operator
+stack d e
+0
+4
+0 5 -1 0
+0 6 0 1
+0 23 -1 0
+0 27 0 4
+1
+end_operator
+begin_operator
+stack d f
+0
+4
+0 5 -1 0
+0 7 0 1
+0 23 -1 0
+0 27 0 5
+1
+end_operator
+begin_operator
+stack d g
+0
+4
+0 5 -1 0
+0 8 0 1
+0 23 -1 0
+0 27 0 6
+1
+end_operator
+begin_operator
+stack d h
+0
+4
+0 5 -1 0
+0 9 0 1
+0 23 -1 0
+0 27 0 7
+1
+end_operator
+begin_operator
+stack d i
+0
+4
+0 5 -1 0
+0 10 0 1
+0 23 -1 0
+0 27 0 8
+1
+end_operator
+begin_operator
+stack d j
+0
+4
+0 5 -1 0
+0 1 0 1
+0 23 -1 0
+0 27 0 9
+1
+end_operator
+begin_operator
+stack d k
+0
+4
+0 5 -1 0
+0 11 0 1
+0 23 -1 0
+0 27 0 10
+1
+end_operator
+begin_operator
+stack d l
+0
+4
+0 5 -1 0
+0 12 0 1
+0 23 -1 0
+0 27 0 11
+1
+end_operator
+begin_operator
+stack d m
+0
+4
+0 5 -1 0
+0 13 0 1
+0 23 -1 0
+0 27 0 12
+1
+end_operator
+begin_operator
+stack d n
+0
+4
+0 5 -1 0
+0 14 0 1
+0 23 -1 0
+0 27 0 13
+1
+end_operator
+begin_operator
+stack d o
+0
+4
+0 5 -1 0
+0 15 0 1
+0 23 -1 0
+0 27 0 14
+1
+end_operator
+begin_operator
+stack d p
+0
+4
+0 5 -1 0
+0 16 0 1
+0 23 -1 0
+0 27 0 15
+1
+end_operator
+begin_operator
+stack d q
+0
+4
+0 5 -1 0
+0 17 0 1
+0 23 -1 0
+0 27 0 16
+1
+end_operator
+begin_operator
+stack d r
+0
+4
+0 5 -1 0
+0 18 0 1
+0 23 -1 0
+0 27 0 17
+1
+end_operator
+begin_operator
+stack d s
+0
+4
+0 5 -1 0
+0 19 0 1
+0 23 -1 0
+0 27 0 18
+1
+end_operator
+begin_operator
+stack d t
+0
+4
+0 5 -1 0
+0 20 0 1
+0 23 -1 0
+0 27 0 19
+1
+end_operator
+begin_operator
+stack d u
+0
+4
+0 5 -1 0
+0 21 0 1
+0 23 -1 0
+0 27 0 20
+1
+end_operator
+begin_operator
+stack d v
+0
+4
+0 5 -1 0
+0 22 0 1
+0 23 -1 0
+0 27 0 21
+1
+end_operator
+begin_operator
+stack e a
+0
+4
+0 2 0 1
+0 6 -1 0
+0 23 -1 0
+0 28 0 1
+1
+end_operator
+begin_operator
+stack e b
+0
+4
+0 3 0 1
+0 6 -1 0
+0 23 -1 0
+0 28 0 2
+1
+end_operator
+begin_operator
+stack e c
+0
+4
+0 4 0 1
+0 6 -1 0
+0 23 -1 0
+0 28 0 3
+1
+end_operator
+begin_operator
+stack e d
+0
+4
+0 5 0 1
+0 6 -1 0
+0 23 -1 0
+0 28 0 4
+1
+end_operator
+begin_operator
+stack e f
+0
+4
+0 6 -1 0
+0 7 0 1
+0 23 -1 0
+0 28 0 5
+1
+end_operator
+begin_operator
+stack e g
+0
+4
+0 6 -1 0
+0 8 0 1
+0 23 -1 0
+0 28 0 6
+1
+end_operator
+begin_operator
+stack e h
+0
+4
+0 6 -1 0
+0 9 0 1
+0 23 -1 0
+0 28 0 7
+1
+end_operator
+begin_operator
+stack e i
+0
+4
+0 6 -1 0
+0 10 0 1
+0 23 -1 0
+0 28 0 8
+1
+end_operator
+begin_operator
+stack e j
+0
+4
+0 6 -1 0
+0 1 0 1
+0 23 -1 0
+0 28 0 9
+1
+end_operator
+begin_operator
+stack e k
+0
+4
+0 6 -1 0
+0 11 0 1
+0 23 -1 0
+0 28 0 10
+1
+end_operator
+begin_operator
+stack e l
+0
+4
+0 6 -1 0
+0 12 0 1
+0 23 -1 0
+0 28 0 11
+1
+end_operator
+begin_operator
+stack e m
+0
+4
+0 6 -1 0
+0 13 0 1
+0 23 -1 0
+0 28 0 12
+1
+end_operator
+begin_operator
+stack e n
+0
+4
+0 6 -1 0
+0 14 0 1
+0 23 -1 0
+0 28 0 13
+1
+end_operator
+begin_operator
+stack e o
+0
+4
+0 6 -1 0
+0 15 0 1
+0 23 -1 0
+0 28 0 14
+1
+end_operator
+begin_operator
+stack e p
+0
+4
+0 6 -1 0
+0 16 0 1
+0 23 -1 0
+0 28 0 15
+1
+end_operator
+begin_operator
+stack e q
+0
+4
+0 6 -1 0
+0 17 0 1
+0 23 -1 0
+0 28 0 16
+1
+end_operator
+begin_operator
+stack e r
+0
+4
+0 6 -1 0
+0 18 0 1
+0 23 -1 0
+0 28 0 17
+1
+end_operator
+begin_operator
+stack e s
+0
+4
+0 6 -1 0
+0 19 0 1
+0 23 -1 0
+0 28 0 18
+1
+end_operator
+begin_operator
+stack e t
+0
+4
+0 6 -1 0
+0 20 0 1
+0 23 -1 0
+0 28 0 19
+1
+end_operator
+begin_operator
+stack e u
+0
+4
+0 6 -1 0
+0 21 0 1
+0 23 -1 0
+0 28 0 20
+1
+end_operator
+begin_operator
+stack e v
+0
+4
+0 6 -1 0
+0 22 0 1
+0 23 -1 0
+0 28 0 21
+1
+end_operator
+begin_operator
+stack f a
+0
+4
+0 2 0 1
+0 7 -1 0
+0 23 -1 0
+0 29 0 1
+1
+end_operator
+begin_operator
+stack f b
+0
+4
+0 3 0 1
+0 7 -1 0
+0 23 -1 0
+0 29 0 2
+1
+end_operator
+begin_operator
+stack f c
+0
+4
+0 4 0 1
+0 7 -1 0
+0 23 -1 0
+0 29 0 3
+1
+end_operator
+begin_operator
+stack f d
+0
+4
+0 5 0 1
+0 7 -1 0
+0 23 -1 0
+0 29 0 4
+1
+end_operator
+begin_operator
+stack f e
+0
+4
+0 6 0 1
+0 7 -1 0
+0 23 -1 0
+0 29 0 5
+1
+end_operator
+begin_operator
+stack f g
+0
+4
+0 7 -1 0
+0 8 0 1
+0 23 -1 0
+0 29 0 6
+1
+end_operator
+begin_operator
+stack f h
+0
+4
+0 7 -1 0
+0 9 0 1
+0 23 -1 0
+0 29 0 7
+1
+end_operator
+begin_operator
+stack f i
+0
+4
+0 7 -1 0
+0 10 0 1
+0 23 -1 0
+0 29 0 8
+1
+end_operator
+begin_operator
+stack f j
+0
+4
+0 7 -1 0
+0 1 0 1
+0 23 -1 0
+0 29 0 9
+1
+end_operator
+begin_operator
+stack f k
+0
+4
+0 7 -1 0
+0 11 0 1
+0 23 -1 0
+0 29 0 10
+1
+end_operator
+begin_operator
+stack f l
+0
+4
+0 7 -1 0
+0 12 0 1
+0 23 -1 0
+0 29 0 11
+1
+end_operator
+begin_operator
+stack f m
+0
+4
+0 7 -1 0
+0 13 0 1
+0 23 -1 0
+0 29 0 12
+1
+end_operator
+begin_operator
+stack f n
+0
+4
+0 7 -1 0
+0 14 0 1
+0 23 -1 0
+0 29 0 13
+1
+end_operator
+begin_operator
+stack f o
+0
+4
+0 7 -1 0
+0 15 0 1
+0 23 -1 0
+0 29 0 14
+1
+end_operator
+begin_operator
+stack f p
+0
+4
+0 7 -1 0
+0 16 0 1
+0 23 -1 0
+0 29 0 15
+1
+end_operator
+begin_operator
+stack f q
+0
+4
+0 7 -1 0
+0 17 0 1
+0 23 -1 0
+0 29 0 16
+1
+end_operator
+begin_operator
+stack f r
+0
+4
+0 7 -1 0
+0 18 0 1
+0 23 -1 0
+0 29 0 17
+1
+end_operator
+begin_operator
+stack f s
+0
+4
+0 7 -1 0
+0 19 0 1
+0 23 -1 0
+0 29 0 18
+1
+end_operator
+begin_operator
+stack f t
+0
+4
+0 7 -1 0
+0 20 0 1
+0 23 -1 0
+0 29 0 19
+1
+end_operator
+begin_operator
+stack f u
+0
+4
+0 7 -1 0
+0 21 0 1
+0 23 -1 0
+0 29 0 20
+1
+end_operator
+begin_operator
+stack f v
+0
+4
+0 7 -1 0
+0 22 0 1
+0 23 -1 0
+0 29 0 21
+1
+end_operator
+begin_operator
+stack g a
+0
+4
+0 2 0 1
+0 8 -1 0
+0 23 -1 0
+0 30 0 1
+1
+end_operator
+begin_operator
+stack g b
+0
+4
+0 3 0 1
+0 8 -1 0
+0 23 -1 0
+0 30 0 2
+1
+end_operator
+begin_operator
+stack g c
+0
+4
+0 4 0 1
+0 8 -1 0
+0 23 -1 0
+0 30 0 3
+1
+end_operator
+begin_operator
+stack g d
+0
+4
+0 5 0 1
+0 8 -1 0
+0 23 -1 0
+0 30 0 4
+1
+end_operator
+begin_operator
+stack g e
+0
+4
+0 6 0 1
+0 8 -1 0
+0 23 -1 0
+0 30 0 5
+1
+end_operator
+begin_operator
+stack g f
+0
+4
+0 7 0 1
+0 8 -1 0
+0 23 -1 0
+0 30 0 6
+1
+end_operator
+begin_operator
+stack g h
+0
+4
+0 8 -1 0
+0 9 0 1
+0 23 -1 0
+0 30 0 7
+1
+end_operator
+begin_operator
+stack g i
+0
+4
+0 8 -1 0
+0 10 0 1
+0 23 -1 0
+0 30 0 8
+1
+end_operator
+begin_operator
+stack g j
+0
+4
+0 8 -1 0
+0 1 0 1
+0 23 -1 0
+0 30 0 9
+1
+end_operator
+begin_operator
+stack g k
+0
+4
+0 8 -1 0
+0 11 0 1
+0 23 -1 0
+0 30 0 10
+1
+end_operator
+begin_operator
+stack g l
+0
+4
+0 8 -1 0
+0 12 0 1
+0 23 -1 0
+0 30 0 11
+1
+end_operator
+begin_operator
+stack g m
+0
+4
+0 8 -1 0
+0 13 0 1
+0 23 -1 0
+0 30 0 12
+1
+end_operator
+begin_operator
+stack g n
+0
+4
+0 8 -1 0
+0 14 0 1
+0 23 -1 0
+0 30 0 13
+1
+end_operator
+begin_operator
+stack g o
+0
+4
+0 8 -1 0
+0 15 0 1
+0 23 -1 0
+0 30 0 14
+1
+end_operator
+begin_operator
+stack g p
+0
+4
+0 8 -1 0
+0 16 0 1
+0 23 -1 0
+0 30 0 15
+1
+end_operator
+begin_operator
+stack g q
+0
+4
+0 8 -1 0
+0 17 0 1
+0 23 -1 0
+0 30 0 16
+1
+end_operator
+begin_operator
+stack g r
+0
+4
+0 8 -1 0
+0 18 0 1
+0 23 -1 0
+0 30 0 17
+1
+end_operator
+begin_operator
+stack g s
+0
+4
+0 8 -1 0
+0 19 0 1
+0 23 -1 0
+0 30 0 18
+1
+end_operator
+begin_operator
+stack g t
+0
+4
+0 8 -1 0
+0 20 0 1
+0 23 -1 0
+0 30 0 19
+1
+end_operator
+begin_operator
+stack g u
+0
+4
+0 8 -1 0
+0 21 0 1
+0 23 -1 0
+0 30 0 20
+1
+end_operator
+begin_operator
+stack g v
+0
+4
+0 8 -1 0
+0 22 0 1
+0 23 -1 0
+0 30 0 21
+1
+end_operator
+begin_operator
+stack h a
+0
+4
+0 2 0 1
+0 9 -1 0
+0 23 -1 0
+0 31 0 1
+1
+end_operator
+begin_operator
+stack h b
+0
+4
+0 3 0 1
+0 9 -1 0
+0 23 -1 0
+0 31 0 2
+1
+end_operator
+begin_operator
+stack h c
+0
+4
+0 4 0 1
+0 9 -1 0
+0 23 -1 0
+0 31 0 3
+1
+end_operator
+begin_operator
+stack h d
+0
+4
+0 5 0 1
+0 9 -1 0
+0 23 -1 0
+0 31 0 4
+1
+end_operator
+begin_operator
+stack h e
+0
+4
+0 6 0 1
+0 9 -1 0
+0 23 -1 0
+0 31 0 5
+1
+end_operator
+begin_operator
+stack h f
+0
+4
+0 7 0 1
+0 9 -1 0
+0 23 -1 0
+0 31 0 6
+1
+end_operator
+begin_operator
+stack h g
+0
+4
+0 8 0 1
+0 9 -1 0
+0 23 -1 0
+0 31 0 7
+1
+end_operator
+begin_operator
+stack h i
+0
+4
+0 9 -1 0
+0 10 0 1
+0 23 -1 0
+0 31 0 8
+1
+end_operator
+begin_operator
+stack h j
+0
+4
+0 9 -1 0
+0 1 0 1
+0 23 -1 0
+0 31 0 9
+1
+end_operator
+begin_operator
+stack h k
+0
+4
+0 9 -1 0
+0 11 0 1
+0 23 -1 0
+0 31 0 10
+1
+end_operator
+begin_operator
+stack h l
+0
+4
+0 9 -1 0
+0 12 0 1
+0 23 -1 0
+0 31 0 11
+1
+end_operator
+begin_operator
+stack h m
+0
+4
+0 9 -1 0
+0 13 0 1
+0 23 -1 0
+0 31 0 12
+1
+end_operator
+begin_operator
+stack h n
+0
+4
+0 9 -1 0
+0 14 0 1
+0 23 -1 0
+0 31 0 13
+1
+end_operator
+begin_operator
+stack h o
+0
+4
+0 9 -1 0
+0 15 0 1
+0 23 -1 0
+0 31 0 14
+1
+end_operator
+begin_operator
+stack h p
+0
+4
+0 9 -1 0
+0 16 0 1
+0 23 -1 0
+0 31 0 15
+1
+end_operator
+begin_operator
+stack h q
+0
+4
+0 9 -1 0
+0 17 0 1
+0 23 -1 0
+0 31 0 16
+1
+end_operator
+begin_operator
+stack h r
+0
+4
+0 9 -1 0
+0 18 0 1
+0 23 -1 0
+0 31 0 17
+1
+end_operator
+begin_operator
+stack h s
+0
+4
+0 9 -1 0
+0 19 0 1
+0 23 -1 0
+0 31 0 18
+1
+end_operator
+begin_operator
+stack h t
+0
+4
+0 9 -1 0
+0 20 0 1
+0 23 -1 0
+0 31 0 19
+1
+end_operator
+begin_operator
+stack h u
+0
+4
+0 9 -1 0
+0 21 0 1
+0 23 -1 0
+0 31 0 20
+1
+end_operator
+begin_operator
+stack h v
+0
+4
+0 9 -1 0
+0 22 0 1
+0 23 -1 0
+0 31 0 21
+1
+end_operator
+begin_operator
+stack i a
+0
+4
+0 2 0 1
+0 10 -1 0
+0 23 -1 0
+0 32 0 1
+1
+end_operator
+begin_operator
+stack i b
+0
+4
+0 3 0 1
+0 10 -1 0
+0 23 -1 0
+0 32 0 2
+1
+end_operator
+begin_operator
+stack i c
+0
+4
+0 4 0 1
+0 10 -1 0
+0 23 -1 0
+0 32 0 3
+1
+end_operator
+begin_operator
+stack i d
+0
+4
+0 5 0 1
+0 10 -1 0
+0 23 -1 0
+0 32 0 4
+1
+end_operator
+begin_operator
+stack i e
+0
+4
+0 6 0 1
+0 10 -1 0
+0 23 -1 0
+0 32 0 5
+1
+end_operator
+begin_operator
+stack i f
+0
+4
+0 7 0 1
+0 10 -1 0
+0 23 -1 0
+0 32 0 6
+1
+end_operator
+begin_operator
+stack i g
+0
+4
+0 8 0 1
+0 10 -1 0
+0 23 -1 0
+0 32 0 7
+1
+end_operator
+begin_operator
+stack i h
+0
+4
+0 9 0 1
+0 10 -1 0
+0 23 -1 0
+0 32 0 8
+1
+end_operator
+begin_operator
+stack i j
+0
+4
+0 10 -1 0
+0 1 0 1
+0 23 -1 0
+0 32 0 9
+1
+end_operator
+begin_operator
+stack i k
+0
+4
+0 10 -1 0
+0 11 0 1
+0 23 -1 0
+0 32 0 10
+1
+end_operator
+begin_operator
+stack i l
+0
+4
+0 10 -1 0
+0 12 0 1
+0 23 -1 0
+0 32 0 11
+1
+end_operator
+begin_operator
+stack i m
+0
+4
+0 10 -1 0
+0 13 0 1
+0 23 -1 0
+0 32 0 12
+1
+end_operator
+begin_operator
+stack i n
+0
+4
+0 10 -1 0
+0 14 0 1
+0 23 -1 0
+0 32 0 13
+1
+end_operator
+begin_operator
+stack i o
+0
+4
+0 10 -1 0
+0 15 0 1
+0 23 -1 0
+0 32 0 14
+1
+end_operator
+begin_operator
+stack i p
+0
+4
+0 10 -1 0
+0 16 0 1
+0 23 -1 0
+0 32 0 15
+1
+end_operator
+begin_operator
+stack i q
+0
+4
+0 10 -1 0
+0 17 0 1
+0 23 -1 0
+0 32 0 16
+1
+end_operator
+begin_operator
+stack i r
+0
+4
+0 10 -1 0
+0 18 0 1
+0 23 -1 0
+0 32 0 17
+1
+end_operator
+begin_operator
+stack i s
+0
+4
+0 10 -1 0
+0 19 0 1
+0 23 -1 0
+0 32 0 18
+1
+end_operator
+begin_operator
+stack i t
+0
+4
+0 10 -1 0
+0 20 0 1
+0 23 -1 0
+0 32 0 19
+1
+end_operator
+begin_operator
+stack i u
+0
+4
+0 10 -1 0
+0 21 0 1
+0 23 -1 0
+0 32 0 20
+1
+end_operator
+begin_operator
+stack i v
+0
+4
+0 10 -1 0
+0 22 0 1
+0 23 -1 0
+0 32 0 21
+1
+end_operator
+begin_operator
+stack j a
+0
+4
+0 2 0 1
+0 1 -1 0
+0 23 -1 0
+0 0 0 1
+1
+end_operator
+begin_operator
+stack j b
+0
+4
+0 3 0 1
+0 1 -1 0
+0 23 -1 0
+0 0 0 2
+1
+end_operator
+begin_operator
+stack j c
+0
+4
+0 4 0 1
+0 1 -1 0
+0 23 -1 0
+0 0 0 3
+1
+end_operator
+begin_operator
+stack j d
+0
+4
+0 5 0 1
+0 1 -1 0
+0 23 -1 0
+0 0 0 4
+1
+end_operator
+begin_operator
+stack j e
+0
+4
+0 6 0 1
+0 1 -1 0
+0 23 -1 0
+0 0 0 5
+1
+end_operator
+begin_operator
+stack j f
+0
+4
+0 7 0 1
+0 1 -1 0
+0 23 -1 0
+0 0 0 6
+1
+end_operator
+begin_operator
+stack j g
+0
+4
+0 8 0 1
+0 1 -1 0
+0 23 -1 0
+0 0 0 7
+1
+end_operator
+begin_operator
+stack j h
+0
+4
+0 9 0 1
+0 1 -1 0
+0 23 -1 0
+0 0 0 8
+1
+end_operator
+begin_operator
+stack j i
+0
+4
+0 10 0 1
+0 1 -1 0
+0 23 -1 0
+0 0 0 9
+1
+end_operator
+begin_operator
+stack j k
+0
+4
+0 1 -1 0
+0 11 0 1
+0 23 -1 0
+0 0 0 10
+1
+end_operator
+begin_operator
+stack j l
+0
+4
+0 1 -1 0
+0 12 0 1
+0 23 -1 0
+0 0 0 11
+1
+end_operator
+begin_operator
+stack j m
+0
+4
+0 1 -1 0
+0 13 0 1
+0 23 -1 0
+0 0 0 12
+1
+end_operator
+begin_operator
+stack j n
+0
+4
+0 1 -1 0
+0 14 0 1
+0 23 -1 0
+0 0 0 13
+1
+end_operator
+begin_operator
+stack j o
+0
+4
+0 1 -1 0
+0 15 0 1
+0 23 -1 0
+0 0 0 14
+1
+end_operator
+begin_operator
+stack j p
+0
+4
+0 1 -1 0
+0 16 0 1
+0 23 -1 0
+0 0 0 15
+1
+end_operator
+begin_operator
+stack j q
+0
+4
+0 1 -1 0
+0 17 0 1
+0 23 -1 0
+0 0 0 16
+1
+end_operator
+begin_operator
+stack j r
+0
+4
+0 1 -1 0
+0 18 0 1
+0 23 -1 0
+0 0 0 17
+1
+end_operator
+begin_operator
+stack j s
+0
+4
+0 1 -1 0
+0 19 0 1
+0 23 -1 0
+0 0 0 18
+1
+end_operator
+begin_operator
+stack j t
+0
+4
+0 1 -1 0
+0 20 0 1
+0 23 -1 0
+0 0 0 19
+1
+end_operator
+begin_operator
+stack j u
+0
+4
+0 1 -1 0
+0 21 0 1
+0 23 -1 0
+0 0 0 20
+1
+end_operator
+begin_operator
+stack j v
+0
+4
+0 1 -1 0
+0 22 0 1
+0 23 -1 0
+0 0 0 21
+1
+end_operator
+begin_operator
+stack k a
+0
+4
+0 2 0 1
+0 11 -1 0
+0 23 -1 0
+0 33 0 1
+1
+end_operator
+begin_operator
+stack k b
+0
+4
+0 3 0 1
+0 11 -1 0
+0 23 -1 0
+0 33 0 2
+1
+end_operator
+begin_operator
+stack k c
+0
+4
+0 4 0 1
+0 11 -1 0
+0 23 -1 0
+0 33 0 3
+1
+end_operator
+begin_operator
+stack k d
+0
+4
+0 5 0 1
+0 11 -1 0
+0 23 -1 0
+0 33 0 4
+1
+end_operator
+begin_operator
+stack k e
+0
+4
+0 6 0 1
+0 11 -1 0
+0 23 -1 0
+0 33 0 5
+1
+end_operator
+begin_operator
+stack k f
+0
+4
+0 7 0 1
+0 11 -1 0
+0 23 -1 0
+0 33 0 6
+1
+end_operator
+begin_operator
+stack k g
+0
+4
+0 8 0 1
+0 11 -1 0
+0 23 -1 0
+0 33 0 7
+1
+end_operator
+begin_operator
+stack k h
+0
+4
+0 9 0 1
+0 11 -1 0
+0 23 -1 0
+0 33 0 8
+1
+end_operator
+begin_operator
+stack k i
+0
+4
+0 10 0 1
+0 11 -1 0
+0 23 -1 0
+0 33 0 9
+1
+end_operator
+begin_operator
+stack k j
+0
+4
+0 1 0 1
+0 11 -1 0
+0 23 -1 0
+0 33 0 10
+1
+end_operator
+begin_operator
+stack k l
+0
+4
+0 11 -1 0
+0 12 0 1
+0 23 -1 0
+0 33 0 11
+1
+end_operator
+begin_operator
+stack k m
+0
+4
+0 11 -1 0
+0 13 0 1
+0 23 -1 0
+0 33 0 12
+1
+end_operator
+begin_operator
+stack k n
+0
+4
+0 11 -1 0
+0 14 0 1
+0 23 -1 0
+0 33 0 13
+1
+end_operator
+begin_operator
+stack k o
+0
+4
+0 11 -1 0
+0 15 0 1
+0 23 -1 0
+0 33 0 14
+1
+end_operator
+begin_operator
+stack k p
+0
+4
+0 11 -1 0
+0 16 0 1
+0 23 -1 0
+0 33 0 15
+1
+end_operator
+begin_operator
+stack k q
+0
+4
+0 11 -1 0
+0 17 0 1
+0 23 -1 0
+0 33 0 16
+1
+end_operator
+begin_operator
+stack k r
+0
+4
+0 11 -1 0
+0 18 0 1
+0 23 -1 0
+0 33 0 17
+1
+end_operator
+begin_operator
+stack k s
+0
+4
+0 11 -1 0
+0 19 0 1
+0 23 -1 0
+0 33 0 18
+1
+end_operator
+begin_operator
+stack k t
+0
+4
+0 11 -1 0
+0 20 0 1
+0 23 -1 0
+0 33 0 19
+1
+end_operator
+begin_operator
+stack k u
+0
+4
+0 11 -1 0
+0 21 0 1
+0 23 -1 0
+0 33 0 20
+1
+end_operator
+begin_operator
+stack k v
+0
+4
+0 11 -1 0
+0 22 0 1
+0 23 -1 0
+0 33 0 21
+1
+end_operator
+begin_operator
+stack l a
+0
+4
+0 2 0 1
+0 12 -1 0
+0 23 -1 0
+0 34 0 1
+1
+end_operator
+begin_operator
+stack l b
+0
+4
+0 3 0 1
+0 12 -1 0
+0 23 -1 0
+0 34 0 2
+1
+end_operator
+begin_operator
+stack l c
+0
+4
+0 4 0 1
+0 12 -1 0
+0 23 -1 0
+0 34 0 3
+1
+end_operator
+begin_operator
+stack l d
+0
+4
+0 5 0 1
+0 12 -1 0
+0 23 -1 0
+0 34 0 4
+1
+end_operator
+begin_operator
+stack l e
+0
+4
+0 6 0 1
+0 12 -1 0
+0 23 -1 0
+0 34 0 5
+1
+end_operator
+begin_operator
+stack l f
+0
+4
+0 7 0 1
+0 12 -1 0
+0 23 -1 0
+0 34 0 6
+1
+end_operator
+begin_operator
+stack l g
+0
+4
+0 8 0 1
+0 12 -1 0
+0 23 -1 0
+0 34 0 7
+1
+end_operator
+begin_operator
+stack l h
+0
+4
+0 9 0 1
+0 12 -1 0
+0 23 -1 0
+0 34 0 8
+1
+end_operator
+begin_operator
+stack l i
+0
+4
+0 10 0 1
+0 12 -1 0
+0 23 -1 0
+0 34 0 9
+1
+end_operator
+begin_operator
+stack l j
+0
+4
+0 1 0 1
+0 12 -1 0
+0 23 -1 0
+0 34 0 10
+1
+end_operator
+begin_operator
+stack l k
+0
+4
+0 11 0 1
+0 12 -1 0
+0 23 -1 0
+0 34 0 11
+1
+end_operator
+begin_operator
+stack l m
+0
+4
+0 12 -1 0
+0 13 0 1
+0 23 -1 0
+0 34 0 12
+1
+end_operator
+begin_operator
+stack l n
+0
+4
+0 12 -1 0
+0 14 0 1
+0 23 -1 0
+0 34 0 13
+1
+end_operator
+begin_operator
+stack l o
+0
+4
+0 12 -1 0
+0 15 0 1
+0 23 -1 0
+0 34 0 14
+1
+end_operator
+begin_operator
+stack l p
+0
+4
+0 12 -1 0
+0 16 0 1
+0 23 -1 0
+0 34 0 15
+1
+end_operator
+begin_operator
+stack l q
+0
+4
+0 12 -1 0
+0 17 0 1
+0 23 -1 0
+0 34 0 16
+1
+end_operator
+begin_operator
+stack l r
+0
+4
+0 12 -1 0
+0 18 0 1
+0 23 -1 0
+0 34 0 17
+1
+end_operator
+begin_operator
+stack l s
+0
+4
+0 12 -1 0
+0 19 0 1
+0 23 -1 0
+0 34 0 18
+1
+end_operator
+begin_operator
+stack l t
+0
+4
+0 12 -1 0
+0 20 0 1
+0 23 -1 0
+0 34 0 19
+1
+end_operator
+begin_operator
+stack l u
+0
+4
+0 12 -1 0
+0 21 0 1
+0 23 -1 0
+0 34 0 20
+1
+end_operator
+begin_operator
+stack l v
+0
+4
+0 12 -1 0
+0 22 0 1
+0 23 -1 0
+0 34 0 21
+1
+end_operator
+begin_operator
+stack m a
+0
+4
+0 2 0 1
+0 13 -1 0
+0 23 -1 0
+0 35 0 1
+1
+end_operator
+begin_operator
+stack m b
+0
+4
+0 3 0 1
+0 13 -1 0
+0 23 -1 0
+0 35 0 2
+1
+end_operator
+begin_operator
+stack m c
+0
+4
+0 4 0 1
+0 13 -1 0
+0 23 -1 0
+0 35 0 3
+1
+end_operator
+begin_operator
+stack m d
+0
+4
+0 5 0 1
+0 13 -1 0
+0 23 -1 0
+0 35 0 4
+1
+end_operator
+begin_operator
+stack m e
+0
+4
+0 6 0 1
+0 13 -1 0
+0 23 -1 0
+0 35 0 5
+1
+end_operator
+begin_operator
+stack m f
+0
+4
+0 7 0 1
+0 13 -1 0
+0 23 -1 0
+0 35 0 6
+1
+end_operator
+begin_operator
+stack m g
+0
+4
+0 8 0 1
+0 13 -1 0
+0 23 -1 0
+0 35 0 7
+1
+end_operator
+begin_operator
+stack m h
+0
+4
+0 9 0 1
+0 13 -1 0
+0 23 -1 0
+0 35 0 8
+1
+end_operator
+begin_operator
+stack m i
+0
+4
+0 10 0 1
+0 13 -1 0
+0 23 -1 0
+0 35 0 9
+1
+end_operator
+begin_operator
+stack m j
+0
+4
+0 1 0 1
+0 13 -1 0
+0 23 -1 0
+0 35 0 10
+1
+end_operator
+begin_operator
+stack m k
+0
+4
+0 11 0 1
+0 13 -1 0
+0 23 -1 0
+0 35 0 11
+1
+end_operator
+begin_operator
+stack m l
+0
+4
+0 12 0 1
+0 13 -1 0
+0 23 -1 0
+0 35 0 12
+1
+end_operator
+begin_operator
+stack m n
+0
+4
+0 13 -1 0
+0 14 0 1
+0 23 -1 0
+0 35 0 13
+1
+end_operator
+begin_operator
+stack m o
+0
+4
+0 13 -1 0
+0 15 0 1
+0 23 -1 0
+0 35 0 14
+1
+end_operator
+begin_operator
+stack m p
+0
+4
+0 13 -1 0
+0 16 0 1
+0 23 -1 0
+0 35 0 15
+1
+end_operator
+begin_operator
+stack m q
+0
+4
+0 13 -1 0
+0 17 0 1
+0 23 -1 0
+0 35 0 16
+1
+end_operator
+begin_operator
+stack m r
+0
+4
+0 13 -1 0
+0 18 0 1
+0 23 -1 0
+0 35 0 17
+1
+end_operator
+begin_operator
+stack m s
+0
+4
+0 13 -1 0
+0 19 0 1
+0 23 -1 0
+0 35 0 18
+1
+end_operator
+begin_operator
+stack m t
+0
+4
+0 13 -1 0
+0 20 0 1
+0 23 -1 0
+0 35 0 19
+1
+end_operator
+begin_operator
+stack m u
+0
+4
+0 13 -1 0
+0 21 0 1
+0 23 -1 0
+0 35 0 20
+1
+end_operator
+begin_operator
+stack m v
+0
+4
+0 13 -1 0
+0 22 0 1
+0 23 -1 0
+0 35 0 21
+1
+end_operator
+begin_operator
+stack n a
+0
+4
+0 2 0 1
+0 14 -1 0
+0 23 -1 0
+0 36 0 1
+1
+end_operator
+begin_operator
+stack n b
+0
+4
+0 3 0 1
+0 14 -1 0
+0 23 -1 0
+0 36 0 2
+1
+end_operator
+begin_operator
+stack n c
+0
+4
+0 4 0 1
+0 14 -1 0
+0 23 -1 0
+0 36 0 3
+1
+end_operator
+begin_operator
+stack n d
+0
+4
+0 5 0 1
+0 14 -1 0
+0 23 -1 0
+0 36 0 4
+1
+end_operator
+begin_operator
+stack n e
+0
+4
+0 6 0 1
+0 14 -1 0
+0 23 -1 0
+0 36 0 5
+1
+end_operator
+begin_operator
+stack n f
+0
+4
+0 7 0 1
+0 14 -1 0
+0 23 -1 0
+0 36 0 6
+1
+end_operator
+begin_operator
+stack n g
+0
+4
+0 8 0 1
+0 14 -1 0
+0 23 -1 0
+0 36 0 7
+1
+end_operator
+begin_operator
+stack n h
+0
+4
+0 9 0 1
+0 14 -1 0
+0 23 -1 0
+0 36 0 8
+1
+end_operator
+begin_operator
+stack n i
+0
+4
+0 10 0 1
+0 14 -1 0
+0 23 -1 0
+0 36 0 9
+1
+end_operator
+begin_operator
+stack n j
+0
+4
+0 1 0 1
+0 14 -1 0
+0 23 -1 0
+0 36 0 10
+1
+end_operator
+begin_operator
+stack n k
+0
+4
+0 11 0 1
+0 14 -1 0
+0 23 -1 0
+0 36 0 11
+1
+end_operator
+begin_operator
+stack n l
+0
+4
+0 12 0 1
+0 14 -1 0
+0 23 -1 0
+0 36 0 12
+1
+end_operator
+begin_operator
+stack n m
+0
+4
+0 13 0 1
+0 14 -1 0
+0 23 -1 0
+0 36 0 13
+1
+end_operator
+begin_operator
+stack n o
+0
+4
+0 14 -1 0
+0 15 0 1
+0 23 -1 0
+0 36 0 14
+1
+end_operator
+begin_operator
+stack n p
+0
+4
+0 14 -1 0
+0 16 0 1
+0 23 -1 0
+0 36 0 15
+1
+end_operator
+begin_operator
+stack n q
+0
+4
+0 14 -1 0
+0 17 0 1
+0 23 -1 0
+0 36 0 16
+1
+end_operator
+begin_operator
+stack n r
+0
+4
+0 14 -1 0
+0 18 0 1
+0 23 -1 0
+0 36 0 17
+1
+end_operator
+begin_operator
+stack n s
+0
+4
+0 14 -1 0
+0 19 0 1
+0 23 -1 0
+0 36 0 18
+1
+end_operator
+begin_operator
+stack n t
+0
+4
+0 14 -1 0
+0 20 0 1
+0 23 -1 0
+0 36 0 19
+1
+end_operator
+begin_operator
+stack n u
+0
+4
+0 14 -1 0
+0 21 0 1
+0 23 -1 0
+0 36 0 20
+1
+end_operator
+begin_operator
+stack n v
+0
+4
+0 14 -1 0
+0 22 0 1
+0 23 -1 0
+0 36 0 21
+1
+end_operator
+begin_operator
+stack o a
+0
+4
+0 2 0 1
+0 15 -1 0
+0 23 -1 0
+0 37 0 1
+1
+end_operator
+begin_operator
+stack o b
+0
+4
+0 3 0 1
+0 15 -1 0
+0 23 -1 0
+0 37 0 2
+1
+end_operator
+begin_operator
+stack o c
+0
+4
+0 4 0 1
+0 15 -1 0
+0 23 -1 0
+0 37 0 3
+1
+end_operator
+begin_operator
+stack o d
+0
+4
+0 5 0 1
+0 15 -1 0
+0 23 -1 0
+0 37 0 4
+1
+end_operator
+begin_operator
+stack o e
+0
+4
+0 6 0 1
+0 15 -1 0
+0 23 -1 0
+0 37 0 5
+1
+end_operator
+begin_operator
+stack o f
+0
+4
+0 7 0 1
+0 15 -1 0
+0 23 -1 0
+0 37 0 6
+1
+end_operator
+begin_operator
+stack o g
+0
+4
+0 8 0 1
+0 15 -1 0
+0 23 -1 0
+0 37 0 7
+1
+end_operator
+begin_operator
+stack o h
+0
+4
+0 9 0 1
+0 15 -1 0
+0 23 -1 0
+0 37 0 8
+1
+end_operator
+begin_operator
+stack o i
+0
+4
+0 10 0 1
+0 15 -1 0
+0 23 -1 0
+0 37 0 9
+1
+end_operator
+begin_operator
+stack o j
+0
+4
+0 1 0 1
+0 15 -1 0
+0 23 -1 0
+0 37 0 10
+1
+end_operator
+begin_operator
+stack o k
+0
+4
+0 11 0 1
+0 15 -1 0
+0 23 -1 0
+0 37 0 11
+1
+end_operator
+begin_operator
+stack o l
+0
+4
+0 12 0 1
+0 15 -1 0
+0 23 -1 0
+0 37 0 12
+1
+end_operator
+begin_operator
+stack o m
+0
+4
+0 13 0 1
+0 15 -1 0
+0 23 -1 0
+0 37 0 13
+1
+end_operator
+begin_operator
+stack o n
+0
+4
+0 14 0 1
+0 15 -1 0
+0 23 -1 0
+0 37 0 14
+1
+end_operator
+begin_operator
+stack o p
+0
+4
+0 15 -1 0
+0 16 0 1
+0 23 -1 0
+0 37 0 15
+1
+end_operator
+begin_operator
+stack o q
+0
+4
+0 15 -1 0
+0 17 0 1
+0 23 -1 0
+0 37 0 16
+1
+end_operator
+begin_operator
+stack o r
+0
+4
+0 15 -1 0
+0 18 0 1
+0 23 -1 0
+0 37 0 17
+1
+end_operator
+begin_operator
+stack o s
+0
+4
+0 15 -1 0
+0 19 0 1
+0 23 -1 0
+0 37 0 18
+1
+end_operator
+begin_operator
+stack o t
+0
+4
+0 15 -1 0
+0 20 0 1
+0 23 -1 0
+0 37 0 19
+1
+end_operator
+begin_operator
+stack o u
+0
+4
+0 15 -1 0
+0 21 0 1
+0 23 -1 0
+0 37 0 20
+1
+end_operator
+begin_operator
+stack o v
+0
+4
+0 15 -1 0
+0 22 0 1
+0 23 -1 0
+0 37 0 21
+1
+end_operator
+begin_operator
+stack p a
+0
+4
+0 2 0 1
+0 16 -1 0
+0 23 -1 0
+0 38 0 1
+1
+end_operator
+begin_operator
+stack p b
+0
+4
+0 3 0 1
+0 16 -1 0
+0 23 -1 0
+0 38 0 2
+1
+end_operator
+begin_operator
+stack p c
+0
+4
+0 4 0 1
+0 16 -1 0
+0 23 -1 0
+0 38 0 3
+1
+end_operator
+begin_operator
+stack p d
+0
+4
+0 5 0 1
+0 16 -1 0
+0 23 -1 0
+0 38 0 4
+1
+end_operator
+begin_operator
+stack p e
+0
+4
+0 6 0 1
+0 16 -1 0
+0 23 -1 0
+0 38 0 5
+1
+end_operator
+begin_operator
+stack p f
+0
+4
+0 7 0 1
+0 16 -1 0
+0 23 -1 0
+0 38 0 6
+1
+end_operator
+begin_operator
+stack p g
+0
+4
+0 8 0 1
+0 16 -1 0
+0 23 -1 0
+0 38 0 7
+1
+end_operator
+begin_operator
+stack p h
+0
+4
+0 9 0 1
+0 16 -1 0
+0 23 -1 0
+0 38 0 8
+1
+end_operator
+begin_operator
+stack p i
+0
+4
+0 10 0 1
+0 16 -1 0
+0 23 -1 0
+0 38 0 9
+1
+end_operator
+begin_operator
+stack p j
+0
+4
+0 1 0 1
+0 16 -1 0
+0 23 -1 0
+0 38 0 10
+1
+end_operator
+begin_operator
+stack p k
+0
+4
+0 11 0 1
+0 16 -1 0
+0 23 -1 0
+0 38 0 11
+1
+end_operator
+begin_operator
+stack p l
+0
+4
+0 12 0 1
+0 16 -1 0
+0 23 -1 0
+0 38 0 12
+1
+end_operator
+begin_operator
+stack p m
+0
+4
+0 13 0 1
+0 16 -1 0
+0 23 -1 0
+0 38 0 13
+1
+end_operator
+begin_operator
+stack p n
+0
+4
+0 14 0 1
+0 16 -1 0
+0 23 -1 0
+0 38 0 14
+1
+end_operator
+begin_operator
+stack p o
+0
+4
+0 15 0 1
+0 16 -1 0
+0 23 -1 0
+0 38 0 15
+1
+end_operator
+begin_operator
+stack p q
+0
+4
+0 16 -1 0
+0 17 0 1
+0 23 -1 0
+0 38 0 16
+1
+end_operator
+begin_operator
+stack p r
+0
+4
+0 16 -1 0
+0 18 0 1
+0 23 -1 0
+0 38 0 17
+1
+end_operator
+begin_operator
+stack p s
+0
+4
+0 16 -1 0
+0 19 0 1
+0 23 -1 0
+0 38 0 18
+1
+end_operator
+begin_operator
+stack p t
+0
+4
+0 16 -1 0
+0 20 0 1
+0 23 -1 0
+0 38 0 19
+1
+end_operator
+begin_operator
+stack p u
+0
+4
+0 16 -1 0
+0 21 0 1
+0 23 -1 0
+0 38 0 20
+1
+end_operator
+begin_operator
+stack p v
+0
+4
+0 16 -1 0
+0 22 0 1
+0 23 -1 0
+0 38 0 21
+1
+end_operator
+begin_operator
+stack q a
+0
+4
+0 2 0 1
+0 17 -1 0
+0 23 -1 0
+0 39 0 1
+1
+end_operator
+begin_operator
+stack q b
+0
+4
+0 3 0 1
+0 17 -1 0
+0 23 -1 0
+0 39 0 2
+1
+end_operator
+begin_operator
+stack q c
+0
+4
+0 4 0 1
+0 17 -1 0
+0 23 -1 0
+0 39 0 3
+1
+end_operator
+begin_operator
+stack q d
+0
+4
+0 5 0 1
+0 17 -1 0
+0 23 -1 0
+0 39 0 4
+1
+end_operator
+begin_operator
+stack q e
+0
+4
+0 6 0 1
+0 17 -1 0
+0 23 -1 0
+0 39 0 5
+1
+end_operator
+begin_operator
+stack q f
+0
+4
+0 7 0 1
+0 17 -1 0
+0 23 -1 0
+0 39 0 6
+1
+end_operator
+begin_operator
+stack q g
+0
+4
+0 8 0 1
+0 17 -1 0
+0 23 -1 0
+0 39 0 7
+1
+end_operator
+begin_operator
+stack q h
+0
+4
+0 9 0 1
+0 17 -1 0
+0 23 -1 0
+0 39 0 8
+1
+end_operator
+begin_operator
+stack q i
+0
+4
+0 10 0 1
+0 17 -1 0
+0 23 -1 0
+0 39 0 9
+1
+end_operator
+begin_operator
+stack q j
+0
+4
+0 1 0 1
+0 17 -1 0
+0 23 -1 0
+0 39 0 10
+1
+end_operator
+begin_operator
+stack q k
+0
+4
+0 11 0 1
+0 17 -1 0
+0 23 -1 0
+0 39 0 11
+1
+end_operator
+begin_operator
+stack q l
+0
+4
+0 12 0 1
+0 17 -1 0
+0 23 -1 0
+0 39 0 12
+1
+end_operator
+begin_operator
+stack q m
+0
+4
+0 13 0 1
+0 17 -1 0
+0 23 -1 0
+0 39 0 13
+1
+end_operator
+begin_operator
+stack q n
+0
+4
+0 14 0 1
+0 17 -1 0
+0 23 -1 0
+0 39 0 14
+1
+end_operator
+begin_operator
+stack q o
+0
+4
+0 15 0 1
+0 17 -1 0
+0 23 -1 0
+0 39 0 15
+1
+end_operator
+begin_operator
+stack q p
+0
+4
+0 16 0 1
+0 17 -1 0
+0 23 -1 0
+0 39 0 16
+1
+end_operator
+begin_operator
+stack q r
+0
+4
+0 17 -1 0
+0 18 0 1
+0 23 -1 0
+0 39 0 17
+1
+end_operator
+begin_operator
+stack q s
+0
+4
+0 17 -1 0
+0 19 0 1
+0 23 -1 0
+0 39 0 18
+1
+end_operator
+begin_operator
+stack q t
+0
+4
+0 17 -1 0
+0 20 0 1
+0 23 -1 0
+0 39 0 19
+1
+end_operator
+begin_operator
+stack q u
+0
+4
+0 17 -1 0
+0 21 0 1
+0 23 -1 0
+0 39 0 20
+1
+end_operator
+begin_operator
+stack q v
+0
+4
+0 17 -1 0
+0 22 0 1
+0 23 -1 0
+0 39 0 21
+1
+end_operator
+begin_operator
+stack r a
+0
+4
+0 2 0 1
+0 18 -1 0
+0 23 -1 0
+0 40 0 1
+1
+end_operator
+begin_operator
+stack r b
+0
+4
+0 3 0 1
+0 18 -1 0
+0 23 -1 0
+0 40 0 2
+1
+end_operator
+begin_operator
+stack r c
+0
+4
+0 4 0 1
+0 18 -1 0
+0 23 -1 0
+0 40 0 3
+1
+end_operator
+begin_operator
+stack r d
+0
+4
+0 5 0 1
+0 18 -1 0
+0 23 -1 0
+0 40 0 4
+1
+end_operator
+begin_operator
+stack r e
+0
+4
+0 6 0 1
+0 18 -1 0
+0 23 -1 0
+0 40 0 5
+1
+end_operator
+begin_operator
+stack r f
+0
+4
+0 7 0 1
+0 18 -1 0
+0 23 -1 0
+0 40 0 6
+1
+end_operator
+begin_operator
+stack r g
+0
+4
+0 8 0 1
+0 18 -1 0
+0 23 -1 0
+0 40 0 7
+1
+end_operator
+begin_operator
+stack r h
+0
+4
+0 9 0 1
+0 18 -1 0
+0 23 -1 0
+0 40 0 8
+1
+end_operator
+begin_operator
+stack r i
+0
+4
+0 10 0 1
+0 18 -1 0
+0 23 -1 0
+0 40 0 9
+1
+end_operator
+begin_operator
+stack r j
+0
+4
+0 1 0 1
+0 18 -1 0
+0 23 -1 0
+0 40 0 10
+1
+end_operator
+begin_operator
+stack r k
+0
+4
+0 11 0 1
+0 18 -1 0
+0 23 -1 0
+0 40 0 11
+1
+end_operator
+begin_operator
+stack r l
+0
+4
+0 12 0 1
+0 18 -1 0
+0 23 -1 0
+0 40 0 12
+1
+end_operator
+begin_operator
+stack r m
+0
+4
+0 13 0 1
+0 18 -1 0
+0 23 -1 0
+0 40 0 13
+1
+end_operator
+begin_operator
+stack r n
+0
+4
+0 14 0 1
+0 18 -1 0
+0 23 -1 0
+0 40 0 14
+1
+end_operator
+begin_operator
+stack r o
+0
+4
+0 15 0 1
+0 18 -1 0
+0 23 -1 0
+0 40 0 15
+1
+end_operator
+begin_operator
+stack r p
+0
+4
+0 16 0 1
+0 18 -1 0
+0 23 -1 0
+0 40 0 16
+1
+end_operator
+begin_operator
+stack r q
+0
+4
+0 17 0 1
+0 18 -1 0
+0 23 -1 0
+0 40 0 17
+1
+end_operator
+begin_operator
+stack r s
+0
+4
+0 18 -1 0
+0 19 0 1
+0 23 -1 0
+0 40 0 18
+1
+end_operator
+begin_operator
+stack r t
+0
+4
+0 18 -1 0
+0 20 0 1
+0 23 -1 0
+0 40 0 19
+1
+end_operator
+begin_operator
+stack r u
+0
+4
+0 18 -1 0
+0 21 0 1
+0 23 -1 0
+0 40 0 20
+1
+end_operator
+begin_operator
+stack r v
+0
+4
+0 18 -1 0
+0 22 0 1
+0 23 -1 0
+0 40 0 21
+1
+end_operator
+begin_operator
+stack s a
+0
+4
+0 2 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 1
+1
+end_operator
+begin_operator
+stack s b
+0
+4
+0 3 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 2
+1
+end_operator
+begin_operator
+stack s c
+0
+4
+0 4 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 3
+1
+end_operator
+begin_operator
+stack s d
+0
+4
+0 5 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 4
+1
+end_operator
+begin_operator
+stack s e
+0
+4
+0 6 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 5
+1
+end_operator
+begin_operator
+stack s f
+0
+4
+0 7 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 6
+1
+end_operator
+begin_operator
+stack s g
+0
+4
+0 8 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 7
+1
+end_operator
+begin_operator
+stack s h
+0
+4
+0 9 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 8
+1
+end_operator
+begin_operator
+stack s i
+0
+4
+0 10 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 9
+1
+end_operator
+begin_operator
+stack s j
+0
+4
+0 1 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 10
+1
+end_operator
+begin_operator
+stack s k
+0
+4
+0 11 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 11
+1
+end_operator
+begin_operator
+stack s l
+0
+4
+0 12 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 12
+1
+end_operator
+begin_operator
+stack s m
+0
+4
+0 13 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 13
+1
+end_operator
+begin_operator
+stack s n
+0
+4
+0 14 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 14
+1
+end_operator
+begin_operator
+stack s o
+0
+4
+0 15 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 15
+1
+end_operator
+begin_operator
+stack s p
+0
+4
+0 16 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 16
+1
+end_operator
+begin_operator
+stack s q
+0
+4
+0 17 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 17
+1
+end_operator
+begin_operator
+stack s r
+0
+4
+0 18 0 1
+0 19 -1 0
+0 23 -1 0
+0 41 0 18
+1
+end_operator
+begin_operator
+stack s t
+0
+4
+0 19 -1 0
+0 20 0 1
+0 23 -1 0
+0 41 0 19
+1
+end_operator
+begin_operator
+stack s u
+0
+4
+0 19 -1 0
+0 21 0 1
+0 23 -1 0
+0 41 0 20
+1
+end_operator
+begin_operator
+stack s v
+0
+4
+0 19 -1 0
+0 22 0 1
+0 23 -1 0
+0 41 0 21
+1
+end_operator
+begin_operator
+stack t a
+0
+4
+0 2 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 1
+1
+end_operator
+begin_operator
+stack t b
+0
+4
+0 3 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 2
+1
+end_operator
+begin_operator
+stack t c
+0
+4
+0 4 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 3
+1
+end_operator
+begin_operator
+stack t d
+0
+4
+0 5 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 4
+1
+end_operator
+begin_operator
+stack t e
+0
+4
+0 6 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 5
+1
+end_operator
+begin_operator
+stack t f
+0
+4
+0 7 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 6
+1
+end_operator
+begin_operator
+stack t g
+0
+4
+0 8 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 7
+1
+end_operator
+begin_operator
+stack t h
+0
+4
+0 9 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 8
+1
+end_operator
+begin_operator
+stack t i
+0
+4
+0 10 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 9
+1
+end_operator
+begin_operator
+stack t j
+0
+4
+0 1 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 10
+1
+end_operator
+begin_operator
+stack t k
+0
+4
+0 11 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 11
+1
+end_operator
+begin_operator
+stack t l
+0
+4
+0 12 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 12
+1
+end_operator
+begin_operator
+stack t m
+0
+4
+0 13 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 13
+1
+end_operator
+begin_operator
+stack t n
+0
+4
+0 14 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 14
+1
+end_operator
+begin_operator
+stack t o
+0
+4
+0 15 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 15
+1
+end_operator
+begin_operator
+stack t p
+0
+4
+0 16 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 16
+1
+end_operator
+begin_operator
+stack t q
+0
+4
+0 17 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 17
+1
+end_operator
+begin_operator
+stack t r
+0
+4
+0 18 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 18
+1
+end_operator
+begin_operator
+stack t s
+0
+4
+0 19 0 1
+0 20 -1 0
+0 23 -1 0
+0 42 0 19
+1
+end_operator
+begin_operator
+stack t u
+0
+4
+0 20 -1 0
+0 21 0 1
+0 23 -1 0
+0 42 0 20
+1
+end_operator
+begin_operator
+stack t v
+0
+4
+0 20 -1 0
+0 22 0 1
+0 23 -1 0
+0 42 0 21
+1
+end_operator
+begin_operator
+stack u a
+0
+4
+0 2 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 1
+1
+end_operator
+begin_operator
+stack u b
+0
+4
+0 3 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 2
+1
+end_operator
+begin_operator
+stack u c
+0
+4
+0 4 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 3
+1
+end_operator
+begin_operator
+stack u d
+0
+4
+0 5 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 4
+1
+end_operator
+begin_operator
+stack u e
+0
+4
+0 6 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 5
+1
+end_operator
+begin_operator
+stack u f
+0
+4
+0 7 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 6
+1
+end_operator
+begin_operator
+stack u g
+0
+4
+0 8 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 7
+1
+end_operator
+begin_operator
+stack u h
+0
+4
+0 9 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 8
+1
+end_operator
+begin_operator
+stack u i
+0
+4
+0 10 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 9
+1
+end_operator
+begin_operator
+stack u j
+0
+4
+0 1 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 10
+1
+end_operator
+begin_operator
+stack u k
+0
+4
+0 11 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 11
+1
+end_operator
+begin_operator
+stack u l
+0
+4
+0 12 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 12
+1
+end_operator
+begin_operator
+stack u m
+0
+4
+0 13 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 13
+1
+end_operator
+begin_operator
+stack u n
+0
+4
+0 14 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 14
+1
+end_operator
+begin_operator
+stack u o
+0
+4
+0 15 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 15
+1
+end_operator
+begin_operator
+stack u p
+0
+4
+0 16 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 16
+1
+end_operator
+begin_operator
+stack u q
+0
+4
+0 17 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 17
+1
+end_operator
+begin_operator
+stack u r
+0
+4
+0 18 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 18
+1
+end_operator
+begin_operator
+stack u s
+0
+4
+0 19 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 19
+1
+end_operator
+begin_operator
+stack u t
+0
+4
+0 20 0 1
+0 21 -1 0
+0 23 -1 0
+0 43 0 20
+1
+end_operator
+begin_operator
+stack u v
+0
+4
+0 21 -1 0
+0 22 0 1
+0 23 -1 0
+0 43 0 21
+1
+end_operator
+begin_operator
+stack v a
+0
+4
+0 2 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 1
+1
+end_operator
+begin_operator
+stack v b
+0
+4
+0 3 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 2
+1
+end_operator
+begin_operator
+stack v c
+0
+4
+0 4 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 3
+1
+end_operator
+begin_operator
+stack v d
+0
+4
+0 5 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 4
+1
+end_operator
+begin_operator
+stack v e
+0
+4
+0 6 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 5
+1
+end_operator
+begin_operator
+stack v f
+0
+4
+0 7 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 6
+1
+end_operator
+begin_operator
+stack v g
+0
+4
+0 8 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 7
+1
+end_operator
+begin_operator
+stack v h
+0
+4
+0 9 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 8
+1
+end_operator
+begin_operator
+stack v i
+0
+4
+0 10 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 9
+1
+end_operator
+begin_operator
+stack v j
+0
+4
+0 1 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 10
+1
+end_operator
+begin_operator
+stack v k
+0
+4
+0 11 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 11
+1
+end_operator
+begin_operator
+stack v l
+0
+4
+0 12 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 12
+1
+end_operator
+begin_operator
+stack v m
+0
+4
+0 13 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 13
+1
+end_operator
+begin_operator
+stack v n
+0
+4
+0 14 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 14
+1
+end_operator
+begin_operator
+stack v o
+0
+4
+0 15 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 15
+1
+end_operator
+begin_operator
+stack v p
+0
+4
+0 16 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 16
+1
+end_operator
+begin_operator
+stack v q
+0
+4
+0 17 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 17
+1
+end_operator
+begin_operator
+stack v r
+0
+4
+0 18 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 18
+1
+end_operator
+begin_operator
+stack v s
+0
+4
+0 19 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 19
+1
+end_operator
+begin_operator
+stack v t
+0
+4
+0 20 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 20
+1
+end_operator
+begin_operator
+stack v u
+0
+4
+0 21 0 1
+0 22 -1 0
+0 23 -1 0
+0 44 0 21
+1
+end_operator
+begin_operator
+unstack a b
+0
+4
+0 2 0 1
+0 3 -1 0
+0 23 0 1
+0 24 1 0
+1
+end_operator
+begin_operator
+unstack a c
+0
+4
+0 2 0 1
+0 4 -1 0
+0 23 0 1
+0 24 2 0
+1
+end_operator
+begin_operator
+unstack a d
+0
+4
+0 2 0 1
+0 5 -1 0
+0 23 0 1
+0 24 3 0
+1
+end_operator
+begin_operator
+unstack a e
+0
+4
+0 2 0 1
+0 6 -1 0
+0 23 0 1
+0 24 4 0
+1
+end_operator
+begin_operator
+unstack a f
+0
+4
+0 2 0 1
+0 7 -1 0
+0 23 0 1
+0 24 5 0
+1
+end_operator
+begin_operator
+unstack a g
+0
+4
+0 2 0 1
+0 8 -1 0
+0 23 0 1
+0 24 6 0
+1
+end_operator
+begin_operator
+unstack a h
+0
+4
+0 2 0 1
+0 9 -1 0
+0 23 0 1
+0 24 7 0
+1
+end_operator
+begin_operator
+unstack a i
+0
+4
+0 2 0 1
+0 10 -1 0
+0 23 0 1
+0 24 8 0
+1
+end_operator
+begin_operator
+unstack a j
+0
+4
+0 2 0 1
+0 1 -1 0
+0 23 0 1
+0 24 9 0
+1
+end_operator
+begin_operator
+unstack a k
+0
+4
+0 2 0 1
+0 11 -1 0
+0 23 0 1
+0 24 10 0
+1
+end_operator
+begin_operator
+unstack a l
+0
+4
+0 2 0 1
+0 12 -1 0
+0 23 0 1
+0 24 11 0
+1
+end_operator
+begin_operator
+unstack a m
+0
+4
+0 2 0 1
+0 13 -1 0
+0 23 0 1
+0 24 12 0
+1
+end_operator
+begin_operator
+unstack a n
+0
+4
+0 2 0 1
+0 14 -1 0
+0 23 0 1
+0 24 13 0
+1
+end_operator
+begin_operator
+unstack a o
+0
+4
+0 2 0 1
+0 15 -1 0
+0 23 0 1
+0 24 14 0
+1
+end_operator
+begin_operator
+unstack a p
+0
+4
+0 2 0 1
+0 16 -1 0
+0 23 0 1
+0 24 15 0
+1
+end_operator
+begin_operator
+unstack a q
+0
+4
+0 2 0 1
+0 17 -1 0
+0 23 0 1
+0 24 16 0
+1
+end_operator
+begin_operator
+unstack a r
+0
+4
+0 2 0 1
+0 18 -1 0
+0 23 0 1
+0 24 17 0
+1
+end_operator
+begin_operator
+unstack a s
+0
+4
+0 2 0 1
+0 19 -1 0
+0 23 0 1
+0 24 18 0
+1
+end_operator
+begin_operator
+unstack a t
+0
+4
+0 2 0 1
+0 20 -1 0
+0 23 0 1
+0 24 19 0
+1
+end_operator
+begin_operator
+unstack a u
+0
+4
+0 2 0 1
+0 21 -1 0
+0 23 0 1
+0 24 20 0
+1
+end_operator
+begin_operator
+unstack a v
+0
+4
+0 2 0 1
+0 22 -1 0
+0 23 0 1
+0 24 21 0
+1
+end_operator
+begin_operator
+unstack b a
+0
+4
+0 2 -1 0
+0 3 0 1
+0 23 0 1
+0 25 1 0
+1
+end_operator
+begin_operator
+unstack b c
+0
+4
+0 3 0 1
+0 4 -1 0
+0 23 0 1
+0 25 2 0
+1
+end_operator
+begin_operator
+unstack b d
+0
+4
+0 3 0 1
+0 5 -1 0
+0 23 0 1
+0 25 3 0
+1
+end_operator
+begin_operator
+unstack b e
+0
+4
+0 3 0 1
+0 6 -1 0
+0 23 0 1
+0 25 4 0
+1
+end_operator
+begin_operator
+unstack b f
+0
+4
+0 3 0 1
+0 7 -1 0
+0 23 0 1
+0 25 5 0
+1
+end_operator
+begin_operator
+unstack b g
+0
+4
+0 3 0 1
+0 8 -1 0
+0 23 0 1
+0 25 6 0
+1
+end_operator
+begin_operator
+unstack b h
+0
+4
+0 3 0 1
+0 9 -1 0
+0 23 0 1
+0 25 7 0
+1
+end_operator
+begin_operator
+unstack b i
+0
+4
+0 3 0 1
+0 10 -1 0
+0 23 0 1
+0 25 8 0
+1
+end_operator
+begin_operator
+unstack b j
+0
+4
+0 3 0 1
+0 1 -1 0
+0 23 0 1
+0 25 9 0
+1
+end_operator
+begin_operator
+unstack b k
+0
+4
+0 3 0 1
+0 11 -1 0
+0 23 0 1
+0 25 10 0
+1
+end_operator
+begin_operator
+unstack b l
+0
+4
+0 3 0 1
+0 12 -1 0
+0 23 0 1
+0 25 11 0
+1
+end_operator
+begin_operator
+unstack b m
+0
+4
+0 3 0 1
+0 13 -1 0
+0 23 0 1
+0 25 12 0
+1
+end_operator
+begin_operator
+unstack b n
+0
+4
+0 3 0 1
+0 14 -1 0
+0 23 0 1
+0 25 13 0
+1
+end_operator
+begin_operator
+unstack b o
+0
+4
+0 3 0 1
+0 15 -1 0
+0 23 0 1
+0 25 14 0
+1
+end_operator
+begin_operator
+unstack b p
+0
+4
+0 3 0 1
+0 16 -1 0
+0 23 0 1
+0 25 15 0
+1
+end_operator
+begin_operator
+unstack b q
+0
+4
+0 3 0 1
+0 17 -1 0
+0 23 0 1
+0 25 16 0
+1
+end_operator
+begin_operator
+unstack b r
+0
+4
+0 3 0 1
+0 18 -1 0
+0 23 0 1
+0 25 17 0
+1
+end_operator
+begin_operator
+unstack b s
+0
+4
+0 3 0 1
+0 19 -1 0
+0 23 0 1
+0 25 18 0
+1
+end_operator
+begin_operator
+unstack b t
+0
+4
+0 3 0 1
+0 20 -1 0
+0 23 0 1
+0 25 19 0
+1
+end_operator
+begin_operator
+unstack b u
+0
+4
+0 3 0 1
+0 21 -1 0
+0 23 0 1
+0 25 20 0
+1
+end_operator
+begin_operator
+unstack b v
+0
+4
+0 3 0 1
+0 22 -1 0
+0 23 0 1
+0 25 21 0
+1
+end_operator
+begin_operator
+unstack c a
+0
+4
+0 2 -1 0
+0 4 0 1
+0 23 0 1
+0 26 1 0
+1
+end_operator
+begin_operator
+unstack c b
+0
+4
+0 3 -1 0
+0 4 0 1
+0 23 0 1
+0 26 2 0
+1
+end_operator
+begin_operator
+unstack c d
+0
+4
+0 4 0 1
+0 5 -1 0
+0 23 0 1
+0 26 3 0
+1
+end_operator
+begin_operator
+unstack c e
+0
+4
+0 4 0 1
+0 6 -1 0
+0 23 0 1
+0 26 4 0
+1
+end_operator
+begin_operator
+unstack c f
+0
+4
+0 4 0 1
+0 7 -1 0
+0 23 0 1
+0 26 5 0
+1
+end_operator
+begin_operator
+unstack c g
+0
+4
+0 4 0 1
+0 8 -1 0
+0 23 0 1
+0 26 6 0
+1
+end_operator
+begin_operator
+unstack c h
+0
+4
+0 4 0 1
+0 9 -1 0
+0 23 0 1
+0 26 7 0
+1
+end_operator
+begin_operator
+unstack c i
+0
+4
+0 4 0 1
+0 10 -1 0
+0 23 0 1
+0 26 8 0
+1
+end_operator
+begin_operator
+unstack c j
+0
+4
+0 4 0 1
+0 1 -1 0
+0 23 0 1
+0 26 9 0
+1
+end_operator
+begin_operator
+unstack c k
+0
+4
+0 4 0 1
+0 11 -1 0
+0 23 0 1
+0 26 10 0
+1
+end_operator
+begin_operator
+unstack c l
+0
+4
+0 4 0 1
+0 12 -1 0
+0 23 0 1
+0 26 11 0
+1
+end_operator
+begin_operator
+unstack c m
+0
+4
+0 4 0 1
+0 13 -1 0
+0 23 0 1
+0 26 12 0
+1
+end_operator
+begin_operator
+unstack c n
+0
+4
+0 4 0 1
+0 14 -1 0
+0 23 0 1
+0 26 13 0
+1
+end_operator
+begin_operator
+unstack c o
+0
+4
+0 4 0 1
+0 15 -1 0
+0 23 0 1
+0 26 14 0
+1
+end_operator
+begin_operator
+unstack c p
+0
+4
+0 4 0 1
+0 16 -1 0
+0 23 0 1
+0 26 15 0
+1
+end_operator
+begin_operator
+unstack c q
+0
+4
+0 4 0 1
+0 17 -1 0
+0 23 0 1
+0 26 16 0
+1
+end_operator
+begin_operator
+unstack c r
+0
+4
+0 4 0 1
+0 18 -1 0
+0 23 0 1
+0 26 17 0
+1
+end_operator
+begin_operator
+unstack c s
+0
+4
+0 4 0 1
+0 19 -1 0
+0 23 0 1
+0 26 18 0
+1
+end_operator
+begin_operator
+unstack c t
+0
+4
+0 4 0 1
+0 20 -1 0
+0 23 0 1
+0 26 19 0
+1
+end_operator
+begin_operator
+unstack c u
+0
+4
+0 4 0 1
+0 21 -1 0
+0 23 0 1
+0 26 20 0
+1
+end_operator
+begin_operator
+unstack c v
+0
+4
+0 4 0 1
+0 22 -1 0
+0 23 0 1
+0 26 21 0
+1
+end_operator
+begin_operator
+unstack d a
+0
+4
+0 2 -1 0
+0 5 0 1
+0 23 0 1
+0 27 1 0
+1
+end_operator
+begin_operator
+unstack d b
+0
+4
+0 3 -1 0
+0 5 0 1
+0 23 0 1
+0 27 2 0
+1
+end_operator
+begin_operator
+unstack d c
+0
+4
+0 4 -1 0
+0 5 0 1
+0 23 0 1
+0 27 3 0
+1
+end_operator
+begin_operator
+unstack d e
+0
+4
+0 5 0 1
+0 6 -1 0
+0 23 0 1
+0 27 4 0
+1
+end_operator
+begin_operator
+unstack d f
+0
+4
+0 5 0 1
+0 7 -1 0
+0 23 0 1
+0 27 5 0
+1
+end_operator
+begin_operator
+unstack d g
+0
+4
+0 5 0 1
+0 8 -1 0
+0 23 0 1
+0 27 6 0
+1
+end_operator
+begin_operator
+unstack d h
+0
+4
+0 5 0 1
+0 9 -1 0
+0 23 0 1
+0 27 7 0
+1
+end_operator
+begin_operator
+unstack d i
+0
+4
+0 5 0 1
+0 10 -1 0
+0 23 0 1
+0 27 8 0
+1
+end_operator
+begin_operator
+unstack d j
+0
+4
+0 5 0 1
+0 1 -1 0
+0 23 0 1
+0 27 9 0
+1
+end_operator
+begin_operator
+unstack d k
+0
+4
+0 5 0 1
+0 11 -1 0
+0 23 0 1
+0 27 10 0
+1
+end_operator
+begin_operator
+unstack d l
+0
+4
+0 5 0 1
+0 12 -1 0
+0 23 0 1
+0 27 11 0
+1
+end_operator
+begin_operator
+unstack d m
+0
+4
+0 5 0 1
+0 13 -1 0
+0 23 0 1
+0 27 12 0
+1
+end_operator
+begin_operator
+unstack d n
+0
+4
+0 5 0 1
+0 14 -1 0
+0 23 0 1
+0 27 13 0
+1
+end_operator
+begin_operator
+unstack d o
+0
+4
+0 5 0 1
+0 15 -1 0
+0 23 0 1
+0 27 14 0
+1
+end_operator
+begin_operator
+unstack d p
+0
+4
+0 5 0 1
+0 16 -1 0
+0 23 0 1
+0 27 15 0
+1
+end_operator
+begin_operator
+unstack d q
+0
+4
+0 5 0 1
+0 17 -1 0
+0 23 0 1
+0 27 16 0
+1
+end_operator
+begin_operator
+unstack d r
+0
+4
+0 5 0 1
+0 18 -1 0
+0 23 0 1
+0 27 17 0
+1
+end_operator
+begin_operator
+unstack d s
+0
+4
+0 5 0 1
+0 19 -1 0
+0 23 0 1
+0 27 18 0
+1
+end_operator
+begin_operator
+unstack d t
+0
+4
+0 5 0 1
+0 20 -1 0
+0 23 0 1
+0 27 19 0
+1
+end_operator
+begin_operator
+unstack d u
+0
+4
+0 5 0 1
+0 21 -1 0
+0 23 0 1
+0 27 20 0
+1
+end_operator
+begin_operator
+unstack d v
+0
+4
+0 5 0 1
+0 22 -1 0
+0 23 0 1
+0 27 21 0
+1
+end_operator
+begin_operator
+unstack e a
+0
+4
+0 2 -1 0
+0 6 0 1
+0 23 0 1
+0 28 1 0
+1
+end_operator
+begin_operator
+unstack e b
+0
+4
+0 3 -1 0
+0 6 0 1
+0 23 0 1
+0 28 2 0
+1
+end_operator
+begin_operator
+unstack e c
+0
+4
+0 4 -1 0
+0 6 0 1
+0 23 0 1
+0 28 3 0
+1
+end_operator
+begin_operator
+unstack e d
+0
+4
+0 5 -1 0
+0 6 0 1
+0 23 0 1
+0 28 4 0
+1
+end_operator
+begin_operator
+unstack e f
+0
+4
+0 6 0 1
+0 7 -1 0
+0 23 0 1
+0 28 5 0
+1
+end_operator
+begin_operator
+unstack e g
+0
+4
+0 6 0 1
+0 8 -1 0
+0 23 0 1
+0 28 6 0
+1
+end_operator
+begin_operator
+unstack e h
+0
+4
+0 6 0 1
+0 9 -1 0
+0 23 0 1
+0 28 7 0
+1
+end_operator
+begin_operator
+unstack e i
+0
+4
+0 6 0 1
+0 10 -1 0
+0 23 0 1
+0 28 8 0
+1
+end_operator
+begin_operator
+unstack e j
+0
+4
+0 6 0 1
+0 1 -1 0
+0 23 0 1
+0 28 9 0
+1
+end_operator
+begin_operator
+unstack e k
+0
+4
+0 6 0 1
+0 11 -1 0
+0 23 0 1
+0 28 10 0
+1
+end_operator
+begin_operator
+unstack e l
+0
+4
+0 6 0 1
+0 12 -1 0
+0 23 0 1
+0 28 11 0
+1
+end_operator
+begin_operator
+unstack e m
+0
+4
+0 6 0 1
+0 13 -1 0
+0 23 0 1
+0 28 12 0
+1
+end_operator
+begin_operator
+unstack e n
+0
+4
+0 6 0 1
+0 14 -1 0
+0 23 0 1
+0 28 13 0
+1
+end_operator
+begin_operator
+unstack e o
+0
+4
+0 6 0 1
+0 15 -1 0
+0 23 0 1
+0 28 14 0
+1
+end_operator
+begin_operator
+unstack e p
+0
+4
+0 6 0 1
+0 16 -1 0
+0 23 0 1
+0 28 15 0
+1
+end_operator
+begin_operator
+unstack e q
+0
+4
+0 6 0 1
+0 17 -1 0
+0 23 0 1
+0 28 16 0
+1
+end_operator
+begin_operator
+unstack e r
+0
+4
+0 6 0 1
+0 18 -1 0
+0 23 0 1
+0 28 17 0
+1
+end_operator
+begin_operator
+unstack e s
+0
+4
+0 6 0 1
+0 19 -1 0
+0 23 0 1
+0 28 18 0
+1
+end_operator
+begin_operator
+unstack e t
+0
+4
+0 6 0 1
+0 20 -1 0
+0 23 0 1
+0 28 19 0
+1
+end_operator
+begin_operator
+unstack e u
+0
+4
+0 6 0 1
+0 21 -1 0
+0 23 0 1
+0 28 20 0
+1
+end_operator
+begin_operator
+unstack e v
+0
+4
+0 6 0 1
+0 22 -1 0
+0 23 0 1
+0 28 21 0
+1
+end_operator
+begin_operator
+unstack f a
+0
+4
+0 2 -1 0
+0 7 0 1
+0 23 0 1
+0 29 1 0
+1
+end_operator
+begin_operator
+unstack f b
+0
+4
+0 3 -1 0
+0 7 0 1
+0 23 0 1
+0 29 2 0
+1
+end_operator
+begin_operator
+unstack f c
+0
+4
+0 4 -1 0
+0 7 0 1
+0 23 0 1
+0 29 3 0
+1
+end_operator
+begin_operator
+unstack f d
+0
+4
+0 5 -1 0
+0 7 0 1
+0 23 0 1
+0 29 4 0
+1
+end_operator
+begin_operator
+unstack f e
+0
+4
+0 6 -1 0
+0 7 0 1
+0 23 0 1
+0 29 5 0
+1
+end_operator
+begin_operator
+unstack f g
+0
+4
+0 7 0 1
+0 8 -1 0
+0 23 0 1
+0 29 6 0
+1
+end_operator
+begin_operator
+unstack f h
+0
+4
+0 7 0 1
+0 9 -1 0
+0 23 0 1
+0 29 7 0
+1
+end_operator
+begin_operator
+unstack f i
+0
+4
+0 7 0 1
+0 10 -1 0
+0 23 0 1
+0 29 8 0
+1
+end_operator
+begin_operator
+unstack f j
+0
+4
+0 7 0 1
+0 1 -1 0
+0 23 0 1
+0 29 9 0
+1
+end_operator
+begin_operator
+unstack f k
+0
+4
+0 7 0 1
+0 11 -1 0
+0 23 0 1
+0 29 10 0
+1
+end_operator
+begin_operator
+unstack f l
+0
+4
+0 7 0 1
+0 12 -1 0
+0 23 0 1
+0 29 11 0
+1
+end_operator
+begin_operator
+unstack f m
+0
+4
+0 7 0 1
+0 13 -1 0
+0 23 0 1
+0 29 12 0
+1
+end_operator
+begin_operator
+unstack f n
+0
+4
+0 7 0 1
+0 14 -1 0
+0 23 0 1
+0 29 13 0
+1
+end_operator
+begin_operator
+unstack f o
+0
+4
+0 7 0 1
+0 15 -1 0
+0 23 0 1
+0 29 14 0
+1
+end_operator
+begin_operator
+unstack f p
+0
+4
+0 7 0 1
+0 16 -1 0
+0 23 0 1
+0 29 15 0
+1
+end_operator
+begin_operator
+unstack f q
+0
+4
+0 7 0 1
+0 17 -1 0
+0 23 0 1
+0 29 16 0
+1
+end_operator
+begin_operator
+unstack f r
+0
+4
+0 7 0 1
+0 18 -1 0
+0 23 0 1
+0 29 17 0
+1
+end_operator
+begin_operator
+unstack f s
+0
+4
+0 7 0 1
+0 19 -1 0
+0 23 0 1
+0 29 18 0
+1
+end_operator
+begin_operator
+unstack f t
+0
+4
+0 7 0 1
+0 20 -1 0
+0 23 0 1
+0 29 19 0
+1
+end_operator
+begin_operator
+unstack f u
+0
+4
+0 7 0 1
+0 21 -1 0
+0 23 0 1
+0 29 20 0
+1
+end_operator
+begin_operator
+unstack f v
+0
+4
+0 7 0 1
+0 22 -1 0
+0 23 0 1
+0 29 21 0
+1
+end_operator
+begin_operator
+unstack g a
+0
+4
+0 2 -1 0
+0 8 0 1
+0 23 0 1
+0 30 1 0
+1
+end_operator
+begin_operator
+unstack g b
+0
+4
+0 3 -1 0
+0 8 0 1
+0 23 0 1
+0 30 2 0
+1
+end_operator
+begin_operator
+unstack g c
+0
+4
+0 4 -1 0
+0 8 0 1
+0 23 0 1
+0 30 3 0
+1
+end_operator
+begin_operator
+unstack g d
+0
+4
+0 5 -1 0
+0 8 0 1
+0 23 0 1
+0 30 4 0
+1
+end_operator
+begin_operator
+unstack g e
+0
+4
+0 6 -1 0
+0 8 0 1
+0 23 0 1
+0 30 5 0
+1
+end_operator
+begin_operator
+unstack g f
+0
+4
+0 7 -1 0
+0 8 0 1
+0 23 0 1
+0 30 6 0
+1
+end_operator
+begin_operator
+unstack g h
+0
+4
+0 8 0 1
+0 9 -1 0
+0 23 0 1
+0 30 7 0
+1
+end_operator
+begin_operator
+unstack g i
+0
+4
+0 8 0 1
+0 10 -1 0
+0 23 0 1
+0 30 8 0
+1
+end_operator
+begin_operator
+unstack g j
+0
+4
+0 8 0 1
+0 1 -1 0
+0 23 0 1
+0 30 9 0
+1
+end_operator
+begin_operator
+unstack g k
+0
+4
+0 8 0 1
+0 11 -1 0
+0 23 0 1
+0 30 10 0
+1
+end_operator
+begin_operator
+unstack g l
+0
+4
+0 8 0 1
+0 12 -1 0
+0 23 0 1
+0 30 11 0
+1
+end_operator
+begin_operator
+unstack g m
+0
+4
+0 8 0 1
+0 13 -1 0
+0 23 0 1
+0 30 12 0
+1
+end_operator
+begin_operator
+unstack g n
+0
+4
+0 8 0 1
+0 14 -1 0
+0 23 0 1
+0 30 13 0
+1
+end_operator
+begin_operator
+unstack g o
+0
+4
+0 8 0 1
+0 15 -1 0
+0 23 0 1
+0 30 14 0
+1
+end_operator
+begin_operator
+unstack g p
+0
+4
+0 8 0 1
+0 16 -1 0
+0 23 0 1
+0 30 15 0
+1
+end_operator
+begin_operator
+unstack g q
+0
+4
+0 8 0 1
+0 17 -1 0
+0 23 0 1
+0 30 16 0
+1
+end_operator
+begin_operator
+unstack g r
+0
+4
+0 8 0 1
+0 18 -1 0
+0 23 0 1
+0 30 17 0
+1
+end_operator
+begin_operator
+unstack g s
+0
+4
+0 8 0 1
+0 19 -1 0
+0 23 0 1
+0 30 18 0
+1
+end_operator
+begin_operator
+unstack g t
+0
+4
+0 8 0 1
+0 20 -1 0
+0 23 0 1
+0 30 19 0
+1
+end_operator
+begin_operator
+unstack g u
+0
+4
+0 8 0 1
+0 21 -1 0
+0 23 0 1
+0 30 20 0
+1
+end_operator
+begin_operator
+unstack g v
+0
+4
+0 8 0 1
+0 22 -1 0
+0 23 0 1
+0 30 21 0
+1
+end_operator
+begin_operator
+unstack h a
+0
+4
+0 2 -1 0
+0 9 0 1
+0 23 0 1
+0 31 1 0
+1
+end_operator
+begin_operator
+unstack h b
+0
+4
+0 3 -1 0
+0 9 0 1
+0 23 0 1
+0 31 2 0
+1
+end_operator
+begin_operator
+unstack h c
+0
+4
+0 4 -1 0
+0 9 0 1
+0 23 0 1
+0 31 3 0
+1
+end_operator
+begin_operator
+unstack h d
+0
+4
+0 5 -1 0
+0 9 0 1
+0 23 0 1
+0 31 4 0
+1
+end_operator
+begin_operator
+unstack h e
+0
+4
+0 6 -1 0
+0 9 0 1
+0 23 0 1
+0 31 5 0
+1
+end_operator
+begin_operator
+unstack h f
+0
+4
+0 7 -1 0
+0 9 0 1
+0 23 0 1
+0 31 6 0
+1
+end_operator
+begin_operator
+unstack h g
+0
+4
+0 8 -1 0
+0 9 0 1
+0 23 0 1
+0 31 7 0
+1
+end_operator
+begin_operator
+unstack h i
+0
+4
+0 9 0 1
+0 10 -1 0
+0 23 0 1
+0 31 8 0
+1
+end_operator
+begin_operator
+unstack h j
+0
+4
+0 9 0 1
+0 1 -1 0
+0 23 0 1
+0 31 9 0
+1
+end_operator
+begin_operator
+unstack h k
+0
+4
+0 9 0 1
+0 11 -1 0
+0 23 0 1
+0 31 10 0
+1
+end_operator
+begin_operator
+unstack h l
+0
+4
+0 9 0 1
+0 12 -1 0
+0 23 0 1
+0 31 11 0
+1
+end_operator
+begin_operator
+unstack h m
+0
+4
+0 9 0 1
+0 13 -1 0
+0 23 0 1
+0 31 12 0
+1
+end_operator
+begin_operator
+unstack h n
+0
+4
+0 9 0 1
+0 14 -1 0
+0 23 0 1
+0 31 13 0
+1
+end_operator
+begin_operator
+unstack h o
+0
+4
+0 9 0 1
+0 15 -1 0
+0 23 0 1
+0 31 14 0
+1
+end_operator
+begin_operator
+unstack h p
+0
+4
+0 9 0 1
+0 16 -1 0
+0 23 0 1
+0 31 15 0
+1
+end_operator
+begin_operator
+unstack h q
+0
+4
+0 9 0 1
+0 17 -1 0
+0 23 0 1
+0 31 16 0
+1
+end_operator
+begin_operator
+unstack h r
+0
+4
+0 9 0 1
+0 18 -1 0
+0 23 0 1
+0 31 17 0
+1
+end_operator
+begin_operator
+unstack h s
+0
+4
+0 9 0 1
+0 19 -1 0
+0 23 0 1
+0 31 18 0
+1
+end_operator
+begin_operator
+unstack h t
+0
+4
+0 9 0 1
+0 20 -1 0
+0 23 0 1
+0 31 19 0
+1
+end_operator
+begin_operator
+unstack h u
+0
+4
+0 9 0 1
+0 21 -1 0
+0 23 0 1
+0 31 20 0
+1
+end_operator
+begin_operator
+unstack h v
+0
+4
+0 9 0 1
+0 22 -1 0
+0 23 0 1
+0 31 21 0
+1
+end_operator
+begin_operator
+unstack i a
+0
+4
+0 2 -1 0
+0 10 0 1
+0 23 0 1
+0 32 1 0
+1
+end_operator
+begin_operator
+unstack i b
+0
+4
+0 3 -1 0
+0 10 0 1
+0 23 0 1
+0 32 2 0
+1
+end_operator
+begin_operator
+unstack i c
+0
+4
+0 4 -1 0
+0 10 0 1
+0 23 0 1
+0 32 3 0
+1
+end_operator
+begin_operator
+unstack i d
+0
+4
+0 5 -1 0
+0 10 0 1
+0 23 0 1
+0 32 4 0
+1
+end_operator
+begin_operator
+unstack i e
+0
+4
+0 6 -1 0
+0 10 0 1
+0 23 0 1
+0 32 5 0
+1
+end_operator
+begin_operator
+unstack i f
+0
+4
+0 7 -1 0
+0 10 0 1
+0 23 0 1
+0 32 6 0
+1
+end_operator
+begin_operator
+unstack i g
+0
+4
+0 8 -1 0
+0 10 0 1
+0 23 0 1
+0 32 7 0
+1
+end_operator
+begin_operator
+unstack i h
+0
+4
+0 9 -1 0
+0 10 0 1
+0 23 0 1
+0 32 8 0
+1
+end_operator
+begin_operator
+unstack i j
+0
+4
+0 10 0 1
+0 1 -1 0
+0 23 0 1
+0 32 9 0
+1
+end_operator
+begin_operator
+unstack i k
+0
+4
+0 10 0 1
+0 11 -1 0
+0 23 0 1
+0 32 10 0
+1
+end_operator
+begin_operator
+unstack i l
+0
+4
+0 10 0 1
+0 12 -1 0
+0 23 0 1
+0 32 11 0
+1
+end_operator
+begin_operator
+unstack i m
+0
+4
+0 10 0 1
+0 13 -1 0
+0 23 0 1
+0 32 12 0
+1
+end_operator
+begin_operator
+unstack i n
+0
+4
+0 10 0 1
+0 14 -1 0
+0 23 0 1
+0 32 13 0
+1
+end_operator
+begin_operator
+unstack i o
+0
+4
+0 10 0 1
+0 15 -1 0
+0 23 0 1
+0 32 14 0
+1
+end_operator
+begin_operator
+unstack i p
+0
+4
+0 10 0 1
+0 16 -1 0
+0 23 0 1
+0 32 15 0
+1
+end_operator
+begin_operator
+unstack i q
+0
+4
+0 10 0 1
+0 17 -1 0
+0 23 0 1
+0 32 16 0
+1
+end_operator
+begin_operator
+unstack i r
+0
+4
+0 10 0 1
+0 18 -1 0
+0 23 0 1
+0 32 17 0
+1
+end_operator
+begin_operator
+unstack i s
+0
+4
+0 10 0 1
+0 19 -1 0
+0 23 0 1
+0 32 18 0
+1
+end_operator
+begin_operator
+unstack i t
+0
+4
+0 10 0 1
+0 20 -1 0
+0 23 0 1
+0 32 19 0
+1
+end_operator
+begin_operator
+unstack i u
+0
+4
+0 10 0 1
+0 21 -1 0
+0 23 0 1
+0 32 20 0
+1
+end_operator
+begin_operator
+unstack i v
+0
+4
+0 10 0 1
+0 22 -1 0
+0 23 0 1
+0 32 21 0
+1
+end_operator
+begin_operator
+unstack j a
+0
+4
+0 2 -1 0
+0 1 0 1
+0 23 0 1
+0 0 1 0
+1
+end_operator
+begin_operator
+unstack j b
+0
+4
+0 3 -1 0
+0 1 0 1
+0 23 0 1
+0 0 2 0
+1
+end_operator
+begin_operator
+unstack j c
+0
+4
+0 4 -1 0
+0 1 0 1
+0 23 0 1
+0 0 3 0
+1
+end_operator
+begin_operator
+unstack j d
+0
+4
+0 5 -1 0
+0 1 0 1
+0 23 0 1
+0 0 4 0
+1
+end_operator
+begin_operator
+unstack j e
+0
+4
+0 6 -1 0
+0 1 0 1
+0 23 0 1
+0 0 5 0
+1
+end_operator
+begin_operator
+unstack j f
+0
+4
+0 7 -1 0
+0 1 0 1
+0 23 0 1
+0 0 6 0
+1
+end_operator
+begin_operator
+unstack j g
+0
+4
+0 8 -1 0
+0 1 0 1
+0 23 0 1
+0 0 7 0
+1
+end_operator
+begin_operator
+unstack j h
+0
+4
+0 9 -1 0
+0 1 0 1
+0 23 0 1
+0 0 8 0
+1
+end_operator
+begin_operator
+unstack j i
+0
+4
+0 10 -1 0
+0 1 0 1
+0 23 0 1
+0 0 9 0
+1
+end_operator
+begin_operator
+unstack j k
+0
+4
+0 1 0 1
+0 11 -1 0
+0 23 0 1
+0 0 10 0
+1
+end_operator
+begin_operator
+unstack j l
+0
+4
+0 1 0 1
+0 12 -1 0
+0 23 0 1
+0 0 11 0
+1
+end_operator
+begin_operator
+unstack j m
+0
+4
+0 1 0 1
+0 13 -1 0
+0 23 0 1
+0 0 12 0
+1
+end_operator
+begin_operator
+unstack j n
+0
+4
+0 1 0 1
+0 14 -1 0
+0 23 0 1
+0 0 13 0
+1
+end_operator
+begin_operator
+unstack j o
+0
+4
+0 1 0 1
+0 15 -1 0
+0 23 0 1
+0 0 14 0
+1
+end_operator
+begin_operator
+unstack j p
+0
+4
+0 1 0 1
+0 16 -1 0
+0 23 0 1
+0 0 15 0
+1
+end_operator
+begin_operator
+unstack j q
+0
+4
+0 1 0 1
+0 17 -1 0
+0 23 0 1
+0 0 16 0
+1
+end_operator
+begin_operator
+unstack j r
+0
+4
+0 1 0 1
+0 18 -1 0
+0 23 0 1
+0 0 17 0
+1
+end_operator
+begin_operator
+unstack j s
+0
+4
+0 1 0 1
+0 19 -1 0
+0 23 0 1
+0 0 18 0
+1
+end_operator
+begin_operator
+unstack j t
+0
+4
+0 1 0 1
+0 20 -1 0
+0 23 0 1
+0 0 19 0
+1
+end_operator
+begin_operator
+unstack j u
+0
+4
+0 1 0 1
+0 21 -1 0
+0 23 0 1
+0 0 20 0
+1
+end_operator
+begin_operator
+unstack j v
+0
+4
+0 1 0 1
+0 22 -1 0
+0 23 0 1
+0 0 21 0
+1
+end_operator
+begin_operator
+unstack k a
+0
+4
+0 2 -1 0
+0 11 0 1
+0 23 0 1
+0 33 1 0
+1
+end_operator
+begin_operator
+unstack k b
+0
+4
+0 3 -1 0
+0 11 0 1
+0 23 0 1
+0 33 2 0
+1
+end_operator
+begin_operator
+unstack k c
+0
+4
+0 4 -1 0
+0 11 0 1
+0 23 0 1
+0 33 3 0
+1
+end_operator
+begin_operator
+unstack k d
+0
+4
+0 5 -1 0
+0 11 0 1
+0 23 0 1
+0 33 4 0
+1
+end_operator
+begin_operator
+unstack k e
+0
+4
+0 6 -1 0
+0 11 0 1
+0 23 0 1
+0 33 5 0
+1
+end_operator
+begin_operator
+unstack k f
+0
+4
+0 7 -1 0
+0 11 0 1
+0 23 0 1
+0 33 6 0
+1
+end_operator
+begin_operator
+unstack k g
+0
+4
+0 8 -1 0
+0 11 0 1
+0 23 0 1
+0 33 7 0
+1
+end_operator
+begin_operator
+unstack k h
+0
+4
+0 9 -1 0
+0 11 0 1
+0 23 0 1
+0 33 8 0
+1
+end_operator
+begin_operator
+unstack k i
+0
+4
+0 10 -1 0
+0 11 0 1
+0 23 0 1
+0 33 9 0
+1
+end_operator
+begin_operator
+unstack k j
+0
+4
+0 1 -1 0
+0 11 0 1
+0 23 0 1
+0 33 10 0
+1
+end_operator
+begin_operator
+unstack k l
+0
+4
+0 11 0 1
+0 12 -1 0
+0 23 0 1
+0 33 11 0
+1
+end_operator
+begin_operator
+unstack k m
+0
+4
+0 11 0 1
+0 13 -1 0
+0 23 0 1
+0 33 12 0
+1
+end_operator
+begin_operator
+unstack k n
+0
+4
+0 11 0 1
+0 14 -1 0
+0 23 0 1
+0 33 13 0
+1
+end_operator
+begin_operator
+unstack k o
+0
+4
+0 11 0 1
+0 15 -1 0
+0 23 0 1
+0 33 14 0
+1
+end_operator
+begin_operator
+unstack k p
+0
+4
+0 11 0 1
+0 16 -1 0
+0 23 0 1
+0 33 15 0
+1
+end_operator
+begin_operator
+unstack k q
+0
+4
+0 11 0 1
+0 17 -1 0
+0 23 0 1
+0 33 16 0
+1
+end_operator
+begin_operator
+unstack k r
+0
+4
+0 11 0 1
+0 18 -1 0
+0 23 0 1
+0 33 17 0
+1
+end_operator
+begin_operator
+unstack k s
+0
+4
+0 11 0 1
+0 19 -1 0
+0 23 0 1
+0 33 18 0
+1
+end_operator
+begin_operator
+unstack k t
+0
+4
+0 11 0 1
+0 20 -1 0
+0 23 0 1
+0 33 19 0
+1
+end_operator
+begin_operator
+unstack k u
+0
+4
+0 11 0 1
+0 21 -1 0
+0 23 0 1
+0 33 20 0
+1
+end_operator
+begin_operator
+unstack k v
+0
+4
+0 11 0 1
+0 22 -1 0
+0 23 0 1
+0 33 21 0
+1
+end_operator
+begin_operator
+unstack l a
+0
+4
+0 2 -1 0
+0 12 0 1
+0 23 0 1
+0 34 1 0
+1
+end_operator
+begin_operator
+unstack l b
+0
+4
+0 3 -1 0
+0 12 0 1
+0 23 0 1
+0 34 2 0
+1
+end_operator
+begin_operator
+unstack l c
+0
+4
+0 4 -1 0
+0 12 0 1
+0 23 0 1
+0 34 3 0
+1
+end_operator
+begin_operator
+unstack l d
+0
+4
+0 5 -1 0
+0 12 0 1
+0 23 0 1
+0 34 4 0
+1
+end_operator
+begin_operator
+unstack l e
+0
+4
+0 6 -1 0
+0 12 0 1
+0 23 0 1
+0 34 5 0
+1
+end_operator
+begin_operator
+unstack l f
+0
+4
+0 7 -1 0
+0 12 0 1
+0 23 0 1
+0 34 6 0
+1
+end_operator
+begin_operator
+unstack l g
+0
+4
+0 8 -1 0
+0 12 0 1
+0 23 0 1
+0 34 7 0
+1
+end_operator
+begin_operator
+unstack l h
+0
+4
+0 9 -1 0
+0 12 0 1
+0 23 0 1
+0 34 8 0
+1
+end_operator
+begin_operator
+unstack l i
+0
+4
+0 10 -1 0
+0 12 0 1
+0 23 0 1
+0 34 9 0
+1
+end_operator
+begin_operator
+unstack l j
+0
+4
+0 1 -1 0
+0 12 0 1
+0 23 0 1
+0 34 10 0
+1
+end_operator
+begin_operator
+unstack l k
+0
+4
+0 11 -1 0
+0 12 0 1
+0 23 0 1
+0 34 11 0
+1
+end_operator
+begin_operator
+unstack l m
+0
+4
+0 12 0 1
+0 13 -1 0
+0 23 0 1
+0 34 12 0
+1
+end_operator
+begin_operator
+unstack l n
+0
+4
+0 12 0 1
+0 14 -1 0
+0 23 0 1
+0 34 13 0
+1
+end_operator
+begin_operator
+unstack l o
+0
+4
+0 12 0 1
+0 15 -1 0
+0 23 0 1
+0 34 14 0
+1
+end_operator
+begin_operator
+unstack l p
+0
+4
+0 12 0 1
+0 16 -1 0
+0 23 0 1
+0 34 15 0
+1
+end_operator
+begin_operator
+unstack l q
+0
+4
+0 12 0 1
+0 17 -1 0
+0 23 0 1
+0 34 16 0
+1
+end_operator
+begin_operator
+unstack l r
+0
+4
+0 12 0 1
+0 18 -1 0
+0 23 0 1
+0 34 17 0
+1
+end_operator
+begin_operator
+unstack l s
+0
+4
+0 12 0 1
+0 19 -1 0
+0 23 0 1
+0 34 18 0
+1
+end_operator
+begin_operator
+unstack l t
+0
+4
+0 12 0 1
+0 20 -1 0
+0 23 0 1
+0 34 19 0
+1
+end_operator
+begin_operator
+unstack l u
+0
+4
+0 12 0 1
+0 21 -1 0
+0 23 0 1
+0 34 20 0
+1
+end_operator
+begin_operator
+unstack l v
+0
+4
+0 12 0 1
+0 22 -1 0
+0 23 0 1
+0 34 21 0
+1
+end_operator
+begin_operator
+unstack m a
+0
+4
+0 2 -1 0
+0 13 0 1
+0 23 0 1
+0 35 1 0
+1
+end_operator
+begin_operator
+unstack m b
+0
+4
+0 3 -1 0
+0 13 0 1
+0 23 0 1
+0 35 2 0
+1
+end_operator
+begin_operator
+unstack m c
+0
+4
+0 4 -1 0
+0 13 0 1
+0 23 0 1
+0 35 3 0
+1
+end_operator
+begin_operator
+unstack m d
+0
+4
+0 5 -1 0
+0 13 0 1
+0 23 0 1
+0 35 4 0
+1
+end_operator
+begin_operator
+unstack m e
+0
+4
+0 6 -1 0
+0 13 0 1
+0 23 0 1
+0 35 5 0
+1
+end_operator
+begin_operator
+unstack m f
+0
+4
+0 7 -1 0
+0 13 0 1
+0 23 0 1
+0 35 6 0
+1
+end_operator
+begin_operator
+unstack m g
+0
+4
+0 8 -1 0
+0 13 0 1
+0 23 0 1
+0 35 7 0
+1
+end_operator
+begin_operator
+unstack m h
+0
+4
+0 9 -1 0
+0 13 0 1
+0 23 0 1
+0 35 8 0
+1
+end_operator
+begin_operator
+unstack m i
+0
+4
+0 10 -1 0
+0 13 0 1
+0 23 0 1
+0 35 9 0
+1
+end_operator
+begin_operator
+unstack m j
+0
+4
+0 1 -1 0
+0 13 0 1
+0 23 0 1
+0 35 10 0
+1
+end_operator
+begin_operator
+unstack m k
+0
+4
+0 11 -1 0
+0 13 0 1
+0 23 0 1
+0 35 11 0
+1
+end_operator
+begin_operator
+unstack m l
+0
+4
+0 12 -1 0
+0 13 0 1
+0 23 0 1
+0 35 12 0
+1
+end_operator
+begin_operator
+unstack m n
+0
+4
+0 13 0 1
+0 14 -1 0
+0 23 0 1
+0 35 13 0
+1
+end_operator
+begin_operator
+unstack m o
+0
+4
+0 13 0 1
+0 15 -1 0
+0 23 0 1
+0 35 14 0
+1
+end_operator
+begin_operator
+unstack m p
+0
+4
+0 13 0 1
+0 16 -1 0
+0 23 0 1
+0 35 15 0
+1
+end_operator
+begin_operator
+unstack m q
+0
+4
+0 13 0 1
+0 17 -1 0
+0 23 0 1
+0 35 16 0
+1
+end_operator
+begin_operator
+unstack m r
+0
+4
+0 13 0 1
+0 18 -1 0
+0 23 0 1
+0 35 17 0
+1
+end_operator
+begin_operator
+unstack m s
+0
+4
+0 13 0 1
+0 19 -1 0
+0 23 0 1
+0 35 18 0
+1
+end_operator
+begin_operator
+unstack m t
+0
+4
+0 13 0 1
+0 20 -1 0
+0 23 0 1
+0 35 19 0
+1
+end_operator
+begin_operator
+unstack m u
+0
+4
+0 13 0 1
+0 21 -1 0
+0 23 0 1
+0 35 20 0
+1
+end_operator
+begin_operator
+unstack m v
+0
+4
+0 13 0 1
+0 22 -1 0
+0 23 0 1
+0 35 21 0
+1
+end_operator
+begin_operator
+unstack n a
+0
+4
+0 2 -1 0
+0 14 0 1
+0 23 0 1
+0 36 1 0
+1
+end_operator
+begin_operator
+unstack n b
+0
+4
+0 3 -1 0
+0 14 0 1
+0 23 0 1
+0 36 2 0
+1
+end_operator
+begin_operator
+unstack n c
+0
+4
+0 4 -1 0
+0 14 0 1
+0 23 0 1
+0 36 3 0
+1
+end_operator
+begin_operator
+unstack n d
+0
+4
+0 5 -1 0
+0 14 0 1
+0 23 0 1
+0 36 4 0
+1
+end_operator
+begin_operator
+unstack n e
+0
+4
+0 6 -1 0
+0 14 0 1
+0 23 0 1
+0 36 5 0
+1
+end_operator
+begin_operator
+unstack n f
+0
+4
+0 7 -1 0
+0 14 0 1
+0 23 0 1
+0 36 6 0
+1
+end_operator
+begin_operator
+unstack n g
+0
+4
+0 8 -1 0
+0 14 0 1
+0 23 0 1
+0 36 7 0
+1
+end_operator
+begin_operator
+unstack n h
+0
+4
+0 9 -1 0
+0 14 0 1
+0 23 0 1
+0 36 8 0
+1
+end_operator
+begin_operator
+unstack n i
+0
+4
+0 10 -1 0
+0 14 0 1
+0 23 0 1
+0 36 9 0
+1
+end_operator
+begin_operator
+unstack n j
+0
+4
+0 1 -1 0
+0 14 0 1
+0 23 0 1
+0 36 10 0
+1
+end_operator
+begin_operator
+unstack n k
+0
+4
+0 11 -1 0
+0 14 0 1
+0 23 0 1
+0 36 11 0
+1
+end_operator
+begin_operator
+unstack n l
+0
+4
+0 12 -1 0
+0 14 0 1
+0 23 0 1
+0 36 12 0
+1
+end_operator
+begin_operator
+unstack n m
+0
+4
+0 13 -1 0
+0 14 0 1
+0 23 0 1
+0 36 13 0
+1
+end_operator
+begin_operator
+unstack n o
+0
+4
+0 14 0 1
+0 15 -1 0
+0 23 0 1
+0 36 14 0
+1
+end_operator
+begin_operator
+unstack n p
+0
+4
+0 14 0 1
+0 16 -1 0
+0 23 0 1
+0 36 15 0
+1
+end_operator
+begin_operator
+unstack n q
+0
+4
+0 14 0 1
+0 17 -1 0
+0 23 0 1
+0 36 16 0
+1
+end_operator
+begin_operator
+unstack n r
+0
+4
+0 14 0 1
+0 18 -1 0
+0 23 0 1
+0 36 17 0
+1
+end_operator
+begin_operator
+unstack n s
+0
+4
+0 14 0 1
+0 19 -1 0
+0 23 0 1
+0 36 18 0
+1
+end_operator
+begin_operator
+unstack n t
+0
+4
+0 14 0 1
+0 20 -1 0
+0 23 0 1
+0 36 19 0
+1
+end_operator
+begin_operator
+unstack n u
+0
+4
+0 14 0 1
+0 21 -1 0
+0 23 0 1
+0 36 20 0
+1
+end_operator
+begin_operator
+unstack n v
+0
+4
+0 14 0 1
+0 22 -1 0
+0 23 0 1
+0 36 21 0
+1
+end_operator
+begin_operator
+unstack o a
+0
+4
+0 2 -1 0
+0 15 0 1
+0 23 0 1
+0 37 1 0
+1
+end_operator
+begin_operator
+unstack o b
+0
+4
+0 3 -1 0
+0 15 0 1
+0 23 0 1
+0 37 2 0
+1
+end_operator
+begin_operator
+unstack o c
+0
+4
+0 4 -1 0
+0 15 0 1
+0 23 0 1
+0 37 3 0
+1
+end_operator
+begin_operator
+unstack o d
+0
+4
+0 5 -1 0
+0 15 0 1
+0 23 0 1
+0 37 4 0
+1
+end_operator
+begin_operator
+unstack o e
+0
+4
+0 6 -1 0
+0 15 0 1
+0 23 0 1
+0 37 5 0
+1
+end_operator
+begin_operator
+unstack o f
+0
+4
+0 7 -1 0
+0 15 0 1
+0 23 0 1
+0 37 6 0
+1
+end_operator
+begin_operator
+unstack o g
+0
+4
+0 8 -1 0
+0 15 0 1
+0 23 0 1
+0 37 7 0
+1
+end_operator
+begin_operator
+unstack o h
+0
+4
+0 9 -1 0
+0 15 0 1
+0 23 0 1
+0 37 8 0
+1
+end_operator
+begin_operator
+unstack o i
+0
+4
+0 10 -1 0
+0 15 0 1
+0 23 0 1
+0 37 9 0
+1
+end_operator
+begin_operator
+unstack o j
+0
+4
+0 1 -1 0
+0 15 0 1
+0 23 0 1
+0 37 10 0
+1
+end_operator
+begin_operator
+unstack o k
+0
+4
+0 11 -1 0
+0 15 0 1
+0 23 0 1
+0 37 11 0
+1
+end_operator
+begin_operator
+unstack o l
+0
+4
+0 12 -1 0
+0 15 0 1
+0 23 0 1
+0 37 12 0
+1
+end_operator
+begin_operator
+unstack o m
+0
+4
+0 13 -1 0
+0 15 0 1
+0 23 0 1
+0 37 13 0
+1
+end_operator
+begin_operator
+unstack o n
+0
+4
+0 14 -1 0
+0 15 0 1
+0 23 0 1
+0 37 14 0
+1
+end_operator
+begin_operator
+unstack o p
+0
+4
+0 15 0 1
+0 16 -1 0
+0 23 0 1
+0 37 15 0
+1
+end_operator
+begin_operator
+unstack o q
+0
+4
+0 15 0 1
+0 17 -1 0
+0 23 0 1
+0 37 16 0
+1
+end_operator
+begin_operator
+unstack o r
+0
+4
+0 15 0 1
+0 18 -1 0
+0 23 0 1
+0 37 17 0
+1
+end_operator
+begin_operator
+unstack o s
+0
+4
+0 15 0 1
+0 19 -1 0
+0 23 0 1
+0 37 18 0
+1
+end_operator
+begin_operator
+unstack o t
+0
+4
+0 15 0 1
+0 20 -1 0
+0 23 0 1
+0 37 19 0
+1
+end_operator
+begin_operator
+unstack o u
+0
+4
+0 15 0 1
+0 21 -1 0
+0 23 0 1
+0 37 20 0
+1
+end_operator
+begin_operator
+unstack o v
+0
+4
+0 15 0 1
+0 22 -1 0
+0 23 0 1
+0 37 21 0
+1
+end_operator
+begin_operator
+unstack p a
+0
+4
+0 2 -1 0
+0 16 0 1
+0 23 0 1
+0 38 1 0
+1
+end_operator
+begin_operator
+unstack p b
+0
+4
+0 3 -1 0
+0 16 0 1
+0 23 0 1
+0 38 2 0
+1
+end_operator
+begin_operator
+unstack p c
+0
+4
+0 4 -1 0
+0 16 0 1
+0 23 0 1
+0 38 3 0
+1
+end_operator
+begin_operator
+unstack p d
+0
+4
+0 5 -1 0
+0 16 0 1
+0 23 0 1
+0 38 4 0
+1
+end_operator
+begin_operator
+unstack p e
+0
+4
+0 6 -1 0
+0 16 0 1
+0 23 0 1
+0 38 5 0
+1
+end_operator
+begin_operator
+unstack p f
+0
+4
+0 7 -1 0
+0 16 0 1
+0 23 0 1
+0 38 6 0
+1
+end_operator
+begin_operator
+unstack p g
+0
+4
+0 8 -1 0
+0 16 0 1
+0 23 0 1
+0 38 7 0
+1
+end_operator
+begin_operator
+unstack p h
+0
+4
+0 9 -1 0
+0 16 0 1
+0 23 0 1
+0 38 8 0
+1
+end_operator
+begin_operator
+unstack p i
+0
+4
+0 10 -1 0
+0 16 0 1
+0 23 0 1
+0 38 9 0
+1
+end_operator
+begin_operator
+unstack p j
+0
+4
+0 1 -1 0
+0 16 0 1
+0 23 0 1
+0 38 10 0
+1
+end_operator
+begin_operator
+unstack p k
+0
+4
+0 11 -1 0
+0 16 0 1
+0 23 0 1
+0 38 11 0
+1
+end_operator
+begin_operator
+unstack p l
+0
+4
+0 12 -1 0
+0 16 0 1
+0 23 0 1
+0 38 12 0
+1
+end_operator
+begin_operator
+unstack p m
+0
+4
+0 13 -1 0
+0 16 0 1
+0 23 0 1
+0 38 13 0
+1
+end_operator
+begin_operator
+unstack p n
+0
+4
+0 14 -1 0
+0 16 0 1
+0 23 0 1
+0 38 14 0
+1
+end_operator
+begin_operator
+unstack p o
+0
+4
+0 15 -1 0
+0 16 0 1
+0 23 0 1
+0 38 15 0
+1
+end_operator
+begin_operator
+unstack p q
+0
+4
+0 16 0 1
+0 17 -1 0
+0 23 0 1
+0 38 16 0
+1
+end_operator
+begin_operator
+unstack p r
+0
+4
+0 16 0 1
+0 18 -1 0
+0 23 0 1
+0 38 17 0
+1
+end_operator
+begin_operator
+unstack p s
+0
+4
+0 16 0 1
+0 19 -1 0
+0 23 0 1
+0 38 18 0
+1
+end_operator
+begin_operator
+unstack p t
+0
+4
+0 16 0 1
+0 20 -1 0
+0 23 0 1
+0 38 19 0
+1
+end_operator
+begin_operator
+unstack p u
+0
+4
+0 16 0 1
+0 21 -1 0
+0 23 0 1
+0 38 20 0
+1
+end_operator
+begin_operator
+unstack p v
+0
+4
+0 16 0 1
+0 22 -1 0
+0 23 0 1
+0 38 21 0
+1
+end_operator
+begin_operator
+unstack q a
+0
+4
+0 2 -1 0
+0 17 0 1
+0 23 0 1
+0 39 1 0
+1
+end_operator
+begin_operator
+unstack q b
+0
+4
+0 3 -1 0
+0 17 0 1
+0 23 0 1
+0 39 2 0
+1
+end_operator
+begin_operator
+unstack q c
+0
+4
+0 4 -1 0
+0 17 0 1
+0 23 0 1
+0 39 3 0
+1
+end_operator
+begin_operator
+unstack q d
+0
+4
+0 5 -1 0
+0 17 0 1
+0 23 0 1
+0 39 4 0
+1
+end_operator
+begin_operator
+unstack q e
+0
+4
+0 6 -1 0
+0 17 0 1
+0 23 0 1
+0 39 5 0
+1
+end_operator
+begin_operator
+unstack q f
+0
+4
+0 7 -1 0
+0 17 0 1
+0 23 0 1
+0 39 6 0
+1
+end_operator
+begin_operator
+unstack q g
+0
+4
+0 8 -1 0
+0 17 0 1
+0 23 0 1
+0 39 7 0
+1
+end_operator
+begin_operator
+unstack q h
+0
+4
+0 9 -1 0
+0 17 0 1
+0 23 0 1
+0 39 8 0
+1
+end_operator
+begin_operator
+unstack q i
+0
+4
+0 10 -1 0
+0 17 0 1
+0 23 0 1
+0 39 9 0
+1
+end_operator
+begin_operator
+unstack q j
+0
+4
+0 1 -1 0
+0 17 0 1
+0 23 0 1
+0 39 10 0
+1
+end_operator
+begin_operator
+unstack q k
+0
+4
+0 11 -1 0
+0 17 0 1
+0 23 0 1
+0 39 11 0
+1
+end_operator
+begin_operator
+unstack q l
+0
+4
+0 12 -1 0
+0 17 0 1
+0 23 0 1
+0 39 12 0
+1
+end_operator
+begin_operator
+unstack q m
+0
+4
+0 13 -1 0
+0 17 0 1
+0 23 0 1
+0 39 13 0
+1
+end_operator
+begin_operator
+unstack q n
+0
+4
+0 14 -1 0
+0 17 0 1
+0 23 0 1
+0 39 14 0
+1
+end_operator
+begin_operator
+unstack q o
+0
+4
+0 15 -1 0
+0 17 0 1
+0 23 0 1
+0 39 15 0
+1
+end_operator
+begin_operator
+unstack q p
+0
+4
+0 16 -1 0
+0 17 0 1
+0 23 0 1
+0 39 16 0
+1
+end_operator
+begin_operator
+unstack q r
+0
+4
+0 17 0 1
+0 18 -1 0
+0 23 0 1
+0 39 17 0
+1
+end_operator
+begin_operator
+unstack q s
+0
+4
+0 17 0 1
+0 19 -1 0
+0 23 0 1
+0 39 18 0
+1
+end_operator
+begin_operator
+unstack q t
+0
+4
+0 17 0 1
+0 20 -1 0
+0 23 0 1
+0 39 19 0
+1
+end_operator
+begin_operator
+unstack q u
+0
+4
+0 17 0 1
+0 21 -1 0
+0 23 0 1
+0 39 20 0
+1
+end_operator
+begin_operator
+unstack q v
+0
+4
+0 17 0 1
+0 22 -1 0
+0 23 0 1
+0 39 21 0
+1
+end_operator
+begin_operator
+unstack r a
+0
+4
+0 2 -1 0
+0 18 0 1
+0 23 0 1
+0 40 1 0
+1
+end_operator
+begin_operator
+unstack r b
+0
+4
+0 3 -1 0
+0 18 0 1
+0 23 0 1
+0 40 2 0
+1
+end_operator
+begin_operator
+unstack r c
+0
+4
+0 4 -1 0
+0 18 0 1
+0 23 0 1
+0 40 3 0
+1
+end_operator
+begin_operator
+unstack r d
+0
+4
+0 5 -1 0
+0 18 0 1
+0 23 0 1
+0 40 4 0
+1
+end_operator
+begin_operator
+unstack r e
+0
+4
+0 6 -1 0
+0 18 0 1
+0 23 0 1
+0 40 5 0
+1
+end_operator
+begin_operator
+unstack r f
+0
+4
+0 7 -1 0
+0 18 0 1
+0 23 0 1
+0 40 6 0
+1
+end_operator
+begin_operator
+unstack r g
+0
+4
+0 8 -1 0
+0 18 0 1
+0 23 0 1
+0 40 7 0
+1
+end_operator
+begin_operator
+unstack r h
+0
+4
+0 9 -1 0
+0 18 0 1
+0 23 0 1
+0 40 8 0
+1
+end_operator
+begin_operator
+unstack r i
+0
+4
+0 10 -1 0
+0 18 0 1
+0 23 0 1
+0 40 9 0
+1
+end_operator
+begin_operator
+unstack r j
+0
+4
+0 1 -1 0
+0 18 0 1
+0 23 0 1
+0 40 10 0
+1
+end_operator
+begin_operator
+unstack r k
+0
+4
+0 11 -1 0
+0 18 0 1
+0 23 0 1
+0 40 11 0
+1
+end_operator
+begin_operator
+unstack r l
+0
+4
+0 12 -1 0
+0 18 0 1
+0 23 0 1
+0 40 12 0
+1
+end_operator
+begin_operator
+unstack r m
+0
+4
+0 13 -1 0
+0 18 0 1
+0 23 0 1
+0 40 13 0
+1
+end_operator
+begin_operator
+unstack r n
+0
+4
+0 14 -1 0
+0 18 0 1
+0 23 0 1
+0 40 14 0
+1
+end_operator
+begin_operator
+unstack r o
+0
+4
+0 15 -1 0
+0 18 0 1
+0 23 0 1
+0 40 15 0
+1
+end_operator
+begin_operator
+unstack r p
+0
+4
+0 16 -1 0
+0 18 0 1
+0 23 0 1
+0 40 16 0
+1
+end_operator
+begin_operator
+unstack r q
+0
+4
+0 17 -1 0
+0 18 0 1
+0 23 0 1
+0 40 17 0
+1
+end_operator
+begin_operator
+unstack r s
+0
+4
+0 18 0 1
+0 19 -1 0
+0 23 0 1
+0 40 18 0
+1
+end_operator
+begin_operator
+unstack r t
+0
+4
+0 18 0 1
+0 20 -1 0
+0 23 0 1
+0 40 19 0
+1
+end_operator
+begin_operator
+unstack r u
+0
+4
+0 18 0 1
+0 21 -1 0
+0 23 0 1
+0 40 20 0
+1
+end_operator
+begin_operator
+unstack r v
+0
+4
+0 18 0 1
+0 22 -1 0
+0 23 0 1
+0 40 21 0
+1
+end_operator
+begin_operator
+unstack s a
+0
+4
+0 2 -1 0
+0 19 0 1
+0 23 0 1
+0 41 1 0
+1
+end_operator
+begin_operator
+unstack s b
+0
+4
+0 3 -1 0
+0 19 0 1
+0 23 0 1
+0 41 2 0
+1
+end_operator
+begin_operator
+unstack s c
+0
+4
+0 4 -1 0
+0 19 0 1
+0 23 0 1
+0 41 3 0
+1
+end_operator
+begin_operator
+unstack s d
+0
+4
+0 5 -1 0
+0 19 0 1
+0 23 0 1
+0 41 4 0
+1
+end_operator
+begin_operator
+unstack s e
+0
+4
+0 6 -1 0
+0 19 0 1
+0 23 0 1
+0 41 5 0
+1
+end_operator
+begin_operator
+unstack s f
+0
+4
+0 7 -1 0
+0 19 0 1
+0 23 0 1
+0 41 6 0
+1
+end_operator
+begin_operator
+unstack s g
+0
+4
+0 8 -1 0
+0 19 0 1
+0 23 0 1
+0 41 7 0
+1
+end_operator
+begin_operator
+unstack s h
+0
+4
+0 9 -1 0
+0 19 0 1
+0 23 0 1
+0 41 8 0
+1
+end_operator
+begin_operator
+unstack s i
+0
+4
+0 10 -1 0
+0 19 0 1
+0 23 0 1
+0 41 9 0
+1
+end_operator
+begin_operator
+unstack s j
+0
+4
+0 1 -1 0
+0 19 0 1
+0 23 0 1
+0 41 10 0
+1
+end_operator
+begin_operator
+unstack s k
+0
+4
+0 11 -1 0
+0 19 0 1
+0 23 0 1
+0 41 11 0
+1
+end_operator
+begin_operator
+unstack s l
+0
+4
+0 12 -1 0
+0 19 0 1
+0 23 0 1
+0 41 12 0
+1
+end_operator
+begin_operator
+unstack s m
+0
+4
+0 13 -1 0
+0 19 0 1
+0 23 0 1
+0 41 13 0
+1
+end_operator
+begin_operator
+unstack s n
+0
+4
+0 14 -1 0
+0 19 0 1
+0 23 0 1
+0 41 14 0
+1
+end_operator
+begin_operator
+unstack s o
+0
+4
+0 15 -1 0
+0 19 0 1
+0 23 0 1
+0 41 15 0
+1
+end_operator
+begin_operator
+unstack s p
+0
+4
+0 16 -1 0
+0 19 0 1
+0 23 0 1
+0 41 16 0
+1
+end_operator
+begin_operator
+unstack s q
+0
+4
+0 17 -1 0
+0 19 0 1
+0 23 0 1
+0 41 17 0
+1
+end_operator
+begin_operator
+unstack s r
+0
+4
+0 18 -1 0
+0 19 0 1
+0 23 0 1
+0 41 18 0
+1
+end_operator
+begin_operator
+unstack s t
+0
+4
+0 19 0 1
+0 20 -1 0
+0 23 0 1
+0 41 19 0
+1
+end_operator
+begin_operator
+unstack s u
+0
+4
+0 19 0 1
+0 21 -1 0
+0 23 0 1
+0 41 20 0
+1
+end_operator
+begin_operator
+unstack s v
+0
+4
+0 19 0 1
+0 22 -1 0
+0 23 0 1
+0 41 21 0
+1
+end_operator
+begin_operator
+unstack t a
+0
+4
+0 2 -1 0
+0 20 0 1
+0 23 0 1
+0 42 1 0
+1
+end_operator
+begin_operator
+unstack t b
+0
+4
+0 3 -1 0
+0 20 0 1
+0 23 0 1
+0 42 2 0
+1
+end_operator
+begin_operator
+unstack t c
+0
+4
+0 4 -1 0
+0 20 0 1
+0 23 0 1
+0 42 3 0
+1
+end_operator
+begin_operator
+unstack t d
+0
+4
+0 5 -1 0
+0 20 0 1
+0 23 0 1
+0 42 4 0
+1
+end_operator
+begin_operator
+unstack t e
+0
+4
+0 6 -1 0
+0 20 0 1
+0 23 0 1
+0 42 5 0
+1
+end_operator
+begin_operator
+unstack t f
+0
+4
+0 7 -1 0
+0 20 0 1
+0 23 0 1
+0 42 6 0
+1
+end_operator
+begin_operator
+unstack t g
+0
+4
+0 8 -1 0
+0 20 0 1
+0 23 0 1
+0 42 7 0
+1
+end_operator
+begin_operator
+unstack t h
+0
+4
+0 9 -1 0
+0 20 0 1
+0 23 0 1
+0 42 8 0
+1
+end_operator
+begin_operator
+unstack t i
+0
+4
+0 10 -1 0
+0 20 0 1
+0 23 0 1
+0 42 9 0
+1
+end_operator
+begin_operator
+unstack t j
+0
+4
+0 1 -1 0
+0 20 0 1
+0 23 0 1
+0 42 10 0
+1
+end_operator
+begin_operator
+unstack t k
+0
+4
+0 11 -1 0
+0 20 0 1
+0 23 0 1
+0 42 11 0
+1
+end_operator
+begin_operator
+unstack t l
+0
+4
+0 12 -1 0
+0 20 0 1
+0 23 0 1
+0 42 12 0
+1
+end_operator
+begin_operator
+unstack t m
+0
+4
+0 13 -1 0
+0 20 0 1
+0 23 0 1
+0 42 13 0
+1
+end_operator
+begin_operator
+unstack t n
+0
+4
+0 14 -1 0
+0 20 0 1
+0 23 0 1
+0 42 14 0
+1
+end_operator
+begin_operator
+unstack t o
+0
+4
+0 15 -1 0
+0 20 0 1
+0 23 0 1
+0 42 15 0
+1
+end_operator
+begin_operator
+unstack t p
+0
+4
+0 16 -1 0
+0 20 0 1
+0 23 0 1
+0 42 16 0
+1
+end_operator
+begin_operator
+unstack t q
+0
+4
+0 17 -1 0
+0 20 0 1
+0 23 0 1
+0 42 17 0
+1
+end_operator
+begin_operator
+unstack t r
+0
+4
+0 18 -1 0
+0 20 0 1
+0 23 0 1
+0 42 18 0
+1
+end_operator
+begin_operator
+unstack t s
+0
+4
+0 19 -1 0
+0 20 0 1
+0 23 0 1
+0 42 19 0
+1
+end_operator
+begin_operator
+unstack t u
+0
+4
+0 20 0 1
+0 21 -1 0
+0 23 0 1
+0 42 20 0
+1
+end_operator
+begin_operator
+unstack t v
+0
+4
+0 20 0 1
+0 22 -1 0
+0 23 0 1
+0 42 21 0
+1
+end_operator
+begin_operator
+unstack u a
+0
+4
+0 2 -1 0
+0 21 0 1
+0 23 0 1
+0 43 1 0
+1
+end_operator
+begin_operator
+unstack u b
+0
+4
+0 3 -1 0
+0 21 0 1
+0 23 0 1
+0 43 2 0
+1
+end_operator
+begin_operator
+unstack u c
+0
+4
+0 4 -1 0
+0 21 0 1
+0 23 0 1
+0 43 3 0
+1
+end_operator
+begin_operator
+unstack u d
+0
+4
+0 5 -1 0
+0 21 0 1
+0 23 0 1
+0 43 4 0
+1
+end_operator
+begin_operator
+unstack u e
+0
+4
+0 6 -1 0
+0 21 0 1
+0 23 0 1
+0 43 5 0
+1
+end_operator
+begin_operator
+unstack u f
+0
+4
+0 7 -1 0
+0 21 0 1
+0 23 0 1
+0 43 6 0
+1
+end_operator
+begin_operator
+unstack u g
+0
+4
+0 8 -1 0
+0 21 0 1
+0 23 0 1
+0 43 7 0
+1
+end_operator
+begin_operator
+unstack u h
+0
+4
+0 9 -1 0
+0 21 0 1
+0 23 0 1
+0 43 8 0
+1
+end_operator
+begin_operator
+unstack u i
+0
+4
+0 10 -1 0
+0 21 0 1
+0 23 0 1
+0 43 9 0
+1
+end_operator
+begin_operator
+unstack u j
+0
+4
+0 1 -1 0
+0 21 0 1
+0 23 0 1
+0 43 10 0
+1
+end_operator
+begin_operator
+unstack u k
+0
+4
+0 11 -1 0
+0 21 0 1
+0 23 0 1
+0 43 11 0
+1
+end_operator
+begin_operator
+unstack u l
+0
+4
+0 12 -1 0
+0 21 0 1
+0 23 0 1
+0 43 12 0
+1
+end_operator
+begin_operator
+unstack u m
+0
+4
+0 13 -1 0
+0 21 0 1
+0 23 0 1
+0 43 13 0
+1
+end_operator
+begin_operator
+unstack u n
+0
+4
+0 14 -1 0
+0 21 0 1
+0 23 0 1
+0 43 14 0
+1
+end_operator
+begin_operator
+unstack u o
+0
+4
+0 15 -1 0
+0 21 0 1
+0 23 0 1
+0 43 15 0
+1
+end_operator
+begin_operator
+unstack u p
+0
+4
+0 16 -1 0
+0 21 0 1
+0 23 0 1
+0 43 16 0
+1
+end_operator
+begin_operator
+unstack u q
+0
+4
+0 17 -1 0
+0 21 0 1
+0 23 0 1
+0 43 17 0
+1
+end_operator
+begin_operator
+unstack u r
+0
+4
+0 18 -1 0
+0 21 0 1
+0 23 0 1
+0 43 18 0
+1
+end_operator
+begin_operator
+unstack u s
+0
+4
+0 19 -1 0
+0 21 0 1
+0 23 0 1
+0 43 19 0
+1
+end_operator
+begin_operator
+unstack u t
+0
+4
+0 20 -1 0
+0 21 0 1
+0 23 0 1
+0 43 20 0
+1
+end_operator
+begin_operator
+unstack u v
+0
+4
+0 21 0 1
+0 22 -1 0
+0 23 0 1
+0 43 21 0
+1
+end_operator
+begin_operator
+unstack v a
+0
+4
+0 2 -1 0
+0 22 0 1
+0 23 0 1
+0 44 1 0
+1
+end_operator
+begin_operator
+unstack v b
+0
+4
+0 3 -1 0
+0 22 0 1
+0 23 0 1
+0 44 2 0
+1
+end_operator
+begin_operator
+unstack v c
+0
+4
+0 4 -1 0
+0 22 0 1
+0 23 0 1
+0 44 3 0
+1
+end_operator
+begin_operator
+unstack v d
+0
+4
+0 5 -1 0
+0 22 0 1
+0 23 0 1
+0 44 4 0
+1
+end_operator
+begin_operator
+unstack v e
+0
+4
+0 6 -1 0
+0 22 0 1
+0 23 0 1
+0 44 5 0
+1
+end_operator
+begin_operator
+unstack v f
+0
+4
+0 7 -1 0
+0 22 0 1
+0 23 0 1
+0 44 6 0
+1
+end_operator
+begin_operator
+unstack v g
+0
+4
+0 8 -1 0
+0 22 0 1
+0 23 0 1
+0 44 7 0
+1
+end_operator
+begin_operator
+unstack v h
+0
+4
+0 9 -1 0
+0 22 0 1
+0 23 0 1
+0 44 8 0
+1
+end_operator
+begin_operator
+unstack v i
+0
+4
+0 10 -1 0
+0 22 0 1
+0 23 0 1
+0 44 9 0
+1
+end_operator
+begin_operator
+unstack v j
+0
+4
+0 1 -1 0
+0 22 0 1
+0 23 0 1
+0 44 10 0
+1
+end_operator
+begin_operator
+unstack v k
+0
+4
+0 11 -1 0
+0 22 0 1
+0 23 0 1
+0 44 11 0
+1
+end_operator
+begin_operator
+unstack v l
+0
+4
+0 12 -1 0
+0 22 0 1
+0 23 0 1
+0 44 12 0
+1
+end_operator
+begin_operator
+unstack v m
+0
+4
+0 13 -1 0
+0 22 0 1
+0 23 0 1
+0 44 13 0
+1
+end_operator
+begin_operator
+unstack v n
+0
+4
+0 14 -1 0
+0 22 0 1
+0 23 0 1
+0 44 14 0
+1
+end_operator
+begin_operator
+unstack v o
+0
+4
+0 15 -1 0
+0 22 0 1
+0 23 0 1
+0 44 15 0
+1
+end_operator
+begin_operator
+unstack v p
+0
+4
+0 16 -1 0
+0 22 0 1
+0 23 0 1
+0 44 16 0
+1
+end_operator
+begin_operator
+unstack v q
+0
+4
+0 17 -1 0
+0 22 0 1
+0 23 0 1
+0 44 17 0
+1
+end_operator
+begin_operator
+unstack v r
+0
+4
+0 18 -1 0
+0 22 0 1
+0 23 0 1
+0 44 18 0
+1
+end_operator
+begin_operator
+unstack v s
+0
+4
+0 19 -1 0
+0 22 0 1
+0 23 0 1
+0 44 19 0
+1
+end_operator
+begin_operator
+unstack v t
+0
+4
+0 20 -1 0
+0 22 0 1
+0 23 0 1
+0 44 20 0
+1
+end_operator
+begin_operator
+unstack v u
+0
+4
+0 21 -1 0
+0 22 0 1
+0 23 0 1
+0 44 21 0
+1
+end_operator
+0
