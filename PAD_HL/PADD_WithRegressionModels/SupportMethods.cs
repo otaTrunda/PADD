@@ -210,11 +210,7 @@ namespace PADD_WithRegressionModels
 						case SearchAlgorithmType.doubleListFF_FileMedian:
 						case SearchAlgorithmType.heurFile_Mean:
 						case SearchAlgorithmType.heurFile_Median:
-#if BRIGHTWIRE
-							h = new FileBasedHeuristic(d, dataFile, false);
-#else
-							throw new NotSupportedException("FileBasedHeuristic is not available (BrightWire was removed).");
-#endif
+							h = new FileBasedHeuristic(d, dataFile);
 							break;
 					}
 

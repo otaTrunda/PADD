@@ -4,17 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Diagnostics;
 using System.Collections;
-#if BRIGHTWIRE
-using BrightWire;
-#endif
-#if BRIGHTWIRE
-using BrightWire.ExecutionGraph;
-#endif
 using System.IO;
-#if BRIGHTWIRE
-using BrightWire.Models;
-#endif
-using ProtoBuf;
 using PAD.Planner.SAS;
 using PAD.Planner.Heaps;
 using PAD.Planner.Heuristics;
@@ -2005,179 +1995,11 @@ namespace PADD_Support
 
 	}
 
-// BrightWire was removed (it will be replaced by another ML library); this code is excluded until then.
-#if BRIGHTWIRE
-	public class BrightWireRegressionModel : RegressionModelBase
-	{
-		IGraphTrainingEngine trainingEngine;
-		IGraphEngine model;
-		private GraphModel bestModel;
-
-
-		public override double eval(List<float> inputs)
-		{
-			var g = (model ?? trainingEngine).Execute(inputs.ToArray());
-			return g.Output.First().Data.First();
-		}
-
-		public BrightWireRegressionModel()
-		{
-		}
-
-		/*
-		[Obsolete]
-		public (IDataTable Training, IDataTable Test) splitData(IDataTable data, int? randomSeed, double trainPercentage = 0.8)
-		{
-			HashSet<int> selectedRowIndices = new HashSet<int>();
-			List<int> allRowIndices = new List<int>();
-			for (int i = 0; i < data.RowCount; i++)
-			{
-				allRowIndices.Add(i);
-			}
-			int trainingCount = (int)(data.RowCount * trainPercentage);
-			Random r = randomSeed != null ? new Random(randomSeed.Value) : new Random();
-			for (int i = 0; i < trainingCount; i++)
-			{
-				int selectedIndex = r.Next(allRowIndices.Count);
-				selectedRowIndices.Add(allRowIndices[selectedIndex]);
-				allRowIndices.RemoveAt(selectedIndex);
-			}
-
-			string trainingSetPath = Path.GetTempFileName(),
-				testSetPath = Path.GetTempFileName();
-
-			using (var writer = new System.IO.StreamWriter(trainingSetPath))
-			{
-				foreach (var item in selectedRowIndices)
-				{
-					foreach (var rowData in data.GetRow(item).Data)
-					{
-						writer.Write(rowData.ToString());
-						writer.Write("\t");						
-					}
-					writer.WriteLine();
-				}
-			}
-
-			using (var writer = new System.IO.StreamWriter(testSetPath))
-			{
-				foreach (var item in allRowIndices)
-				{
-					foreach (var rowData in data.GetRow(item).Data)
-					{
-						writer.Write(rowData.ToString());
-						writer.Write("\t");
-					}
-					writer.WriteLine();
-				}
-			}
-
-			var result = (new System.IO.StreamReader(trainingSetPath).ParseCSV('\t'), new System.IO.StreamReader(testSetPath).ParseCSV('\t'));
-			//File.Delete(trainingSetPath);
-			//File.Delete(testSetPath);
-
-			return result;
-		}
-		*/
-
-		public override void train(string dataFilePath)
-		{
-			int randomSeed = 123;
-
-			var dataTable = new System.IO.StreamReader(dataFilePath).ParseCSV('\t');
-			//IDataTable t = 
-
-			dataTable.TargetColumnIndex = 5;
-
-			//var splittedData = splitData(dataTable, randomSeed);// dataTable.Split(randomSeed);
-			var splittedData = dataTable.Split(randomSeed, shuffle:true);
-			int BATCH_SIZE = 64;
-			float TRAINING_RATE = 0.1f;
-
-			//var t = new MathNet.Numerics.Providers.LinearAlgebra.Mkl.MklLinearAlgebraProvider();
-
-			using (var lap = BrightWireProvider.CreateLinearAlgebra())
-			//using (var lap = BrightWireGpuProvider.CreateLinearAlgebra())
-			{
-				var graph = new GraphFactory(lap);
-				var errorMetric = graph.ErrorMetric.Quadratic;
-				var trainingData = graph.CreateDataSource(splittedData.Training);
-				var testData = trainingData.CloneWith(splittedData.Test);
-
-				graph.CurrentPropertySet
-					.Use(graph.GradientDescent.RmsProp)
-					.Use(graph.WeightInitialisation.Xavier);
-
-				trainingEngine = graph.CreateTrainingEngine(trainingData, TRAINING_RATE, BATCH_SIZE);
-				trainingEngine.LearningContext.ScheduleLearningRate(15, TRAINING_RATE / 3);
-
-				graph.Connect(trainingEngine)
-					.AddFeedForward(128)
-					.Add(graph.ReluActivation())
-					.AddDropOut(0.5f)
-					.AddFeedForward(128)
-					.Add(graph.ReluActivation())
-					.AddDropOut(0.2f)
-					.AddFeedForward(trainingEngine.DataSource.OutputSize)
-					.Add(graph.ReluActivation())
-					//.Add(graph.SigmoidActivation())
-					.AddBackpropagation(errorMetric);
-
-				trainingEngine.Train(5000, testData, errorMetric, bn => bestModel = bn, 50);
-
-				model = graph.CreateEngine(bestModel.Graph);
-			}
-		}
-
-		public List<double> evalOnFile(string dataFilePath)
-		{
-			List<double> result = new List<double>();
-			List<string> lines = System.IO.File.ReadAllLines(dataFilePath).ToList();
-			foreach (var line in lines)
-			{
-				var splitted = line.Split('\t').Select(t => float.Parse(t)).ToList();
-				float[] inputs = splitted.Take(splitted.Count() - 1).ToArray();
-
-				float output = (float)eval(inputs.ToList());
-				result.Add(output);				
-			}
-			return result;
-		}
-
-		/// <summary>
-		/// Saves the trained model that can be loaded and used in the future.
-		/// </summary>
-		/// <param name="filePath"></param>
-		public static void save(BrightWireRegressionModel instance, string filePath)
-		{
-			using (var fs = File.Create(filePath))
-			{
-				Serializer.Serialize(fs, (instance.model ?? instance.trainingEngine).Graph);
-			}
-		}
-
-		/// <summary>
-		/// Loads previously saved model
-		/// </summary>
-		/// <param name="filePath"></param>
-		/// <returns></returns>
-		public static BrightWireRegressionModel load(string filePath)
-		{
-			BrightWireRegressionModel result = new BrightWireRegressionModel();
-
-			var graph = new GraphFactory(BrightWireProvider.CreateLinearAlgebra(false));
-			ExecutionGraph executionGraphReloaded = null;
-
-			using (var file = File.OpenRead(filePath))
-			{
-				executionGraphReloaded = Serializer.Deserialize<ExecutionGraph>(file);
-			}
-			result.model = graph.CreateEngine(executionGraphReloaded);
-			return result;
-		}
-	}
-
-	public class FileBasedModel : BrightWireRegressionModel
+	/// <summary>
+	/// Lookup table read from a file (e.g. histograms/dataToLearn_Mean.tsv): tab-separated inputs, the last column is the output.
+	/// For inputs not in the table, the last input (the FF heuristic) is increased until a match is found.
+	/// </summary>
+	public class FileBasedModel : RegressionModelBase
 	{
 		class MyList : List<float>
 		{
@@ -2270,7 +2092,6 @@ namespace PADD_Support
 		}
 
 	}
-#endif
 
 
 

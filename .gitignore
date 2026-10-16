@@ -264,3 +264,6 @@ experiment_results/
 
 # Python virtual environment of the training scripts
 training/.venv/
+
+# cache of the FF value of initial states, written next to the SAS files (StateSpaceEnumerator.getFFHeuristicEstimateOfInitialState)
+/benchmarks/*/*/_problemInfo/

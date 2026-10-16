@@ -292,11 +292,12 @@ namespace PADD_WithRegressionModels
 	}
 	*/
 
-// BrightWire was removed (it will be replaced by another ML library); this code is excluded until then.
-#if BRIGHTWIRE
+	/// <summary>
+	/// A model on features of the problem (<see cref="FeaturesCalculator.generateFeaturesFromProblem"/>) and the FF heuristic of the state.
+	/// </summary>
 	class RegressionModelHeuristic : Heuristic
 	{
-		public BrightWireRegressionModel model;
+		public RegressionModelBase model;
 		FFHeuristic heur;
 		List<float> modelInputs;
 		double nextFFHeurResult = -1;
@@ -323,11 +324,10 @@ namespace PADD_WithRegressionModels
 			modelInputs = features.Select(d => (float)d).ToList();
 		}
 
-		public RegressionModelHeuristic(Problem p, string trainedModelFile, bool useModel = true)
+		public RegressionModelHeuristic(Problem p, RegressionModelBase model)
 			: this(p)
 		{
-			if (useModel)
-				this.model = BrightWireRegressionModel.load(trainedModelFile);
+			this.model = model;
 		}
 
 		public override void SetNextCallHint(double heuristicValue)
@@ -335,20 +335,19 @@ namespace PADD_WithRegressionModels
 			this.nextFFHeurResult = heuristicValue;
 		}
 	}
-#endif
 
 	#endregion
 
-// BrightWire was removed (it will be replaced by another ML library); this code is excluded until then.
-#if BRIGHTWIRE
+	/// <summary>
+	/// <see cref="RegressionModelHeuristic"/> with a <see cref="FileBasedModel"/>: the mean or median goal distance of states with the same
+	/// problem features and FF value, from the given file (histograms/dataToLearn_Mean.tsv or _Median.tsv).
+	/// </summary>
 	class FileBasedHeuristic : RegressionModelHeuristic
 	{
-		public FileBasedHeuristic(Problem p, string trainedModelFile, bool useModel = false) : base(p, trainedModelFile, useModel)
+		public FileBasedHeuristic(Problem p, string dataFile) : base(p, new FileBasedModel(dataFile))
 		{
-			this.model = new FileBasedModel(trainedModelFile);
 		}
 	}
-#endif
 
 	public class FFRegressionModelHeuristicFactory
 	{

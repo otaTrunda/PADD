@@ -50,7 +50,7 @@ All "neural network" names were renamed to "regression model" names (the models 
 `HeuristicType.net` -> `HeuristicType.regressionModel`. File names of data/results in string literals were kept.
 
 Replaced by the `RegressionModels` abstraction (`IRegressionModel`, `IRegressionModelTrainer`, class
-`NormalizedRegressionModel` used by the thesis code; originally `NeuralNetTrainer.Network`). Code using BrightWire directly is excluded by `#if BRIGHTWIRE`.
+`NormalizedRegressionModel` used by the thesis code; originally `NeuralNetTrainer.Network`). The code that used BrightWire directly (`BrightWireRegressionModel`) is removed; the file-based heuristic of the early experiments (`FileBasedHeuristic`, a lookup table `FileBasedModel` read from `histograms/dataToLearn_Mean.tsv` or `_Median.tsv`) no longer depends on it.
 
 Inference uses ONNX models (`RegressionModels.Onnx.OnnxModel`, ONNX Runtime): any regression model exported to ONNX can be
 used (PyTorch networks, scikit-learn models via skl2onnx, LightGBM/XGBoost via onnxmltools). Training is done in
